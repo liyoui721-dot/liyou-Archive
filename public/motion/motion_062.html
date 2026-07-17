@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yiwen_motion_062</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #040406; color: #fff; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #scene-wrapper {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background: #040408;
+    overflow: hidden;
+    transform-origin: center center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hud {
+    position: absolute;
+    color: #f97316;
+    font-family: monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+  .vinyl-container {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vinyl-plate {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #111 0%, #000 60%, #111 100%);
+    border: 4px solid #1a1a1a;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8), inset 0 0 20px rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: rotateVinyl 8s linear infinite;
+    animation-play-state: paused;
+    cursor: pointer;
+  }
+  .vinyl-container:hover .vinyl-plate {
+    animation-play-state: running;
+  }
+  .vinyl-grooves {
+    position: absolute;
+    inset: 15px;
+    border-radius: 50%;
+    background-image: repeating-radial-gradient(
+      circle,
+      transparent,
+      transparent 3px,
+      rgba(255,255,255,0.03) 4px,
+      rgba(0,0,0,0.4) 5px
+    );
+  }
+  .vinyl-center {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f97316 0%, #facc15 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+  }
+  .vinyl-center-hole {
+    width: 12px;
+    height: 12px;
+    background: #000;
+    border-radius: 50%;
+  }
+  .tonearm {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    width: 120px;
+    height: 280px;
+    transform-origin: 100px 30px;
+    transform: rotate(0deg);
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    pointer-events: none;
+    z-index: 10;
+  }
+  .vinyl-container:hover .tonearm {
+    transform: rotate(22deg);
+  }
+  .wave-bars {
+    position: absolute;
+    bottom: 120px;
+    display: flex;
+    gap: 4px;
+    align-items: flex-end;
+    height: 80px;
+    width: 400px;
+    justify-content: center;
+  }
+  .wave-bar {
+    width: 6px;
+    height: 10px;
+    background: linear-gradient(to top, #f97316, #facc15);
+    border-radius: 3px;
+    transition: height 0.1s ease;
+  }
+  @keyframes rotateVinyl {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+<div id="scene-wrapper">
+  <div id="scene">
+    <div class="hud" style="top: 80px; left: 80px;">
+      [SOUNDSCAPE_PLAYBACK_v6.2]<br>
+      DECK_STATUS: READY
+    </div>
+    <div class="hud" style="top: 80px; right: 80px; text-align: right;">
+      RPM_RATE: 33.3<br>
+      GLOW_EMISSION: AUTO
+    </div>
+
+    <div class="vinyl-container">
+      <div class="vinyl-plate" id="vinyl">
+        <div class="vinyl-grooves"></div>
+        <div class="vinyl-center">
+          <div class="vinyl-center-hole"></div>
+        </div>
+      </div>
+      
+      <!-- Tonearm SVG representation -->
+      <svg class="tonearm" viewBox="0 0 120 280">
+        <!-- Base mount -->
+        <circle cx="100" cy="30" r="15" fill="#333" stroke="#f97316" stroke-width="2" />
+        <!-- Arm body -->
+        <path d="M100 30 L80 180 L40 230 L40 250" fill="none" stroke="#666" stroke-width="4" stroke-linecap="round" />
+        <!-- Cartridge / Needle -->
+        <rect x="30" y="245" width="20" height="30" rx="3" fill="#111" stroke="#f97316" stroke-width="1.5" />
+        <circle cx="40" cy="265" r="4" fill="#f97316" />
+      </svg>
+    </div>
+
+    <div class="wave-bars" id="waves">
+      <!-- Generated via JS -->
+    </div>
+
+    <div class="hud" style="bottom: 80px; left: 80px;">
+      HOVER TO ENGAGE PLAYBACK & ANALOG DECK AUDIO ROTATION
+    </div>
+  </div>
+</div>
+
+<script>
+const wavesContainer = document.getElementById('waves');
+const totalBars = 32;
+const barElements = [];
+
+for (let i = 0; i < totalBars; i++) {
+  const bar = document.createElement('div');
+  bar.className = 'wave-bar';
+  wavesContainer.appendChild(bar);
+  barElements.push(bar);
+}
+
+let active = false;
+document.querySelector('.vinyl-container').addEventListener('mouseenter', () => { active = true; });
+document.querySelector('.vinyl-container').addEventListener('mouseleave', () => {
+  active = false;
+  barElements.forEach(bar => bar.style.height = '10px');
+});
+
+function animateWaves() {
+  if (active) {
+    barElements.forEach((bar, idx) => {
+      const scale = Math.sin(Date.now() * 0.003 + idx * 0.2) * 0.5 + 0.5;
+      const height = 10 + scale * 70 * (Math.random() * 0.4 + 0.6);
+      bar.style.height = `${height}px`;
+    });
+  }
+  requestAnimationFrame(animateWaves);
+}
+
+// Scene Resizer
+const scene = document.getElementById('scene');
+function resize() {
+  const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  scene.style.transform = `scale(${scale})`;
+}
+window.addEventListener('resize', resize);
+resize();
+
+animateWaves();
+</script>
+</body>
+</html>

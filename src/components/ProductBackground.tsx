@@ -1,0 +1,341 @@
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Plus, Minus, X, HelpCircle, Eye } from 'lucide-react';
+
+interface ProductBackgroundProps {
+  projectId: string;
+}
+
+interface QuestionItem {
+  num: string;
+  question: string;
+  answer: string;
+  image: string;
+  tag: string;
+}
+
+export default function ProductBackground({ projectId }: ProductBackgroundProps) {
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(0); // Default open the first one for nice staging
+  const [zoomImage, setZoomImage] = useState<{ src: string; title: string } | null>(null);
+
+  // Content for AI Mart (proj-2)
+  const proj2Questions: QuestionItem[] = [
+    {
+      num: '01',
+      question: '用户反馈问题汇总 // User Feedback Summary',
+      answer: '汇总首期公测版 5000+ 用户体验数据，发现 42% 用户反馈传统 AI 界面过于简陋呆板，缺乏交互时的反馈暗示；35% 用户在多平台切换时因组件风格不一产生极高的认知阻力；15% 的极客圈层用户迫切希望拥有一个高对比度、暗黑科技感、且具备‘卡牌式’物理拟真质感的极客应用舱。以下为深度挖掘的用户痛点心智矩阵。',
+      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80',
+      tag: 'USER_FEEDBACK_MATRIX'
+    },
+    {
+      num: '02',
+      question: '业务目标 // Business Objectives',
+      answer: '建立全套具备硬核辨识度的‘超拟光电卡牌’（Hyper-Lightweight Cards）品牌符号，帮助 AI Mart 在发布初期迅速抢占极客社交与生产力赛道；重构旗下 2345 移动端与 CAD 看图王的核心原子级组件库，降低跨部门设计研发沟通损耗 30%，实现 100% 还原度的设计工程落地规范。',
+      image: 'https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=1600&q=80',
+      tag: 'BUSINESS_PIPELINE_FLOW'
+    },
+    {
+      num: '03',
+      question: '设计目标：根据用户痛点得出设计目标 // Design Objectives',
+      answer: '针对‘缺乏反馈暗示、产品同质化、高认知成本’等核心痛点，推导三大设计支柱：1. 【拟物回弹重力系统】让所有交互卡片拥有物理重力与阻尼弹性；2. 【暗黑高亮微光界面】用多层发光阴影与黄金分割几何排版形成降噪导流；3. 【原子级别 Figma Token 深度耦合】使设计图无缝直达开发代码。',
+      image: 'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=1600&q=80',
+      tag: 'DESIGN_SYSTEM_PILLARS'
+    },
+    {
+      num: '04',
+      question: '竞品分析 // Competitive Analysis',
+      answer: '深入对比了 Midjourney Web 端、V0.dev、以及 Notion AI。竞品多采用极简工业感或清冷白灰色调，缺乏情感连接与沉浸式卡牌把玩感。AI Mart 另辟蹊径，将未来科幻感与经典桌面卡牌机制（Physical Deck Decking）深度融合，构建了极富把玩趣味的卡牌信息层级与交互视域。',
+      image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1600&q=80',
+      tag: 'COMPETITIVE_MATRIX_VIEW'
+    },
+    {
+      num: '05',
+      question: '情绪版 // Moodboard Inspiration',
+      answer: '设计灵感源于塞伯朋克黑客终端、硬核太空舱仪表面板、高级定制跑车发光饰板以及实体集换式卡牌（TCG）。通过‘超深背景底色 + 拟光悬浮边缘 + 物理压凹反差’的视觉拼贴，确立了极致硬核、高频互动、未来奢华的独特极客美学基因，为团队提供核心设计方向灵感。',
+      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80',
+      tag: 'ESTHETIC_MOODBOARD'
+    },
+    {
+      num: '06',
+      question: '颜色定义 // Color Token Definition',
+      answer: '主色：#F97316（极客战机高能橙，赋予核心视点强视效高能亮眼光晕）；辅色：#10B981（科技绿安全指标，用于成功或安全指标常态）；背景：#050508（宇宙深空高密灰黑色，消除多余物理杂光）；卡片底板：#0A0A0F（深度质感太空舱舱门黑色，呈现微光溢出的多层折射与高阶立体阴影）。',
+      image: 'https://images.unsplash.com/photo-1502691876148-a84978e59fa8?auto=format&fit=crop&w=1600&q=80',
+      tag: 'COLOR_TOKENS_SYSTEM'
+    }
+  ];
+
+  // Content for Xiaoka Health (proj-3)
+  const proj3Questions: QuestionItem[] = [
+    {
+      num: '01',
+      question: '用户反馈问题汇总 // User Feedback Summary',
+      answer: '经深度访谈 50 位长期减脂打卡用户，得知 68% 用户由于传统热量软件中冰冷枯燥的数据输入，在 7 天内即产生抗拒心理与打卡中断；45% 的付费会员反馈当前‘付费详情页’结构极为混乱，优惠对比度低，难以做出购买决策。用户对打卡陪伴、轻松无压力的趣味情感交互有着极高期待。',
+      image: 'https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1600&q=80',
+      tag: 'HEALTH_FEEDBACK_DATA'
+    },
+    {
+      num: '02',
+      question: '业务目标 // Business Objectives',
+      answer: '0-1 孵化品牌形象 IP ‘卡噗 KAPU’ 鸭，重构‘小卡健康’全生命周期打卡与成就系统，大幅度提高次周日均打卡留存（目标提升 42%）；同时精细化改造会员变现核心漏斗与付费墙对比层次，将整体会员跳转转化率拉升 38% 以上，彻底突破产品的长期留存与变现商业瓶颈。',
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80',
+      tag: 'CONVERSION_FUNNEL_SPECS'
+    },
+    {
+      num: '03',
+      question: '设计目标：根据用户痛点得出设计目标 // Design Objectives',
+      answer: '针对‘数据打卡枯燥焦虑、付费墙指引混浊、留存率低’等核心痛点，确立三大设计目标：1. 【陪伴式减压插画情感化动效】通过卡噗鸭在多种场景中的手绘打卡动效，稀释每日热量焦虑；2. 【1/2 圆弧高能自适应仪表盘】一键数据随手记，化繁为简；3. 【高清晰对比阶梯式付费墙】突出性价比，降低决策成本。',
+      image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1600&q=80',
+      tag: 'DESIGN_GOALS_INFOGRAPHICS'
+    },
+    {
+      num: '04',
+      question: '竞品分析 // Competitive Analysis',
+      answer: '对标薄荷健康、Keep、以及 YAZIO 等主流健康统计产品。竞品多偏重硬核严肃的医疗/运动统计，极易给普通用户带来‘卡路里焦虑罪恶感’。小卡健康通过手绘‘卡噗鸭 IP’插画系统的横向编织，将严肃自我约束转换为可爱温暖的伴随式打卡生活日志，建立不可替代的情感粘性防御壁垒。',
+      image: 'https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?auto=format&fit=crop&w=1600&q=80',
+      tag: 'COMPETITIVE_NUTRITION_APPS'
+    },
+    {
+      num: '05',
+      question: '情绪版 // Moodboard Inspiration',
+      answer: '视觉风格主张‘温暖治愈、轻松律动、日常陪伴’。汲取北欧极简插画、夏日海滩冲浪运动、治愈系卡通生活方式的轻快氛围。以大面积温暖圆角、软糯手绘微动效以及呼吸感十足的纯净色调，传达出‘健康不怕慢，噗噗有答案’的温暖生活态度。',
+      image: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=1600&q=80',
+      tag: 'PASTEL_HEALTH_MOODBOARD'
+    },
+    {
+      num: '06',
+      question: '颜色定义 // Color Token Definition',
+      answer: '主色：#F97316（暖洋活泼橙，充满活力与卡噗鸭朝气）；辅色：#10B981（天然高纤维嫩草绿，倡导健康、植物膳食与无负担平衡）；卡片底色：#FFFFFF（高级牛奶白，纯净清爽无视觉杂质，高对比度降低阅读障碍）；背景底板：#F8FAFC（柔和防眩光高级灰白，给整体界面注入宽级舒展负空间）。',
+      image: 'https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=1600&q=80',
+      tag: 'HEALTH_BRAND_PALETTES'
+    }
+  ];
+
+  const questions = projectId === 'proj-2' ? proj2Questions : proj3Questions;
+
+  // Left side poster image
+  const leftPoster = projectId === 'proj-2'
+    ? 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1000&q=80'
+    : 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1000&q=80';
+
+  return (
+    <section 
+      id="product-background"
+      className="relative w-full bg-[#050508] border-b border-white/10 py-24 px-6 md:px-12 lg:px-20 overflow-hidden"
+    >
+      {/* Dynamic Ambient Glow Behind Section */}
+      <div className="absolute top-1/4 -left-1/4 w-[600px] h-[600px] bg-orange-500/[0.03] rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-1/4 w-[600px] h-[600px] bg-emerald-500/[0.02] rounded-full blur-[160px] pointer-events-none" />
+
+      {/* Two-Column Layout */}
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start relative z-10">
+        
+        {/* Left Column: Visual Poster & Huge Title */}
+        <div className="lg:col-span-5 space-y-10 lg:sticky lg:top-24">
+          
+          {/* Aesthetic Rounded Image Card */}
+          <div className="relative group overflow-hidden rounded-[24px] border border-white/10 bg-zinc-950/60 shadow-[0_30px_80px_rgba(0,0,0,0.8)] w-[166px] h-[240px]">
+            <div className="absolute inset-0 bg-radial-dark-glow opacity-30 z-10" />
+            <img 
+              src={leftPoster} 
+              alt="Product Background Spec" 
+              className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out"
+              style={{ width: '166px', height: '240px' }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050508] via-transparent to-transparent z-15" />
+            
+            {/* Holographic info badge inside left poster */}
+            <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl border border-white/5 bg-black/60 backdrop-blur-md z-20">
+              <span className="block font-mono text-[9px] text-orange-500 tracking-wider mb-0.5">RESEARCH INCEPTION</span>
+              <span className="font-sans text-[11px] text-zinc-400 font-medium">SYSTEM CONCEPT ARCHITECTURE SPEC-01</span>
+            </div>
+          </div>
+
+          {/* Titles & Branding */}
+          <div className="space-y-4">
+            <div className="flex items-center space-x-2.5 text-orange-500 font-mono text-[10px] tracking-widest uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
+              <span>PROJECT CORE CONTEXT / 核心企划</span>
+            </div>
+            
+            <h2 className="font-display font-black text-3xl md:text-5xl text-white tracking-tighter leading-none">
+              产品背景 <br />
+              <span className="text-zinc-500 font-mono text-xl md:text-2xl font-light uppercase tracking-widest block mt-2">
+                Product Background
+              </span>
+            </h2>
+            
+            <p className="font-sans text-xs md:text-sm text-zinc-500 leading-relaxed max-w-md">
+              以严谨、高透明度的设计方法论，将原始零散的用户痛点层层剖析，推导并梳理出无缝匹配商业目标的交互设计策略。
+            </p>
+          </div>
+
+        </div>
+
+        {/* Right Column: Q&A Interaction Stack */}
+        <div className="lg:col-span-7 space-y-1 border-t border-white/10 pt-4">
+          
+          {questions.map((item, idx) => {
+            const isExpanded = expandedIndex === idx;
+            
+            return (
+              <div 
+                key={idx}
+                className={`border-b border-white/10 transition-colors duration-300 ${
+                  isExpanded ? 'bg-white/[0.01]' : 'hover:bg-white/[0.005]'
+                }`}
+              >
+                {/* Header click-bar */}
+                <button
+                  onClick={() => setExpandedIndex(isExpanded ? null : idx)}
+                  className="w-full flex items-start justify-between py-6 md:py-8 text-left group transition-all"
+                >
+                  <div className="flex items-start space-x-6 md:space-x-8">
+                    {/* Index Number */}
+                    <span className="font-mono text-sm md:text-base font-medium text-orange-500/80 pt-0.5 select-none">
+                      {item.num}
+                    </span>
+                    
+                    {/* Question text */}
+                    <h3 className={`font-sans text-sm md:text-base lg:text-lg font-bold tracking-tight transition-colors duration-300 pr-4 ${
+                      isExpanded ? 'text-white' : 'text-zinc-400 group-hover:text-white'
+                    }`}>
+                      {item.question}
+                    </h3>
+                  </div>
+
+                  {/* Toggle Indicator Button */}
+                  <div className={`p-1.5 md:p-2 rounded-full border transition-all duration-300 mt-0.5 flex items-center justify-center ${
+                    isExpanded 
+                      ? 'bg-orange-500 border-orange-500 text-black' 
+                      : 'border-white/10 bg-zinc-950 text-zinc-400 group-hover:text-white group-hover:border-white/20'
+                  }`}>
+                    {isExpanded ? (
+                      <Minus className="w-3.5 h-3.5 md:w-4 md:h-4" />
+                    ) : (
+                      <Plus className="w-3.5 h-3.5 md:w-4 md:h-4" />
+                    )}
+                  </div>
+                </button>
+
+                {/* Animated Expandable Answer Panel */}
+                <AnimatePresence initial={false}>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: 'easeInOut' }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pl-12 md:pl-14 pr-4 pb-8 space-y-6">
+                        
+                        {/* Answer text */}
+                        <p className="font-sans text-xs md:text-sm text-zinc-400 leading-relaxed">
+                          {item.answer}
+                        </p>
+
+                        {/* Interactive Image Display underneath */}
+                        <div className="space-y-2">
+                          <span className="inline-flex items-center space-x-1.5 font-mono text-[9px] text-zinc-500 uppercase tracking-widest">
+                            <HelpCircle className="w-3 h-3 text-orange-500" />
+                            <span>CLICK TO ZOOM // 视觉参考大图</span>
+                          </span>
+
+                          <div 
+                            onClick={() => setZoomImage({ src: item.image, title: item.question })}
+                            data-cursor="view" /* Changes pointer into the custom VIEW capsule */
+                            className="relative w-full max-w-xl aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-zinc-950/60 cursor-none group select-none shadow-[0_15px_40px_rgba(0,0,0,0.6)]"
+                          >
+                            <img 
+                              src={item.image} 
+                              alt={item.question} 
+                              className="w-full h-full object-cover opacity-75 group-hover:opacity-90 group-hover:scale-[1.03] transition-all duration-500 ease-out"
+                              referrerPolicy="no-referrer"
+                            />
+                            
+                            {/* Visual backdrop gradient on image */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 z-10" />
+
+                            {/* Info Tag inside image bottom left */}
+                            <div className="absolute bottom-4 left-4 z-20 flex items-center space-x-2">
+                              <span className="px-2 py-0.5 rounded bg-black/80 border border-white/10 text-zinc-400 font-mono text-[8px]">
+                                {item.tag}
+                              </span>
+                              <span className="text-[9px] text-zinc-500 font-mono hidden md:inline">1600 × 1000 PX</span>
+                            </div>
+
+                            {/* Tiny hover icon hint as safe fallback indicator */}
+                            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-15 bg-black/20 backdrop-blur-[1px]">
+                              <div className="p-3 rounded-full bg-orange-500 text-black shadow-lg">
+                                <Eye className="w-5 h-5" />
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+
+        </div>
+
+      </div>
+
+      {/* Massive Full-Screen Image Lightbox (Matches User-Requested Large Format, identical size config to the Fig2 box) */}
+      {zoomImage && (
+        <div
+          onClick={() => setZoomImage(null)}
+          className="fixed inset-0 z-[200000] bg-black/95 backdrop-blur-xl flex items-center justify-center p-6 md:p-12 cursor-pointer transition-opacity duration-300"
+        >
+          {/* Top Info Notice HUD */}
+          <div className="absolute top-6 left-1/2 -translate-x-1/2 font-mono text-[10px] tracking-widest uppercase text-zinc-400 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full z-10 flex items-center space-x-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping" />
+            <span>CLICK ANYWHERE TO CLOSE / 点击任意处关闭</span>
+          </div>
+
+          {/* Close Button top-right */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setZoomImage(null);
+            }}
+            className="absolute top-6 right-6 p-3 rounded-full bg-zinc-900 border border-white/10 text-white hover:text-orange-500 hover:border-orange-500/30 transition-all z-20"
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          {/* Sizing matches precisely the requested gigantic 1380px aspect ratios */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-[92vw] lg:max-w-[1380px] w-full aspect-[16/10] max-h-[85vh] lg:max-h-[88vh] rounded-3xl overflow-hidden border border-white/10 bg-zinc-950 flex items-center justify-center shadow-[0_40px_100px_rgba(0,0,0,0.95)] animate-in fade-in zoom-in-95 duration-250"
+          >
+            <img
+              src={zoomImage.src}
+              alt={zoomImage.title}
+              className="w-full h-full object-cover"
+              referrerPolicy="no-referrer"
+            />
+            
+            {/* Ambient vignette shading over popup */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent pointer-events-none" />
+
+            {/* High-contrast caption bottom panel inside light box */}
+            <div className="absolute bottom-8 left-8 right-8 z-10 text-left space-y-2 select-none">
+              <span className="px-2.5 py-0.5 rounded bg-orange-500/10 border border-orange-500/20 text-orange-400 font-mono text-[9px] uppercase">
+                SPECIFICATION DETAIL / 大图设计规格
+              </span>
+              <h3 className="text-white font-sans font-black text-lg md:text-2xl leading-none tracking-tight">
+                {zoomImage.title}
+              </h3>
+            </div>
+          </div>
+        </div>
+      )}
+
+    </section>
+  );
+}

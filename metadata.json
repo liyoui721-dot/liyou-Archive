@@ -1,0 +1,8 @@
+{
+  "name": "作品集网站",
+  "description": "个人高级科技感作品集网站",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

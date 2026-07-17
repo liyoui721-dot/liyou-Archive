@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yiwen_motion_060</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; color: #fff; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #scene-wrapper {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background: #000;
+    overflow: hidden;
+    transform-origin: center center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(12, 100px);
+    grid-template-rows: repeat(6, 100px);
+    gap: 15px;
+    justify-content: center;
+    align-content: center;
+  }
+  .grid-item {
+    width: 100px;
+    height: 100px;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 900;
+    font-family: monospace;
+    color: #444;
+    transition: background 0.3s, border-color 0.3s;
+    user-select: none;
+    cursor: default;
+  }
+  .grid-item.highlight {
+    color: #ec4899;
+    border-color: #ec4899;
+    background: rgba(236, 72, 153, 0.1);
+  }
+  .hud {
+    position: absolute;
+    color: #ec4899;
+    font-family: monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+<div id="scene-wrapper">
+  <div id="scene">
+    <div class="hud" style="top: 80px; left: 80px;">
+      [KINETIC_TYPO_ENGINE]<br>
+      SYSTEM_GRID: 12x6
+    </div>
+    <div class="hud" style="top: 80px; right: 80px; text-align: right;">
+      SPRING_DAMPING: 0.15<br>
+      STATUS: ACTIVE
+    </div>
+
+    <div class="grid-container" id="grid">
+      <!-- Generated JS Items -->
+    </div>
+
+    <div class="hud" style="bottom: 80px; left: 80px;">
+      SWISS INTERNATIONAL STYLE TYPO CORE
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script>
+const gridContainer = document.getElementById('grid');
+const words = "BILIBILI_YIWEN_MOTION_GRID_EXPERIMENT_DYNAMICS_SPRING_TYPOGRAPHY_KINETIC_FLOW_MATRIX_GLITCH_DAMPING_FORCE_REACTIVE_INTERFACE_ACTIVE";
+const totalItems = 72; // 12 * 6
+
+for (let i = 0; i < totalItems; i++) {
+  const item = document.createElement('div');
+  item.className = 'grid-item';
+  item.textContent = words[i % words.length];
+  gridContainer.appendChild(item);
+}
+
+const items = document.querySelectorAll('.grid-item');
+
+window.addEventListener('mousemove', (e) => {
+  const scene = document.getElementById('scene');
+  const rect = scene.getBoundingClientRect();
+  const scale = rect.width / 1920;
+  
+  // Calculate relative mouse coordinates inside the 1920x1080 scene space
+  const mouseX = (e.clientX - rect.left) / scale;
+  const mouseY = (e.clientY - rect.top) / scale;
+
+  items.forEach((item) => {
+    const itemRect = item.getBoundingClientRect();
+    const itemX = (itemRect.left + itemRect.width / 2 - rect.left) / scale;
+    const itemY = (itemRect.top + itemRect.height / 2 - rect.top) / scale;
+
+    const dx = mouseX - itemX;
+    const dy = mouseY - itemY;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+
+    if (dist < 250) {
+      const force = (250 - dist) / 250;
+      const angle = Math.atan2(dy, dx);
+      
+      // Calculate spring effect displacement
+      const moveX = -Math.cos(angle) * force * 45;
+      const moveY = -Math.sin(angle) * force * 45;
+      const scaleVal = 1 + force * 0.6;
+      const rotateVal = Math.sin(dx * 0.05) * force * 25;
+
+      gsap.to(item, {
+        x: moveX,
+        y: moveY,
+        scale: scaleVal,
+        rotate: rotateVal,
+        borderColor: `rgba(236, 72, 153, ${force})`,
+        color: gsap.utils.interpolate('#444444', '#ffffff', force),
+        backgroundColor: `rgba(236, 72, 153, ${force * 0.2})`,
+        duration: 0.5,
+        ease: 'power2.out'
+      });
+    } else {
+      gsap.to(item, {
+        x: 0,
+        y: 0,
+        scale: 1,
+        rotate: 0,
+        borderColor: '#222222',
+        color: '#444444',
+        backgroundColor: '#111111',
+        duration: 0.8,
+        ease: 'elastic.out(1, 0.3)'
+      });
+    }
+  });
+});
+
+// Scene Resizer
+const scene = document.getElementById('scene');
+function resize() {
+  const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  scene.style.transform = `scale(${scale})`;
+}
+window.addEventListener('resize', resize);
+resize();
+</script>
+</body>
+</html>
