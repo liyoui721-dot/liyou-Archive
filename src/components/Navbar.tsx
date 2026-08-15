@@ -1,76 +1,81 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
-import RollingButton from './RollingButton';
+import { Menu, X } from 'lucide-react';
+import RollingNavLink from './RollingNavLink';
 
-export default function Navbar() {
+interface NavbarProps {
+  onBrandClick?: () => void;
+  onNavigate?: (sectionId: string) => void;
+}
+
+export default function Navbar({ onBrandClick, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 150);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navItems = [
-    { label: '首页', href: '#home' },
-    { label: '历程', href: '#experience' },
-    { label: '作品', href: '#projects' },
-    { label: '优势', href: '#advantages' },
-    { label: '实验室', href: '#lab' },
-    { label: '合作', href: '#contact' },
+    { label: 'ABOUT', href: '#experience', id: 'experience' },
+    { label: 'WORKS', href: '#projects', id: 'projects' },
+    { label: 'LAB', href: '#lab', id: 'lab' },
+    { label: 'CONTACT', href: '#contact', id: 'contact' },
   ];
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 transform ${
         scrolled
-          ? 'bg-[#050508]/80 backdrop-blur-md border-b border-white/5 py-4'
-          : 'bg-transparent py-6'
+          ? 'translate-y-0 bg-[#07070a]/92 backdrop-blur-xl border-b border-white/10 py-3.5 opacity-100 shadow-2xl'
+          : '-translate-y-full opacity-0 pointer-events-none'
       }`}
     >
-      <div className="max-w-[1700px] mx-auto px-6 md:px-12 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#home" className="flex items-center space-x-2 group">
-          <div className="w-8 h-8 rounded-lg bg-orange-500 flex items-center justify-center font-bold text-black text-sm tracking-tighter group-hover:rotate-12 transition-transform duration-300">
-            YW
-          </div>
-          <span className="font-display font-bold text-lg tracking-wider text-white group-hover:text-orange-400 transition-colors duration-300">
-            YIWEN.LAB
+      <div className="max-w-[1750px] mx-auto px-6 md:px-12 flex items-center justify-between">
+        {/* Logo / Brand Name - Dark Mode Inverted */}
+        <a 
+          href="#home" 
+          onClick={(e) => {
+            e.preventDefault();
+            if (onBrandClick) {
+              onBrandClick();
+            }
+          }}
+          className="flex flex-col md:flex-row md:items-baseline md:space-x-4 origin-left scale-[1.1] sm:scale-[1.2] transform my-0.5 group cursor-pointer"
+        >
+          <span className="font-black text-2xl md:text-3xl tracking-tight uppercase text-white font-display font-extrabold group-hover:text-[#0038FF] transition-colors">
+            YIWEN
+          </span>
+          <span className="text-[10px] md:text-xs font-mono tracking-widest text-zinc-400 uppercase font-medium">
+            AI EXPERIENCE DESIGNER
           </span>
         </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-10">
+        {/* Desktop Navigation - Dark Mode Inverted with Rolling Text */}
+        <div className="hidden lg:flex items-center space-x-8">
           {navItems.map((item) => (
-            <a
+            <RollingNavLink
               key={item.href}
               href={item.href}
-              className="font-sans text-xs text-zinc-400 hover:text-white uppercase tracking-widest transition-colors duration-300 relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-orange-500 hover:after:w-full after:transition-all after:duration-300"
-            >
-              {item.label}
-            </a>
+              label={item.label}
+              isDark={true}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e?.preventDefault?.();
+                  onNavigate(item.id);
+                }
+              }}
+            />
           ))}
-        </div>
-
-        {/* Action Button */}
-        <div className="hidden md:block">
-          <RollingButton
-            href="#contact"
-            variant="outline"
-            className="rounded-full"
-            icon={<ArrowUpRight className="w-3.5 h-3.5 text-orange-500" />}
-          >
-            COLLABORATE
-          </RollingButton>
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-zinc-400 hover:text-white focus:outline-none"
+          className="lg:hidden p-2 text-white hover:text-[#0038FF] focus:outline-none"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -78,26 +83,22 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-[#050508]/95 backdrop-blur-xl border-b border-white/5 py-6 px-6 flex flex-col space-y-4 animate-fadeIn">
+        <div className="lg:hidden absolute top-full left-0 w-full bg-[#07070a]/98 backdrop-blur-xl border-b border-white/10 py-6 px-6 flex flex-col space-y-4 shadow-2xl animate-fadeIn">
           {navItems.map((item) => (
-            <a
+            <RollingNavLink
               key={item.href}
               href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-sans text-sm text-zinc-400 hover:text-white uppercase tracking-widest py-2 transition-colors duration-300"
-            >
-              {item.label}
-            </a>
+              label={item.label}
+              isDark={true}
+              onClick={(e) => {
+                setMobileMenuOpen(false);
+                if (onNavigate) {
+                  e?.preventDefault?.();
+                  onNavigate(item.id);
+                }
+              }}
+            />
           ))}
-          <RollingButton
-            href="#contact"
-            onClick={() => setMobileMenuOpen(false)}
-            variant="primary"
-            className="w-full rounded-full"
-            icon={<ArrowUpRight className="w-3.5 h-3.5" />}
-          >
-            COLLABORATE
-          </RollingButton>
         </div>
       )}
     </nav>

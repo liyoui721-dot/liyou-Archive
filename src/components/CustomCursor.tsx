@@ -36,10 +36,21 @@ export default function CustomCursor() {
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      if (target && target.closest('[data-cursor="none"]')) {
-        setCursorType('none');
-      } else if (target && (target.closest('[data-cursor="view"]') || target.closest('.cursor-view-trigger'))) {
+      if (!target) return;
+
+      const cursorAttr = target.closest('[data-cursor]')?.getAttribute('data-cursor');
+      if (cursorAttr === 'view') {
         setCursorType('view');
+      } else if (cursorAttr === 'none') {
+        setCursorType('none');
+      } else if (
+        target.tagName === 'BUTTON' ||
+        target.tagName === 'A' ||
+        target.closest('button') ||
+        target.closest('a') ||
+        target.classList.contains('cursor-pointer')
+      ) {
+        setCursorType('default');
       } else {
         setCursorType('default');
       }
@@ -113,3 +124,5 @@ export default function CustomCursor() {
     </motion.div>
   );
 }
+
+

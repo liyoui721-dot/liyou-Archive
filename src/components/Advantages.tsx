@@ -28,22 +28,22 @@ export default function Advantages() {
 
   const getIcon = (name: string) => {
     switch (name) {
-      case 'zap': return <Zap className="w-5 h-5 text-orange-400" />;
-      case 'cpu': return <Cpu className="w-5 h-5 text-orange-400" />;
-      case 'layout': return <Layout className="w-5 h-5 text-orange-400" />;
-      default: return <Compass className="w-5 h-5 text-orange-400" />;
+      case 'zap': return <Zap className="w-5 h-5 text-[#0038FF]" />;
+      case 'cpu': return <Cpu className="w-5 h-5 text-[#0038FF]" />;
+      case 'layout': return <Layout className="w-5 h-5 text-[#0038FF]" />;
+      default: return <Compass className="w-5 h-5 text-[#0038FF]" />;
     }
   };
 
   return (
     <section id="advantages" className="py-24 md:py-32 bg-[#050508] relative">
-      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-orange-500/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-[#0038FF]/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-[1700px] mx-auto px-6 md:px-12">
         {/* Section Header */}
         <div className="flex flex-col mb-16 md:mb-24">
-          <div className="flex items-center space-x-2 text-orange-400 font-mono text-[10px] tracking-widest uppercase mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+          <div className="flex items-center space-x-2 text-[#0038FF] font-mono text-[10px] tracking-widest uppercase mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0038FF]"></span>
             <span>03 / MY ADVANTAGES</span>
           </div>
           <h2 className="font-display font-bold text-3xl md:text-5xl text-white tracking-tight">
@@ -56,16 +56,16 @@ export default function Advantages() {
           {advantages.map((adv, idx) => (
             <div
               key={idx}
-              className="p-8 md:p-10 border border-white/5 rounded-2xl bg-zinc-900/10 hover:border-orange-500/20 hover:bg-zinc-900/20 transition-all duration-300 flex flex-col justify-between group"
+              className="p-8 md:p-10 border border-white/5 rounded-2xl bg-zinc-900/10 hover:border-[#0038FF]/30 hover:bg-zinc-900/20 transition-all duration-300 flex flex-col justify-between group"
             >
               <div className="space-y-6">
                 {/* Icon Circle */}
-                <div className="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <div className="w-12 h-12 rounded-xl bg-[#0038FF]/10 border border-[#0038FF]/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                   {getIcon(adv.icon)}
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="font-display font-bold text-lg text-white group-hover:text-orange-400 transition-colors duration-300">
+                  <h3 className="font-display font-bold text-lg text-white group-hover:text-[#3B82F6] transition-colors duration-300">
                     {adv.title}
                   </h3>
                   <p className="font-sans text-xs md:text-sm text-zinc-500 leading-relaxed">

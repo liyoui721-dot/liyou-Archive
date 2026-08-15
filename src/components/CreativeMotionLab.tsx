@@ -20,7 +20,7 @@ export default function CreativeMotionLab() {
       subtitle: 'ANALOG DECK SCENIC PLAYER',
       description: '将拟物化黑胶唱片与实时动态声景谱分析（Canvas Frequency Bin Data）深度融合。鼠标滑过时，唱针实现 22 度黄金拟真轨迹贴合，黑胶转盘作物理阻尼（Inertial Friction）旋转，并伴随全息粒子光泽流动，将听觉波形以 120fps 液态光环形态反馈呈递。',
       templateType: 'vinyl',
-      accentColor: '#f97316',
+      accentColor: '#0038FF',
       filename: 'motion_062.html',
       posterImage: 'https://images.unsplash.com/photo-1539628390154-e600f7946585?auto=format&fit=crop&w=600&q=80',
       techStack: ['Web Audio API', 'Canvas 2D', 'GSAP Timeline', 'Polar Coordinate Mapping'],
@@ -91,15 +91,15 @@ export default function CreativeMotionLab() {
   return (
     <section id="lab" className="py-24 bg-[#050508] relative border-b border-white/10 overflow-hidden">
       {/* Background visual asset */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-orange-500/[0.01] rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#0038FF]/[0.02] rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-[1700px] mx-auto px-6 md:px-12">
         
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-16 border-b border-white/10 mb-16">
           <div className="lg:col-span-8">
-            <div className="flex items-center space-x-2 text-orange-500 font-mono text-xs tracking-widest uppercase mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+            <div className="flex items-center space-x-2 text-[#0038FF] font-mono text-xs tracking-widest uppercase mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0038FF]"></span>
               <span>03 // CREATIVE KINETIC PLAYGROUND</span>
             </div>
             <h2 className="font-display font-black text-4xl md:text-7xl text-white tracking-tighter uppercase leading-none">
@@ -213,12 +213,12 @@ export default function CreativeMotionLab() {
                       {/* Top HUD bar of the viewport */}
                       <div className="absolute top-3 left-3 right-3 z-10 px-3 py-2 rounded-lg border border-white/5 bg-black/80 backdrop-blur-md flex items-center justify-between pointer-events-none transition-opacity duration-300 group-hover/iframe:opacity-10">
                         <div className="flex items-center space-x-2">
-                          <span className="w-2 h-2 rounded-full bg-orange-500 animate-ping" />
+                          <span className="w-2 h-2 rounded-full bg-[#0038FF] animate-ping" />
                           <span className="font-mono text-[8px] text-zinc-400 uppercase tracking-widest">
                             CLAUDE ENGINE CORE: {tmpl.filename}
                           </span>
                         </div>
-                        <div className="flex items-center space-x-1 font-mono text-[8px] text-orange-500">
+                        <div className="flex items-center space-x-1 font-mono text-[8px] text-[#0038FF]">
                           <span>LIVE_INTERACTIVE</span>
                         </div>
                       </div>
@@ -263,12 +263,12 @@ export default function CreativeMotionLab() {
 
                       {/* Prompt Blueprint Recipe Box */}
                       <div className="p-4 border border-white/5 rounded-xl bg-black/40 space-y-2 relative group/prompt">
-                        <div className="flex items-center justify-between text-[9px] font-mono text-orange-400">
+                        <div className="flex items-center justify-between text-[9px] font-mono text-[#3B82F6]">
                           <div className="flex items-center space-x-1.5">
                             <Code className="w-3.5 h-3.5" />
                             <span>CLAUDE PROMPT (调优提示词规范)</span>
                           </div>
-                          <span className="text-zinc-600 group-hover/prompt:text-orange-400 transition-colors uppercase">PROMPT_TOKENS_OK</span>
+                          <span className="text-zinc-600 group-hover/prompt:text-[#0038FF] transition-colors uppercase">PROMPT_TOKENS_OK</span>
                         </div>
                         <p className="font-mono text-[10px] text-zinc-400 leading-relaxed line-clamp-3 group-hover/prompt:line-clamp-none transition-all duration-300">
                           "{tmpl.bestPrompt}"
@@ -291,7 +291,7 @@ export default function CreativeMotionLab() {
 
                         {/* Defect fixed */}
                         <div className="p-3 border border-white/5 rounded-lg bg-white/[0.01] space-y-1">
-                          <div className="flex items-center space-x-1.5 font-mono text-[8px] text-orange-400 uppercase">
+                          <div className="flex items-center space-x-1.5 font-mono text-[8px] text-[#3B82F6] uppercase">
                             <Layers className="w-3 h-3" />
                             <span>AI 视觉缺陷校正机制</span>
                           </div>

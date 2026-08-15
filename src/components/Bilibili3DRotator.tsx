@@ -21,7 +21,7 @@ export default function Bilibili3DRotator() {
       title: 'Cairo',
       category: 'EGYPT // NORTH AFRICA',
       videoUrl: 'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?q=80&w=1000&auto=format&fit=crop',
-      accent: 'from-amber-500 to-orange-600',
+      accent: 'from-[#0038FF] to-blue-700',
     },
     {
       id: 'v-2',

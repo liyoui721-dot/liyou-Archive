@@ -7,6 +7,7 @@ import Bilibili3DRotator from './Bilibili3DRotator';
 import ScrollBillboard from './ScrollBillboard';
 import StackedCardsShowcase from './StackedCardsShowcase';
 import ProductBackground from './ProductBackground';
+import ProjectDetailFooter from './ProjectDetailFooter';
 
 interface ProjectDetailProps {
   projectId: string;
@@ -36,21 +37,21 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
     sections: { title: string; subtitle: string; content: string; list?: string[] }[];
   }> = {
     'proj-1': {
-      title: '哔哩哔哩 Peanut AI / 花生 AI 视觉设计与交互动效模版库',
+      title: '哔哩哔哩花生AI音色业务UIUX设计/高级MG动画生产库',
       subtitle: 'BILIBILI PEANUT AI KINETIC DESIGN SYSTEM',
       category: 'AI 视觉设计 / 动效生成开发 / Prompt 调优',
       client: '上海哔哩哔哩科技有限公司花生 AI 项目组',
       role: 'AI 视觉设计实习生 / 动效原型开发工程师',
       timeline: '2026.06 - 至今',
       heroImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80',
-      description: '深度参与哔哩哔哩「花生 AI」视觉交互与动效模板系统的构建。运用 LLM 工程思维（Claude Prompt Tuning）定制与重写超过 150 套高性能 HTML5 动效模板，赋能花生 AI 生成视频具备好莱坞级视觉节奏与流畅转场细节。',
+      description: '负责花生AI的体验及视觉设计。运用 LLM 工程思维（Claude Prompt Tuning）定制与重写超过 400 套高性能 HTML 动效模板，赋能花生 AI 生成视频具备好莱坞级视觉节奏与流畅转场细节。',
       challenge: 'AI 视频算法在生成复杂的文字、插画以及精细 MG 转场动效时，极易产生排版变形、溢出、速度曲线不合人体工程学、视觉抖动等缺陷（AI Hallucinations / Render Artifacts）。如何从视觉算法提示词底层以及前端代码逻辑进行反向设计规范约束，是极具开创性的挑战。',
       solution: '开创“设计指令约束机制”（Visual Instruction Constraint Frame），在 HTML 模板框架中编写高稳定性 CSS 逻辑与 Canvas/GSAP 弹簧曲线方程式。通过针对 Claude 设计并调试 12 套高阶 Prompt 规则，使 AI 生成交互动画的代码成功率与质量表现均产生质的跨越。',
-      tech: ['Claude AI API', 'GSAP Core', 'SVG Coordinates', 'HTML5 Canvas', 'CSS Overdrive'],
+      tech: ['Claude AI API', 'GSAP Core', 'SVG Coordinates', 'HTML Canvas', 'CSS Overdrive'],
       metrics: [
-        { label: '独立交付模版', value: '150+', desc: '套高品质 MG 原生交互动效模版' },
+        { label: '独立交付模版', value: '400+', desc: '套高品质 MG 原生交互动效模版' },
         { label: '算法代码通过率', value: '98.5%', desc: '无需二次人工修复即可供生产调用' },
-        { label: '视频流畅度提升', value: '45%', desc: '通过微秒级物理弹簧阻尼微动微交互' }
+        { label: 'Skill 提效', value: '70%', desc: '调优经验沉淀为 Skill 赋能业务研发' }
       ],
       sections: [
         {
@@ -117,7 +118,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
       client: '视觉设计项目重构与个人先锋商业提案',
       role: '全链路产品体验官 / 主插画手绘师 / UI/UX 专家',
       timeline: '2025.09 - 2026.02',
-      heroImage: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1600&q=80',
+      heroImage: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/xiaokabeijing.png',
       description: '针对“小卡健康”饮食记录与健康统计中的低频、枯燥痛点，进行全周期的商业体验重组。打造拥有极强情感共鸣的 IP 鸭「卡噗 KAPU」，并重构高转化的会员付费核心漏斗。',
       challenge: '常规健康管理应用极易让用户在数天内产生审美疲劳与数据记录惰性。同时，原版本中核心变现页面（会员付费墙）层级混乱、对比度低，面临转化瓶颈。',
       solution: '创造「卡噗 KAPU」鸭 —— “健康不怕慢，噗噗有答案！”，将其深度融合于打卡、记录、成就反馈等高频交互节点。同时对仪表盘进行强横向整合，重塑付费墙漏斗，实现极佳的视觉降噪和高对比度指引。',
@@ -152,7 +153,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
     <div className="bg-[#050508] min-h-screen text-zinc-100 relative">
       
       {/* Decorative top gradient header */}
-      <div className="absolute top-0 left-0 w-full h-[60vh] bg-gradient-to-b from-orange-500/[0.04] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-[60vh] bg-gradient-to-b from-[#0038FF]/[0.04] to-transparent pointer-events-none" />
 
       {/* Outer container */}
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-16 md:py-24 relative z-10">
@@ -161,9 +162,9 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
         <div className="flex justify-between items-center mb-16 border-b border-white/10 pb-8">
           <button
             onClick={onBack}
-            className="group flex items-center space-x-3 text-xs font-mono tracking-widest text-zinc-400 hover:text-orange-500 uppercase transition-colors"
+            className="group flex items-center space-x-3 text-xs font-mono tracking-widest text-zinc-400 hover:text-[#0038FF] uppercase transition-colors"
           >
-            <ArrowLeft className="w-4 h-4 text-orange-500 group-hover:-translate-x-1 transition-transform" />
+            <ArrowLeft className="w-4 h-4 text-[#0038FF] group-hover:-translate-x-1 transition-transform" />
             <span>BACK TO WORKS / 返回作品</span>
           </button>
           
@@ -174,7 +175,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
 
         {/* Huge display typography title */}
         <div className="space-y-4 mb-16">
-          <div className="flex items-center space-x-2 text-orange-500 font-mono text-xs tracking-widest uppercase">
+          <div className="flex items-center space-x-2 text-[#0038FF] font-mono text-xs tracking-widest uppercase">
             <Sparkles className="w-4 h-4 animate-pulse" />
             <span>{project.category}</span>
           </div>
@@ -187,16 +188,16 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
         </div>
 
         {/* Widescreen Hero Render / Mockup Block */}
-        <div className="relative aspect-[21/9] rounded-3xl overflow-hidden border border-white/10 mb-20 bg-zinc-950 group">
+        <div className="relative aspect-[16/9] rounded-3xl overflow-hidden border border-white/10 mb-20 bg-zinc-950 group">
           <div className="absolute inset-0 bg-radial-dark-glow opacity-35" />
           <img
             src={project.heroImage}
             alt={project.title}
-            className="w-full h-full object-cover opacity-80"
+            className="w-full h-full object-cover opacity-80 group-hover:scale-[1.02] transition-transform duration-500"
           />
           
-          {/* Holographic info tag inside hero image */}
-          <div className="absolute bottom-8 left-8 right-8 p-6 rounded-2xl border border-white/5 bg-black/60 backdrop-blur-xl flex flex-wrap justify-between items-center gap-6">
+          {/* Holographic info tag inside hero image (shows only on hover) */}
+          <div className="absolute bottom-8 left-8 right-8 p-6 rounded-2xl border border-white/10 bg-black/85 backdrop-blur-xl flex flex-wrap justify-between items-center gap-6 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out z-20 pointer-events-none group-hover:pointer-events-auto shadow-2xl">
             <div className="flex flex-wrap gap-8">
               <div>
                 <span className="block font-mono text-[9px] text-zinc-500 uppercase tracking-wider mb-1">CLIENT</span>
@@ -204,7 +205,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
               </div>
               <div>
                 <span className="block font-mono text-[9px] text-zinc-500 uppercase tracking-wider mb-1">ROLE</span>
-                <span className="font-sans text-xs text-orange-400 font-bold">{project.role}</span>
+                <span className="font-sans text-xs text-[#3B82F6] font-bold">{project.role}</span>
               </div>
               <div>
                 <span className="block font-mono text-[9px] text-zinc-500 uppercase tracking-wider mb-1">TIMELINE</span>
@@ -234,7 +235,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
             {/* Context/Overview */}
             <div className="space-y-4">
               <div className="flex items-center space-x-2 text-white border-b border-white/5 pb-2">
-                <Target className="w-4 h-4 text-orange-500" />
+                <Target className="w-4 h-4 text-[#0038FF]" />
                 <h3 className="font-display font-bold text-sm tracking-widest uppercase">00 // BACKGROUND OVERVIEW</h3>
               </div>
               <p className="font-sans text-sm md:text-base text-zinc-400 leading-relaxed">
@@ -257,7 +258,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
             {/* Core Solution */}
             <div className="space-y-4">
               <div className="flex items-center space-x-2 text-white border-b border-white/5 pb-2">
-                <Cpu className="w-4 h-4 text-orange-500" />
+                <Cpu className="w-4 h-4 text-[#0038FF]" />
                 <h3 className="font-display font-bold text-sm tracking-widest uppercase">CORE SOLVING ENGINE / 核心解决方案</h3>
               </div>
               <p className="font-sans text-sm md:text-base text-zinc-400 leading-relaxed">
@@ -268,12 +269,12 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
             {/* Dynamic Step breakdowns */}
             <div className="space-y-12">
               {project.sections.map((sec, idx) => (
-                <div key={idx} className="space-y-4 border-l-2 border-orange-500/20 pl-6 relative group">
-                  <div className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-zinc-950 border border-orange-500" />
+                <div key={idx} className="space-y-4 border-l-2 border-[#0038FF]/20 pl-6 relative group">
+                  <div className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-zinc-950 border border-[#0038FF]" />
                   
                   <div className="space-y-1">
-                    <span className="block font-mono text-[9px] text-orange-500 uppercase tracking-wider">{sec.subtitle}</span>
-                    <h4 className="font-display font-black text-lg text-white group-hover:text-orange-400 transition-colors">
+                    <span className="block font-mono text-[9px] text-[#0038FF] uppercase tracking-wider">{sec.subtitle}</span>
+                    <h4 className="font-display font-black text-lg text-white group-hover:text-[#3B82F6] transition-colors">
                       {sec.title}
                     </h4>
                   </div>
@@ -286,7 +287,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
                     <ul className="space-y-2 pt-2 text-xs text-zinc-500">
                       {sec.list.map((li, lidx) => (
                         <li key={lidx} className="flex items-center space-x-2">
-                          <ChevronRight className="w-3.5 h-3.5 text-orange-500/70" />
+                          <ChevronRight className="w-3.5 h-3.5 text-[#0038FF]/70" />
                           <span>{li}</span>
                         </li>
                       ))}
@@ -312,7 +313,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
                 {project.metrics.map((met, idx) => (
                   <div key={idx} className="space-y-1">
                     <span className="block font-mono text-[10px] text-zinc-500 uppercase tracking-widest">{met.label}</span>
-                    <span className="block font-display font-black text-3xl md:text-4xl text-orange-500 tracking-tight text-glow-orange">
+                    <span className="block font-display font-black text-3xl md:text-4xl text-[#0038FF] tracking-tight text-glow-blue">
                       {met.value}
                     </span>
                     <span className="block font-sans text-[11px] text-zinc-400 leading-normal">{met.desc}</span>
@@ -335,7 +336,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
                 </div>
                 <div>
                   <span className="text-zinc-600 block uppercase">COLOR CONSTANTS</span>
-                  <span className="text-zinc-300">#050508 (Canvas), #F97316 (Accent Glow), #FFFFFF (Solid text)</span>
+                  <span className="text-zinc-300">#050508 (Canvas), #0038FF (Klein Blue Accent), #FFFFFF (Solid text)</span>
                 </div>
                 <div>
                   <span className="text-zinc-600 block uppercase">CORE INTERACTION TIME</span>
@@ -381,18 +382,17 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
       {/* Full-width interactive User Feedback Parquee and Floating Social Grid */}
       <UserFeedback projectId={projectId} />
 
-      {/* Product Background Section (for proj-2 and proj-3) */}
-      {(projectId === 'proj-2' || projectId === 'proj-3') && (
-        <ProductBackground projectId={projectId} />
-      )}
+      {/* Product Background Section */}
+      <ProductBackground projectId={projectId} />
 
-      {/* Dynamic 3D Cascade & Big Text Scroll Billboard for AI Mart & Xiaoka Health (proj-2 & proj-3) */}
-      {(projectId === 'proj-2' || projectId === 'proj-3') && (
-        <div className="w-full">
-          <ScrollBillboard projectId={projectId} />
-          <StackedCardsShowcase projectId={projectId} />
-        </div>
-      )}
+      {/* Dynamic 3D Cascade & Big Text Scroll Billboard */}
+      <div className="w-full">
+        <ScrollBillboard projectId={projectId} />
+        <StackedCardsShowcase projectId={projectId} />
+      </div>
+
+      {/* High-Impact Visual Footer with 4-Column Bar, BACK TO WORKS Capsule, and Giant ©2026 Typography */}
+      <ProjectDetailFooter onBack={onBack} />
     </div>
   );
 }

@@ -1,233 +1,266 @@
-import { useEffect, useRef } from 'react';
-import { ArrowDown, Radio } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowDown } from 'lucide-react';
 import { motion } from 'motion/react';
-import RollingButton from './RollingButton';
+import RollingNavLink from './RollingNavLink';
+import HeroInkTrail from './HeroInkTrail';
 
 export default function Hero() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [cookieAccepted, setCookieAccepted] = useState(false);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let animationFrameId: number;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    // Particle class
-    class Particle {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      size: number;
-      alpha: number;
-      targetAlpha: number;
-
-      constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.3;
-        this.vy = (Math.random() - 0.5) * 0.3;
-        this.size = Math.random() * 1.5 + 0.5;
-        this.alpha = Math.random() * 0.5;
-        this.targetAlpha = Math.random() * 0.5 + 0.2;
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0 || this.x > width) this.vx *= -1;
-        if (this.y < 0 || this.y > height) this.vy *= -1;
-
-        // Breathe alpha
-        this.alpha += (this.targetAlpha - this.alpha) * 0.01;
-        if (Math.abs(this.alpha - this.targetAlpha) < 0.02) {
-          this.targetAlpha = Math.random() * 0.5 + 0.1;
-        }
-      }
-
-      draw() {
-        if (!ctx) return;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(249, 115, 22, ${this.alpha})`;
-        ctx.fill();
-      }
-    }
-
-    const particles: Particle[] = Array.from({ length: 80 }, () => new Particle());
-
-    const drawGrid = () => {
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.015)';
-      ctx.lineWidth = 1;
-      const gridSize = 60;
-
-      for (let x = 0; x < width; x += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
-        ctx.stroke();
-      }
-
-      for (let y = 0; y < height; y += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
-        ctx.stroke();
-      }
-    };
-
-    const animate = () => {
-      ctx.fillStyle = 'rgba(5, 5, 8, 0.2)'; // trail effect
-      ctx.fillRect(0, 0, width, height);
-
-      drawGrid();
-
-      // Ambient orange center glow
-      const grad = ctx.createRadialGradient(
-        width / 2,
-        height / 2,
-        10,
-        width / 2,
-        height / 2,
-        Math.max(width, height) * 0.5
-      );
-      grad.addColorStop(0, 'rgba(249, 115, 22, 0.05)');
-      grad.addColorStop(1, 'transparent');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
-      // Render particles
-      particles.forEach((p) => {
-        p.update();
-        p.draw();
-      });
-
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
+  // Staggered right text items
+  const rightTextPills = [
+    { type: 'mono', content: <><span className="text-zinc-400">&gt;</span><span className="font-semibold">AI Experience Designer</span></> },
+    { type: 'sans', content: 'Crafting meaningful interactions' },
+    { type: 'sans', content: 'between humans and' },
+    { type: 'sans', content: 'intelligence.' }
+  ];
 
   return (
-    <section id="home" className="relative w-full h-screen overflow-hidden flex items-center justify-center bg-[#050508]">
-      {/* Interactive Particle Canvas */}
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
+    <div id="home" className="relative w-full min-h-screen bg-white text-black font-sans flex flex-col justify-between select-none overflow-hidden pt-0">
+      <HeroInkTrail />
+      
+      {/* --- HEADER TOP BAR --- */}
+      <motion.div 
+        initial={{ y: -60, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
+        className="relative z-20 w-full border-b border-black/15 bg-white py-3.5"
+      >
+        <div className="max-w-[1750px] mx-auto px-6 md:px-12 flex items-center justify-between">
+          {/* Logo / Brand Name */}
+          <div className="flex flex-col md:flex-row md:items-baseline md:space-x-4 origin-left scale-[1.1] sm:scale-[1.2] transform my-0.5">
+            <span className="font-black text-2xl md:text-3xl tracking-tight uppercase text-black font-display font-extrabold">
+              YIWEN
+            </span>
+            <span className="text-[10px] md:text-xs font-mono tracking-widest text-black/60 uppercase font-medium">
+              AI EXPERIENCE DESIGNER
+            </span>
+          </div>
 
-      {/* Decorative radial overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050508] via-transparent to-transparent pointer-events-none" />
+          {/* Navigation Items with Radio Indicator Circles */}
+          <div className="hidden lg:flex items-center space-x-8">
+            <RollingNavLink href="#experience" label="ABOUT" />
+            <RollingNavLink href="#projects" label="WORKS" />
+            <RollingNavLink href="#lab" label="LAB" />
+            <RollingNavLink href="#contact" label="CONTACT" />
+          </div>
 
-      {/* Content */}
-      <div className="relative z-10 text-center max-w-[1700px] mx-auto px-6 flex flex-col items-center">
-        {/* Live Signal Indicator */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-[10px] font-mono tracking-widest uppercase mb-8"
+          {/* Mobile indicator */}
+          <div className="lg:hidden text-xs font-mono tracking-widest text-black/70 uppercase">
+            2026 PORTFOLIO
+          </div>
+        </div>
+      </motion.div>
+
+      {/* --- MAIN HERO COVER AREA --- */}
+      <div className="relative flex-1 w-full max-w-[1750px] mx-auto px-4 md:px-12 flex flex-col justify-center items-start my-auto py-8 sm:py-12">
+        
+        {/* RIGHT SIDE TEXT BLOCK - Starts rolling when Row 3 is halfway (~1.05s) */}
+        <div className="absolute right-6 md:right-16 top-2 md:top-6 z-20 text-right pointer-events-none max-w-[260px] md:max-w-[320px] origin-top-right scale-[0.67]">
+          <div className="flex flex-col items-end space-y-1 font-sans">
+            {rightTextPills.map((pill, idx) => (
+              <div key={idx} className="overflow-hidden py-0.5" style={{ perspective: '600px', transformStyle: 'preserve-3d' }}>
+                <motion.div
+                  initial={{ y: '120%', rotateX: -85, opacity: 0, z: -30 }}
+                  animate={{ y: '0%', rotateX: 0, opacity: 1, z: 0 }}
+                  transition={{ 
+                    duration: 1.0, 
+                    ease: [0.16, 1, 0.3, 1], 
+                    delay: 1.05 + idx * 0.1 
+                  }}
+                  style={{ transformOrigin: '50% 100% -20px' }}
+                  className={
+                    pill.type === 'mono'
+                      ? "bg-black text-white px-3.5 py-1.5 text-[14px] md:text-[17px] font-mono tracking-wide flex items-center space-x-2 rounded-xs shadow-md"
+                      : "bg-black text-white px-3.5 py-1.5 text-[14px] md:text-[17px] font-sans tracking-tight shadow-md"
+                  }
+                >
+                  {pill.content}
+                </motion.div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* GIANT TYPOGRAPHY COVER LINES (Letter-by-Letter 3D Barrel Roll) */}
+        <div className="w-full flex flex-col space-y-0 font-black text-black tracking-tighter uppercase font-display select-none leading-[0.82] py-2 translate-x-[80px]">
+          {/* ROW 1: DESIGNING */}
+          <div className="w-full flex justify-start items-center text-[9.6vw] sm:text-[9.3vw] md:text-[8.5vw] lg:text-[7.8vw] xl:text-[146px]">
+            <RollingWord word="DESIGNING" baseDelay={0.15} letterStagger={0.06} />
+          </div>
+
+          {/* ROW 2: INTELLIGENCE - Starts when ROW 1 is halfway (~0.45s) */}
+          <div className="w-full flex justify-start items-center pl-[1vw] md:pl-[2.5vw] text-[9.6vw] sm:text-[9.3vw] md:text-[8.5vw] lg:text-[7.8vw] xl:text-[146px] mt-[8px] sm:mt-[14px]">
+            <RollingWord word="INTELLIGENCE" baseDelay={0.45} letterStagger={0.055} />
+          </div>
+
+          {/* ROW 3: FOR EXPERIENCE - Starts when ROW 2 is halfway (~0.80s) */}
+          <div className="w-full flex items-start justify-start whitespace-nowrap gap-x-[1.2vw] md:gap-x-[1.8vw] text-[9.6vw] sm:text-[9.3vw] md:text-[8.5vw] lg:text-[7.8vw] xl:text-[146px] mt-[8px] sm:mt-[14px]">
+            <RollingWord word="FOR" baseDelay={0.80} letterStagger={0.05} startIndex={0} />
+            <RollingWord word="EXPERIENCE" baseDelay={0.80} letterStagger={0.05} startIndex={3} />
+          </div>
+        </div>
+
+      </div>
+
+      {/* --- BOTTOM DECORATIVE MULTI-LEVEL RHYTHMIC LINE FRAME --- */}
+      {/* Starts growing from bottom at 1.1s (when ROW 3 is halfway) */}
+      <div className="relative z-20 w-full bg-white flex flex-col pointer-events-none mt-auto">
+        {/* Level 1: Ultra Thin Top Line (1px) */}
+        <motion.div 
+          initial={{ scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 1.42 }}
+          style={{ transformOrigin: 'bottom' }}
+          className="w-full h-[1px] bg-black" 
+        />
+        
+        {/* White Gap 1 */}
+        <div className="w-full h-3 sm:h-4 md:h-5 bg-white" />
+        
+        {/* Level 2: Thin Line (2px) */}
+        <motion.div 
+          initial={{ scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 1.34 }}
+          style={{ transformOrigin: 'bottom' }}
+          className="w-full h-[2px] bg-black" 
+        />
+        
+        {/* White Gap 2 */}
+        <div className="w-full h-2 sm:h-3 md:h-4 bg-white" />
+        
+        {/* Level 3: Medium Line (5px) */}
+        <motion.div 
+          initial={{ scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 1.25 }}
+          style={{ transformOrigin: 'bottom' }}
+          className="w-full h-[4px] sm:h-[5px] bg-black" 
+        />
+        
+        {/* White Gap 3 */}
+        <div className="w-full h-1.5 sm:h-2 md:h-2.5 bg-white" />
+        
+        {/* Level 4: Thick Line (10px) */}
+        <motion.div 
+          initial={{ scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 1.16 }}
+          style={{ transformOrigin: 'bottom' }}
+          className="w-full h-[8px] sm:h-[10px] md:h-[12px] bg-black" 
+        />
+
+        {/* White Gap 4 */}
+        <div className="w-full h-1 sm:h-1.5 md:h-2 bg-white" />
+        
+        {/* Bottom Solid Black Block */}
+        <motion.div 
+          initial={{ scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 1.08 }}
+          style={{ transformOrigin: 'bottom' }}
+          className="w-full h-[65px] sm:h-[85px] md:h-[105px] bg-black relative flex items-center justify-between px-6 md:px-12 text-xs font-mono tracking-widest uppercase font-semibold text-white/80"
         >
-          <Radio className="w-3 h-3 animate-pulse" />
-          <span>PORTFOLIO v2.0 - ONLINE</span>
-        </motion.div>
-
-        {/* Big Displays */}
-        <motion.h1
-          initial={{ 
-            opacity: 0.1, 
-            y: -120, 
-            scale: 0.6 
-          }}
-          animate={{ 
-            opacity: [0.1, 0.5, 0.5, 1],
-            y: [-120, 0, 0, 0],
-            scale: [0.6, 0.6, 0.6, 1]
-          }}
-          transition={{
-            duration: 2.6,
-            times: [0, 0.35, 0.55, 1],
-            ease: [0.16, 1, 0.3, 1]
-          }}
-          className="font-display font-bold text-5xl md:text-8xl lg:text-[110px] text-white tracking-tighter leading-none mb-6 max-w-4xl relative select-none"
-        >
-          KINETIC <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-200">MOTION</span> LAB
-
-          {/* White Sweep Overlay */}
-          <motion.span
-            className="absolute inset-0 pointer-events-none select-none text-transparent bg-clip-text font-display font-bold text-5xl md:text-8xl lg:text-[110px] tracking-tighter leading-none"
-            style={{
-              backgroundImage: 'linear-gradient(120deg, transparent 35%, rgba(255,255,255,1) 50%, transparent 65%)',
-              backgroundSize: '300% 100%',
-              backgroundRepeat: 'no-repeat',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-            }}
-            animate={{
-              backgroundPosition: ['150% 0%', '-150% 0%']
-            }}
-            transition={{
-              delay: 1.5,
-              duration: 1.4,
-              ease: "easeInOut"
-            }}
+          {/* Inner Content with smooth fade in */}
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 1.35 }}
+            className="w-full flex items-center justify-between"
           >
-            KINETIC MOTION LAB
-          </motion.span>
-        </motion.h1>
+            {/* Left Label */}
+            <div className="flex items-center space-x-3">
+              <span className="w-2.5 h-2.5 bg-[#0038FF] rounded-full animate-ping" />
+              <span className="text-white text-xs sm:text-sm tracking-widest">KINETIC MOTION LAB</span>
+            </div>
 
-        {/* Subtitles */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.5 }}
-          className="font-sans text-xs md:text-sm text-zinc-400 tracking-[0.3em] uppercase max-w-xl leading-relaxed mb-12"
-        >
-          易文的个人作品集 —— 专注高阶 HTML 动效模版、动态图形交互与全息黑胶视觉引擎
-        </motion.p>
+            {/* Center Floating Cookie Pill Badge */}
+            {!cookieAccepted && (
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto hidden sm:flex items-center space-x-2 bg-black border border-white/20 text-white px-4 py-2 rounded-lg text-xs shadow-2xl">
+                <span className="font-puhuiti" style={{ fontFamily: '"Alibaba PuHuiTi", "Alibaba PuHuiTi 3.0", "AlibabaPuHuiTi", "PingFang SC", "Microsoft YaHei", sans-serif' }}>这里记录我对AI、设计与体验的持续探索 ✦</span>
+                <button 
+                  onClick={() => setCookieAccepted(true)}
+                  className="ml-2 bg-white text-black font-bold px-2.5 py-0.5 rounded text-[11px] hover:bg-[#0038FF] hover:text-white transition-colors cursor-pointer"
+                >
+                  OK
+                </button>
+              </div>
+            )}
 
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4"
-        >
-          <RollingButton
-            href="#projects"
-            variant="primary"
-            className="rounded-full"
-          >
-            EXPLORE WORKS
-          </RollingButton>
-          <RollingButton
-            href="#lab"
-            variant="outline"
-            className="rounded-full"
-          >
-            CREATIVE MOTION LAB
-          </RollingButton>
+            {/* Right Scroll Indicator */}
+            <a href="#projects" className="pointer-events-auto flex items-center space-x-2 text-white hover:text-[#0038FF] transition-colors">
+              <span className="text-xs sm:text-sm">SCROLL DOWN TO REVEAL</span>
+              <ArrowDown className="w-4 h-4 text-[#0038FF] animate-bounce" />
+            </a>
+          </motion.div>
         </motion.div>
       </div>
 
-      {/* Scroll Down Hint */}
-      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center space-y-2 text-zinc-500 hover:text-orange-400 transition-colors duration-300 cursor-pointer z-20">
-        <span className="font-mono text-[9px] uppercase tracking-[0.2em]">向下滚动</span>
-        <ArrowDown className="w-4 h-4 animate-bounce" />
-      </div>
-    </section>
+    </div>
   );
 }
+
+// Helper component for 3D floor-flipping letters (Flat on ground -> Stand up vertical)
+function RollingWord({
+  word,
+  baseDelay,
+  letterStagger = 0.05,
+  startIndex = 0,
+}: {
+  word: string;
+  baseDelay: number;
+  letterStagger?: number;
+  startIndex?: number;
+}) {
+  return (
+    <span 
+      className="inline-flex py-1 overflow-visible" 
+      style={{ 
+        perspective: '800px', 
+        perspectiveOrigin: '50% 85%', 
+        transformStyle: 'preserve-3d' 
+      }}
+    >
+      {word.split('').map((char, index) => (
+        <span 
+          key={index} 
+          className="inline-block relative overflow-visible"
+          style={{ transformStyle: 'preserve-3d' }}
+        >
+          <motion.span
+            initial={{ 
+              rotateX: -92, 
+              y: '65%', 
+              z: -50,
+              opacity: 0,
+              filter: 'brightness(0.3)'
+            }}
+            animate={{ 
+              rotateX: 0, 
+              y: '0%', 
+              z: 0,
+              opacity: 1,
+              filter: 'brightness(1)'
+            }}
+            transition={{
+              duration: 1.35,
+              ease: [0.16, 1, 0.3, 1],
+              delay: baseDelay + (startIndex + index) * letterStagger,
+            }}
+            style={{ 
+              transformOrigin: '50% 100%', 
+              display: 'inline-block',
+              transformStyle: 'preserve-3d',
+              backfaceVisibility: 'hidden',
+              willChange: 'transform, opacity, filter'
+            }}
+          >
+            {char}
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+

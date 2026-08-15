@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Plus, Minus, X, HelpCircle, Eye } from 'lucide-react';
+import { Plus, Minus, HelpCircle, Eye } from 'lucide-react';
+import InteractiveImageLightbox from './InteractiveImageLightbox';
 
 interface ProductBackgroundProps {
   projectId: string;
@@ -15,8 +16,47 @@ interface QuestionItem {
 }
 
 export default function ProductBackground({ projectId }: ProductBackgroundProps) {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(0); // Default open the first one for nice staging
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null); // Default closed as requested
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [isInitialHoverEntry, setIsInitialHoverEntry] = useState<boolean>(true);
   const [zoomImage, setZoomImage] = useState<{ src: string; title: string } | null>(null);
+  
+  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    if (expandedIndex !== null) {
+      const targetEl = itemRefs.current[expandedIndex];
+      if (targetEl) {
+        const timer = setTimeout(() => {
+          const rect = targetEl.getBoundingClientRect();
+          const targetY = window.scrollY + rect.top - 120; // Comfortable scroll padding
+          window.scrollTo({
+            top: targetY,
+            behavior: 'smooth'
+          });
+        }, 100);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [expandedIndex]);
+
+  useEffect(() => {
+    if (hoveredIndex !== null && isInitialHoverEntry) {
+      const timer = setTimeout(() => {
+        setIsInitialHoverEntry(false);
+      }, 150);
+      return () => clearTimeout(timer);
+    }
+  }, [hoveredIndex, isInitialHoverEntry]);
+
+  const handleHoverItem = (idx: number) => {
+    if (hoveredIndex === null) {
+      setIsInitialHoverEntry(true);
+    } else if (hoveredIndex !== idx) {
+      setIsInitialHoverEntry(false);
+    }
+    setHoveredIndex(idx);
+  };
 
   // Content for AI Mart (proj-2)
   const proj2Questions: QuestionItem[] = [
@@ -52,7 +92,7 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
       num: '05',
       question: '情绪版 // Moodboard Inspiration',
       answer: '设计灵感源于塞伯朋克黑客终端、硬核太空舱仪表面板、高级定制跑车发光饰板以及实体集换式卡牌（TCG）。通过‘超深背景底色 + 拟光悬浮边缘 + 物理压凹反差’的视觉拼贴，确立了极致硬核、高频互动、未来奢华的独特极客美学基因，为团队提供核心设计方向灵感。',
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/qingxuban.png',
       tag: 'ESTHETIC_MOODBOARD'
     },
     {
@@ -98,7 +138,7 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
       num: '05',
       question: '情绪版 // Moodboard Inspiration',
       answer: '视觉风格主张‘温暖治愈、轻松律动、日常陪伴’。汲取北欧极简插画、夏日海滩冲浪运动、治愈系卡通生活方式的轻快氛围。以大面积温暖圆角、软糯手绘微动效以及呼吸感十足的纯净色调，传达出‘健康不怕慢，噗噗有答案’的温暖生活态度。',
-      image: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=1600&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/qingxuban.png',
       tag: 'PASTEL_HEALTH_MOODBOARD'
     },
     {
@@ -110,12 +150,64 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
     }
   ];
 
-  const questions = projectId === 'proj-2' ? proj2Questions : proj3Questions;
+  // Content for Bilibili Peanut AI (proj-1)
+  const proj1Questions: QuestionItem[] = [
+    {
+      num: '01',
+      question: '用户反馈与研发痛点汇总 // User Feedback & Engineering Pain Points',
+      answer: '针对 AI 视频生成及 H5 动效中，文字排版溢出撕裂、动画缺乏卡点阻尼感、渲染卡顿与 AI 幻觉（Render Artifacts）等痛点，收集并分析 1000+ 视频生成样例，建立高精度视觉缺陷控制矩阵。',
+      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80',
+      tag: 'AI_BUG_MATRIX_DATA'
+    },
+    {
+      num: '02',
+      question: '业务目标 // Business Objectives',
+      answer: '构建哔哩哔哩「花生 AI」底层动效模版与提示词（Prompt）约束体系，产出 400+ 套高品质 MG 交互动效模版，使大模型直接生成 HTML/Canvas 动画代码的通过率提升至 98.5% 以上，大幅降低人工修复成本。',
+      image: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1600&q=80',
+      tag: 'PROMPT_SYSTEM_TARGETS'
+    },
+    {
+      num: '03',
+      question: '设计目标：根据痛点得出设计目标 // Design Objectives',
+      answer: '围绕‘提升生成稳定性、注入高级物理质感、反哺算法引擎’三大核心，确定目标：1. 【结构化 Prompt 规则约束】将设计原则量化为硬规则代码限制；2. 【GSAP 物理阻尼阻抗算法】赋予 2D/3D 动效重力与弹簧回弹；3. 【缺陷归档白皮书】引导引擎迭代。',
+      image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1600&q=80',
+      tag: 'KINETIC_DESIGN_PILLARS'
+    },
+    {
+      num: '04',
+      question: '竞品与行业标杆分析 // Competitive Analysis',
+      answer: '对比 Runway, Pika, Sora 等 AI 视频工具。竞品在文字动效与局部高频微动效上普遍存在机械卡顿或排版撕裂。花生 AI 动效库融合 B 站弹幕文化与极客科技美学，打造高流畅、弹性自然且高度拟真的动画体验。',
+      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80',
+      tag: 'COMPETITIVE_AI_MOTION'
+    },
+    {
+      num: '05',
+      question: '情绪版与动效基因 // Moodboard & Motion DNA',
+      answer: '灵感汲取自 B 站高能弹幕、赛博朋克 HUD 视效、黑胶唱片物理旋转以及胡克定律弹簧回弹。以高饱和调性、流式几何网格与高帧率粒子运动，传达出充满灵动节奏与好莱坞级质感的 AI 视频视觉基底。',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/qingxuban.png',
+      tag: 'CYBER_MOTION_MOODBOARD'
+    },
+    {
+      num: '06',
+      question: '颜色与视觉 Token 定义 // Color Token Definition',
+      answer: '主色：#0038FF（克莱因蓝高能脉冲，注入强科技感染力）；辅色：#FB7299（B 站经典高饱和哔哩粉，点亮高能卡点）；背景：#050508（宇宙深空高密暗黑 Canvas）；文本与高光：#FFFFFF & #3B82F6（发光轨迹线框）。',
+      image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1600&q=80',
+      tag: 'BILIBILI_COLOR_SYSTEM'
+    }
+  ];
+
+  const questions = projectId === 'proj-1'
+    ? proj1Questions
+    : projectId === 'proj-2'
+    ? proj2Questions
+    : proj3Questions;
 
   // Left side poster image
-  const leftPoster = projectId === 'proj-2'
+  const leftPoster = projectId === 'proj-1'
+    ? 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80'
+    : projectId === 'proj-2'
     ? 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1000&q=80'
-    : 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1000&q=80';
+    : 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/xiaokabeijing.png';
 
   return (
     <section 
@@ -123,92 +215,166 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
       className="relative w-full bg-[#050508] border-b border-white/10 py-24 px-6 md:px-12 lg:px-20 overflow-hidden"
     >
       {/* Dynamic Ambient Glow Behind Section */}
-      <div className="absolute top-1/4 -left-1/4 w-[600px] h-[600px] bg-orange-500/[0.03] rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/4 -left-1/4 w-[600px] h-[600px] bg-[#0038FF]/[0.03] rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-1/4 w-[600px] h-[600px] bg-emerald-500/[0.02] rounded-full blur-[160px] pointer-events-none" />
 
-      {/* Two-Column Layout */}
-      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start relative z-10">
+      {/* Header Banner - Horizontal layout where title and poster are side-by-side */}
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center border-b border-white/10 pb-16 mb-16 relative z-10">
         
-        {/* Left Column: Visual Poster & Huge Title */}
-        <div className="lg:col-span-5 space-y-10 lg:sticky lg:top-24">
+        {/* Left Side: Title Area */}
+        <div className="lg:col-span-8 space-y-4">
+          <div className="flex items-center space-x-2.5 text-[#0038FF] font-mono text-[10px] tracking-widest uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0038FF] animate-pulse" />
+            <span>PROJECT CORE CONTEXT / 核心企划</span>
+          </div>
           
-          {/* Aesthetic Rounded Image Card */}
-          <div className="relative group overflow-hidden rounded-[24px] border border-white/10 bg-zinc-950/60 shadow-[0_30px_80px_rgba(0,0,0,0.8)] w-[166px] h-[240px]">
+          <h2 className="font-display font-black text-3xl md:text-5xl text-white tracking-tighter leading-none">
+            产品背景 <br />
+            <span className="text-zinc-500 font-mono text-xl md:text-2xl font-light uppercase tracking-widest block mt-2">
+              Product Background
+            </span>
+          </h2>
+          
+          <p className="font-sans text-xs md:text-sm text-zinc-500 leading-relaxed max-w-2xl">
+            以严谨、高透明度的设计方法论，将原始零散的用户痛点层层剖析，推导并梳理出无缝匹配商业目标的交互设计策略。
+          </p>
+        </div>
+
+        {/* Right Side: Elegant Small Poster Badge */}
+        <div className="lg:col-span-4 flex justify-start lg:justify-end">
+          <div 
+            onClick={() => setZoomImage({ src: leftPoster, title: 'Product Background Spec' })}
+            data-cursor="view"
+            className="relative group overflow-hidden rounded-[24px] border border-white/10 bg-zinc-950/60 shadow-[0_30px_80px_rgba(0,0,0,0.8)] w-[166px] h-[240px] cursor-none select-none"
+          >
             <div className="absolute inset-0 bg-radial-dark-glow opacity-30 z-10" />
             <img 
               src={leftPoster} 
               alt="Product Background Spec" 
               className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out"
               style={{ width: '166px', height: '240px' }}
+              referrerPolicy="no-referrer"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#050508] via-transparent to-transparent z-15" />
             
             {/* Holographic info badge inside left poster */}
-            <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl border border-white/5 bg-black/60 backdrop-blur-md z-20">
-              <span className="block font-mono text-[9px] text-orange-500 tracking-wider mb-0.5">RESEARCH INCEPTION</span>
+            <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl border border-white/5 bg-black/60 backdrop-blur-md z-20 pointer-events-none">
+              <span className="block font-mono text-[9px] text-[#0038FF] tracking-wider mb-0.5">RESEARCH INCEPTION</span>
               <span className="font-sans text-[11px] text-zinc-400 font-medium">SYSTEM CONCEPT ARCHITECTURE SPEC-01</span>
             </div>
           </div>
-
-          {/* Titles & Branding */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2.5 text-orange-500 font-mono text-[10px] tracking-widest uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-              <span>PROJECT CORE CONTEXT / 核心企划</span>
-            </div>
-            
-            <h2 className="font-display font-black text-3xl md:text-5xl text-white tracking-tighter leading-none">
-              产品背景 <br />
-              <span className="text-zinc-500 font-mono text-xl md:text-2xl font-light uppercase tracking-widest block mt-2">
-                Product Background
-              </span>
-            </h2>
-            
-            <p className="font-sans text-xs md:text-sm text-zinc-500 leading-relaxed max-w-md">
-              以严谨、高透明度的设计方法论，将原始零散的用户痛点层层剖析，推导并梳理出无缝匹配商业目标的交互设计策略。
-            </p>
-          </div>
-
         </div>
+      </div>
 
-        {/* Right Column: Q&A Interaction Stack */}
-        <div className="lg:col-span-7 space-y-1 border-t border-white/10 pt-4">
-          
+      {/* Full-Width Accordion Questions (Spans completely across the screen space) */}
+      <div className="max-w-[1400px] mx-auto relative z-10 w-full">
+        <div 
+          className="space-y-1 border-t border-white/10 pt-4 relative animate-in fade-in duration-500"
+          onMouseLeave={() => {
+            setHoveredIndex(null);
+            setIsInitialHoverEntry(true);
+          }}
+        >
           {questions.map((item, idx) => {
             const isExpanded = expandedIndex === idx;
+            const isHovered = hoveredIndex === idx;
             
+            // Dynamic text and button colors matching active states
+            const isAnyHovered = hoveredIndex !== null;
+            
+            // Index Text Color
+            let indexColor = "text-[#0038FF]/85 transition-colors duration-300";
+            if (!isExpanded && isHovered) {
+              indexColor = "text-black font-black transition-colors duration-200";
+            } else if (isAnyHovered && !isExpanded) {
+              indexColor = "text-zinc-600 opacity-60 transition-colors duration-300";
+            } else if (isExpanded) {
+              indexColor = "text-[#0038FF] font-bold transition-colors duration-300";
+            }
+
+            // Question Title Color
+            let questionColor = "text-zinc-400 group-hover:text-white transition-colors duration-300";
+            if (!isExpanded && isHovered) {
+              questionColor = "text-black font-extrabold transition-colors duration-200";
+            } else if (isAnyHovered && !isExpanded) {
+              questionColor = "text-zinc-600 opacity-40 transition-colors duration-300";
+            } else if (isExpanded) {
+              questionColor = "text-white font-black transition-colors duration-300";
+            }
+
+            // Toggle Icon Button Classes
+            let toggleBtnClasses = "border-white/10 bg-zinc-950 text-zinc-400 group-hover:text-white group-hover:border-white/20";
+            if (!isExpanded && isHovered) {
+              toggleBtnClasses = "bg-black border-black text-white scale-110 shadow-md transition-all duration-200";
+            } else if (isAnyHovered && !isExpanded) {
+              toggleBtnClasses = "border-white/5 bg-zinc-950/20 text-zinc-600 opacity-30 scale-95 transition-all duration-300";
+            } else if (isExpanded) {
+              toggleBtnClasses = "bg-[#0038FF] border-[#0038FF] text-white shadow-[0_0_15px_rgba(0,56,255,0.4)] transition-all duration-300";
+            }
+
             return (
               <div 
                 key={idx}
-                className={`border-b border-white/10 transition-colors duration-300 ${
-                  isExpanded ? 'bg-white/[0.01]' : 'hover:bg-white/[0.005]'
-                }`}
+                ref={(el) => { itemRefs.current[idx] = el; }}
+                className="relative border-b border-white/10 transition-colors duration-300"
               >
-                {/* Header click-bar */}
+                {/* Header click-bar (Full width, contains white hover highlight & click wipe) */}
                 <button
                   onClick={() => setExpandedIndex(isExpanded ? null : idx)}
-                  className="w-full flex items-start justify-between py-6 md:py-8 text-left group transition-all"
+                  onMouseEnter={() => handleHoverItem(idx)}
+                  className="w-full flex items-center justify-between py-6 md:py-8 text-left group transition-all relative z-10 px-4 rounded-xl select-none overflow-hidden"
                 >
-                  <div className="flex items-start space-x-6 md:space-x-8">
+                  {/* 
+                    Fluid Liquid Hover White Card:
+                    - Initial entry expands vertically from center (scaleY 0 -> 1)
+                    - Once active, sliding across cards uses layoutId with initial={false}, staying at 100% opacity with ~0.2s liquid dragging inertia lag
+                  */}
+                  {!isExpanded && isHovered && (
+                    <motion.div
+                      layoutId="hover-highlighter-badge"
+                      initial={isInitialHoverEntry ? { scaleY: 0, opacity: 0 } : false}
+                      animate={isInitialHoverEntry ? { scaleY: 1, opacity: 1 } : { opacity: 1 }}
+                      exit={{ scaleY: 0, opacity: 0 }}
+                      style={isInitialHoverEntry ? { originY: 0.5 } : undefined}
+                      className="absolute inset-0 bg-white rounded-xl pointer-events-none z-0 shadow-[0_10px_35px_rgba(255,255,255,0.25)]"
+                      transition={{
+                        type: "spring",
+                        stiffness: 75,
+                        damping: 17,
+                        mass: 1.35,
+                      }}
+                    />
+                  )}
+
+                  {/* 
+                    Click Collapse-Up Animation:
+                    When clicked to expand, a white background wipes up from the bottom edge to the top edge (originY: 0, scaleY: 1 -> 0)
+                  */}
+                  {isExpanded && (
+                    <motion.div
+                      key={`click-wipe-${idx}`}
+                      initial={{ scaleY: 1 }}
+                      animate={{ scaleY: 0 }}
+                      style={{ originY: 0 }}
+                      transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute inset-0 bg-white rounded-xl pointer-events-none z-0 shadow-lg"
+                    />
+                  )}
+
+                  <div className="flex items-center space-x-6 md:space-x-8 relative z-10">
                     {/* Index Number */}
-                    <span className="font-mono text-sm md:text-base font-medium text-orange-500/80 pt-0.5 select-none">
+                    <span className={`font-mono text-sm md:text-base ${indexColor}`}>
                       {item.num}
                     </span>
                     
                     {/* Question text */}
-                    <h3 className={`font-sans text-sm md:text-base lg:text-lg font-bold tracking-tight transition-colors duration-300 pr-4 ${
-                      isExpanded ? 'text-white' : 'text-zinc-400 group-hover:text-white'
-                    }`}>
+                    <h3 className={`font-sans text-sm md:text-base lg:text-lg tracking-tight pr-4 ${questionColor}`}>
                       {item.question}
                     </h3>
                   </div>
 
                   {/* Toggle Indicator Button */}
-                  <div className={`p-1.5 md:p-2 rounded-full border transition-all duration-300 mt-0.5 flex items-center justify-center ${
-                    isExpanded 
-                      ? 'bg-orange-500 border-orange-500 text-black' 
-                      : 'border-white/10 bg-zinc-950 text-zinc-400 group-hover:text-white group-hover:border-white/20'
-                  }`}>
+                  <div className={`p-1.5 md:p-2 rounded-full border flex items-center justify-center relative z-10 ${toggleBtnClasses}`}>
                     {isExpanded ? (
                       <Minus className="w-3.5 h-3.5 md:w-4 md:h-4" />
                     ) : (
@@ -217,123 +383,104 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
                   </div>
                 </button>
 
-                {/* Animated Expandable Answer Panel */}
+                {/* Animated Expandable Answer Panel (Seamlessly integrated inside item row without inner nested card container) */}
                 <AnimatePresence initial={false}>
                   {isExpanded && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: 'easeInOut' }}
-                      className="overflow-hidden"
+                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden relative z-10"
                     >
-                      <div className="pl-12 md:pl-14 pr-4 pb-8 space-y-6">
+                      <motion.div
+                        initial={{ y: 20, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={{ y: 20, opacity: 0 }}
+                        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                        className="pl-4 md:pl-14 pr-4 pb-12 pt-2 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start"
+                      >
                         
-                        {/* Answer text */}
-                        <p className="font-sans text-xs md:text-sm text-zinc-400 leading-relaxed">
-                          {item.answer}
-                        </p>
-
-                        {/* Interactive Image Display underneath */}
-                        <div className="space-y-2">
+                        {/* Left Column: Mockup Image Container */}
+                        <div className="lg:col-span-5 space-y-3">
                           <span className="inline-flex items-center space-x-1.5 font-mono text-[9px] text-zinc-500 uppercase tracking-widest">
-                            <HelpCircle className="w-3 h-3 text-orange-500" />
-                            <span>CLICK TO ZOOM // 视觉参考大图</span>
+                            <HelpCircle className="w-3 h-3 text-[#0038FF]" />
+                            <span>CLICK TO ZOOM // 视觉参考图（原始比例）</span>
                           </span>
 
                           <div 
                             onClick={() => setZoomImage({ src: item.image, title: item.question })}
-                            data-cursor="view" /* Changes pointer into the custom VIEW capsule */
-                            className="relative w-full max-w-xl aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-zinc-950/60 cursor-none group select-none shadow-[0_15px_40px_rgba(0,0,0,0.6)]"
+                            data-cursor="view" /* Changes pointer into custom VIEW capsule */
+                            className="relative w-full rounded-2xl overflow-hidden border border-white/10 bg-zinc-950/90 cursor-none group select-none shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex items-center justify-center p-2.5 min-h-[180px]"
                           >
                             <img 
                               src={item.image} 
                               alt={item.question} 
-                              className="w-full h-full object-cover opacity-75 group-hover:opacity-90 group-hover:scale-[1.03] transition-all duration-500 ease-out"
+                              className="w-full h-auto max-h-[340px] object-contain rounded-xl opacity-90 group-hover:opacity-100 transition-all duration-300 ease-out"
                               referrerPolicy="no-referrer"
                             />
-                            
-                            {/* Visual backdrop gradient on image */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 z-10" />
 
-                            {/* Info Tag inside image bottom left */}
+                            {/* Tag in bottom-left */}
                             <div className="absolute bottom-4 left-4 z-20 flex items-center space-x-2">
-                              <span className="px-2 py-0.5 rounded bg-black/80 border border-white/10 text-zinc-400 font-mono text-[8px]">
+                              <span className="px-2 py-0.5 rounded bg-black/80 border border-white/10 text-zinc-300 font-mono text-[8px]">
                                 {item.tag}
                               </span>
-                              <span className="text-[9px] text-zinc-500 font-mono hidden md:inline">1600 × 1000 PX</span>
                             </div>
 
-                            {/* Tiny hover icon hint as safe fallback indicator */}
-                            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-15 bg-black/20 backdrop-blur-[1px]">
-                              <div className="p-3 rounded-full bg-orange-500 text-black shadow-lg">
+                            {/* Tiny hover icon hint */}
+                            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-15 bg-black/30 backdrop-blur-[1px]">
+                              <div className="p-3 rounded-full bg-[#0038FF] text-white shadow-lg">
                                 <Eye className="w-5 h-5" />
                               </div>
                             </div>
                           </div>
                         </div>
 
-                      </div>
+                        {/* Right Column: Description text content & structured spec data */}
+                        <div className="lg:col-span-7 space-y-6">
+                          <div className="space-y-4">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded font-mono text-[9px] text-[#3B82F6] bg-[#0038FF]/10 border border-[#0038FF]/20 uppercase tracking-widest">
+                              SPECIFICATION // {item.tag}
+                            </span>
+                            <p className="font-sans text-sm md:text-base text-zinc-300 leading-relaxed font-light">
+                              {item.answer}
+                            </p>
+                          </div>
+
+                          {/* Aesthetic System Indicators / HUD Metadata matching Image 4 styled widgets */}
+                          <div className="pt-6 border-t border-white/10 grid grid-cols-3 gap-4 text-[10px] font-mono text-zinc-500">
+                            <div>
+                              <span className="text-zinc-500 block text-[8px] uppercase tracking-wider mb-0.5">METRIC_ID</span>
+                              <span className="text-zinc-200">SYS_ANALYSIS_{item.num}</span>
+                            </div>
+                            <div>
+                              <span className="text-zinc-500 block text-[8px] uppercase tracking-wider mb-0.5">STATUS</span>
+                              <span className="text-[#0038FF] font-medium">ACTIVE_RECON</span>
+                            </div>
+                            <div>
+                              <span className="text-zinc-500 block text-[8px] uppercase tracking-wider mb-0.5">METHODOLOGY</span>
+                              <span className="text-zinc-200">USER_INTERACTION_LAB</span>
+                            </div>
+                          </div>
+                        </div>
+
+                      </motion.div>
                     </motion.div>
                   )}
                 </AnimatePresence>
               </div>
             );
           })}
-
         </div>
-
       </div>
 
-      {/* Massive Full-Screen Image Lightbox (Matches User-Requested Large Format, identical size config to the Fig2 box) */}
+      {/* Interactive Full-Screen Image Lightbox with Natural Aspect Ratio, Wheel Zoom, Right-Click Drag Pan */}
       {zoomImage && (
-        <div
-          onClick={() => setZoomImage(null)}
-          className="fixed inset-0 z-[200000] bg-black/95 backdrop-blur-xl flex items-center justify-center p-6 md:p-12 cursor-pointer transition-opacity duration-300"
-        >
-          {/* Top Info Notice HUD */}
-          <div className="absolute top-6 left-1/2 -translate-x-1/2 font-mono text-[10px] tracking-widest uppercase text-zinc-400 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full z-10 flex items-center space-x-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping" />
-            <span>CLICK ANYWHERE TO CLOSE / 点击任意处关闭</span>
-          </div>
-
-          {/* Close Button top-right */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setZoomImage(null);
-            }}
-            className="absolute top-6 right-6 p-3 rounded-full bg-zinc-900 border border-white/10 text-white hover:text-orange-500 hover:border-orange-500/30 transition-all z-20"
-          >
-            <X className="w-5 h-5" />
-          </button>
-
-          {/* Sizing matches precisely the requested gigantic 1380px aspect ratios */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-[92vw] lg:max-w-[1380px] w-full aspect-[16/10] max-h-[85vh] lg:max-h-[88vh] rounded-3xl overflow-hidden border border-white/10 bg-zinc-950 flex items-center justify-center shadow-[0_40px_100px_rgba(0,0,0,0.95)] animate-in fade-in zoom-in-95 duration-250"
-          >
-            <img
-              src={zoomImage.src}
-              alt={zoomImage.title}
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
-            
-            {/* Ambient vignette shading over popup */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent pointer-events-none" />
-
-            {/* High-contrast caption bottom panel inside light box */}
-            <div className="absolute bottom-8 left-8 right-8 z-10 text-left space-y-2 select-none">
-              <span className="px-2.5 py-0.5 rounded bg-orange-500/10 border border-orange-500/20 text-orange-400 font-mono text-[9px] uppercase">
-                SPECIFICATION DETAIL / 大图设计规格
-              </span>
-              <h3 className="text-white font-sans font-black text-lg md:text-2xl leading-none tracking-tight">
-                {zoomImage.title}
-              </h3>
-            </div>
-          </div>
-        </div>
+        <InteractiveImageLightbox
+          src={zoomImage.src}
+          alt={zoomImage.title}
+          onClose={() => setZoomImage(null)}
+        />
       )}
 
     </section>

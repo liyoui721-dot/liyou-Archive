@@ -17,8 +17,8 @@ export default function ProjectPreview() {
     {
       id: 'prev-1',
       num: '01',
-      title: '哔哩哔哩 Peanut AI 视觉重构',
-      category: 'AI 视觉设计 & 动效开发',
+      title: '哔哩哔哩 花生 AI 生产库',
+      category: '体验设计 & UI设计 & 高级动效 & AI源头调优',
       role: 'PROMPT ENGINEER & DESIGNER',
       tech: ['Claude AI', 'HTML5 Canvas', 'GSAP', 'SVG'],
       image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80',
@@ -26,8 +26,8 @@ export default function ProjectPreview() {
     {
       id: 'prev-2',
       num: '02',
-      title: '二三五 AI Mart 智能终端',
-      category: '0-1 品牌规范 & 全链路 UI',
+      title: '二三四五 AI Mart 视觉升级',
+      category: '1-N视觉定义 & UI设计',
       role: 'LEAD PRODUCT DESIGNER',
       tech: ['Figma UI', 'C4D', 'Component Specs'],
       image: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=600&q=80',
@@ -35,17 +35,17 @@ export default function ProjectPreview() {
     {
       id: 'prev-3',
       num: '03',
-      title: 'KAPU 卡噗鸭品牌运动系统',
-      category: 'IP 形象设计 & 微交互细节',
+      title: '小卡健康 APP 改版重设计',
+      category: '全链路设计 & IP设计',
       role: 'CHARACTER ILLUSTRATOR',
       tech: ['Mascot Styling', 'Micro-Interactions', 'UX Audit'],
-      image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/xiaokabeijing.png',
     },
     {
       id: 'prev-4',
       num: '04',
-      title: 'Creative Shader 数字实验室',
-      category: '流动艺术算法 & Canvas 渲染',
+      title: '小卡健康运营设计',
+      category: '需求解读 & 视觉搭建',
       role: 'FRONTEND DESIGNER',
       tech: ['WebGL Shaders', 'Creative Coding', 'React 3D'],
       image: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=600&q=80',
@@ -101,7 +101,7 @@ export default function ProjectPreview() {
   return (
     <section id="project-preview" className="py-24 bg-[#050508] relative border-b border-white/10 overflow-hidden">
       {/* Dynamic atmospheric background glow */}
-      <div className="absolute top-1/2 right-1/4 w-[600px] h-[600px] bg-orange-500/[0.015] rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 w-[600px] h-[600px] bg-[#0038FF]/[0.02] rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute -bottom-10 left-10 w-[400px] h-[400px] bg-indigo-500/[0.01] rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-[1700px] mx-auto px-6 md:px-12">
@@ -112,8 +112,8 @@ export default function ProjectPreview() {
           {/* Left Column: Sticky Section Title / Legend */}
           <div className="lg:col-span-4 lg:sticky lg:top-32 space-y-8">
             <div className="space-y-4">
-              <div className="flex items-center space-x-2 text-orange-500 font-mono text-xs tracking-widest uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span>
+              <div className="flex items-center space-x-2 text-[#0038FF] font-mono text-xs tracking-widest uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0038FF] animate-pulse"></span>
                 <span>02 // PORTFOLIO PREVIEW LAB</span>
               </div>
               <h2 className="font-display font-black text-4xl md:text-5xl text-white tracking-tighter uppercase leading-none">
@@ -123,7 +123,7 @@ export default function ProjectPreview() {
             </div>
 
             <p className="font-sans text-xs md:text-sm text-zinc-500 leading-relaxed max-w-sm">
-              交互概念体验实验室（无页面跳转，仅供动效与视觉概念预览）。将极致的视觉设计深度融入前端运行逻辑。
+              项目经历目录（无跳转，提供动效与视觉概念预览）。将极致的视觉设计深度融入前端运行逻辑
             </p>
 
             {/* Instruction Badge */}
@@ -134,7 +134,7 @@ export default function ProjectPreview() {
                   transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
                   className="flex items-center justify-center"
                 >
-                  <Compass className="w-3.5 h-3.5 text-orange-500" />
+                  <Compass className="w-3.5 h-3.5 text-[#0038FF]" />
                 </motion.div>
                 <span>在右侧列表滑动触发浮空图像卡</span>
               </div>
@@ -158,7 +158,7 @@ export default function ProjectPreview() {
                 >
                   {/* Left block of the row: Num + Title */}
                   <div className="flex items-start md:items-center gap-6 md:gap-10">
-                    <span className="font-mono text-sm md:text-base text-zinc-600 group-hover:text-orange-500 transition-colors duration-300">
+                    <span className="font-mono text-sm md:text-base text-zinc-600 group-hover:text-[#0038FF] transition-colors duration-300">
                       {proj.num}
                     </span>
                     <div className="space-y-1.5">
@@ -174,7 +174,7 @@ export default function ProjectPreview() {
                   {/* Right block of the row: Role + Icon */}
                   <div className="flex items-center justify-between md:justify-end gap-10 md:text-right">
                     <div className="space-y-1 md:text-right">
-                      <span className="block font-mono text-[9px] tracking-widest text-zinc-600 group-hover:text-orange-500/80 transition-colors duration-300">
+                      <span className="block font-mono text-[9px] tracking-widest text-zinc-600 group-hover:text-[#0038FF]/80 transition-colors duration-300">
                         {proj.role}
                       </span>
                       <div className="flex gap-1.5 md:justify-end mt-1">
@@ -188,7 +188,7 @@ export default function ProjectPreview() {
                         ))}
                       </div>
                     </div>
-                    <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-zinc-600 group-hover:text-white group-hover:border-orange-500/50 group-hover:rotate-45 transition-all duration-300">
+                    <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-zinc-600 group-hover:text-white group-hover:border-[#0038FF]/50 group-hover:rotate-45 transition-all duration-300">
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </div>
                   </div>
@@ -249,7 +249,7 @@ export default function ProjectPreview() {
                       <div className="absolute inset-4 border border-white/10 rounded-lg pointer-events-none" />
                       <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between">
                         <span className="font-mono text-[9px] tracking-widest text-white/50">{proj.num} // PREVIEW</span>
-                        <Sparkles className="w-3 h-3 text-orange-500 animate-pulse" />
+                        <Sparkles className="w-3 h-3 text-[#0038FF] animate-pulse" />
                       </div>
                     </motion.div>
                   ))}

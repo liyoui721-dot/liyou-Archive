@@ -29,9 +29,11 @@ export default function ScrollBillboard({ projectId }: ScrollBillboardProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isMart = projectId === 'proj-2';
-
-  const word1Text = isMart ? "Pick Pixel." : "Page Design.";
+  const word1Text = projectId === 'proj-1'
+    ? "Peanut AI."
+    : projectId === 'proj-2'
+    ? "Pick Pixel."
+    : "Page Design.";
   const word2Text = "Starter";
 
   const word1Chars = word1Text.split("");
@@ -47,7 +49,7 @@ export default function ScrollBillboard({ projectId }: ScrollBillboardProps) {
     >
       {/* Dynamic backdrop ambient glowing points */}
       <div 
-        className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[100px] pointer-events-none transition-transform duration-300 ease-out"
+        className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-[#0038FF]/[0.05] rounded-full blur-[100px] pointer-events-none transition-transform duration-300 ease-out"
         style={{ transform: `translate(${scrollProgress * 40}px, ${scrollProgress * -20}px)` }}
       />
       <div 
@@ -123,9 +125,9 @@ export default function ScrollBillboard({ projectId }: ScrollBillboardProps) {
 
       {/* Decorative white bar at the bottom with Page design and Starter, styled like image 4 */}
       <div className="w-full bg-white text-black py-4 px-6 md:px-12 flex justify-between items-center font-sans text-xs md:text-sm font-bold tracking-wider uppercase border-t border-black relative z-20">
-        <div>Page Design</div>
+        <div>{projectId === 'proj-1' ? 'Bilibili Peanut' : 'Page Design'}</div>
         <div className="hidden sm:block opacity-40">Creative Lab</div>
-        <div className="hidden md:block opacity-40">Interactive Deck</div>
+        <div className="hidden md:block opacity-40">{projectId === 'proj-1' ? 'Prompt System' : 'Interactive Deck'}</div>
         <div>Starter</div>
       </div>
 

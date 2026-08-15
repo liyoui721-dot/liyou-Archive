@@ -13,8 +13,32 @@ import CustomCursor from './components/CustomCursor';
 export default function App() {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
 
+  const handleBackToWorks = () => {
+    setSelectedProjectId(null);
+    setTimeout(() => {
+      const el = document.getElementById('projects');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 50);
+  };
+
+  const handleNavSection = (sectionId?: string) => {
+    setSelectedProjectId(null);
+    setTimeout(() => {
+      if (sectionId) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 50);
+  };
+
   return (
-    <div className="bg-[#050508] min-h-screen text-zinc-100 selection:bg-orange-500/30 selection:text-orange-200">
+    <div className="bg-[#050508] min-h-screen text-zinc-100 selection:bg-[#0038FF]/30 selection:text-blue-200">
       {/* Sleek Dynamic Custom Trailing Cursor */}
       <CustomCursor />
 
@@ -26,13 +50,16 @@ export default function App() {
 
       <div className="relative z-10 flex flex-col min-h-screen">
         {/* Navigation Bar */}
-        <Navbar />
+        <Navbar 
+          onBrandClick={() => handleNavSection()}
+          onNavigate={(targetId) => handleNavSection(targetId)} 
+        />
 
         {selectedProjectId ? (
           <div className="pt-20">
             <ProjectDetail 
               projectId={selectedProjectId} 
-              onBack={() => setSelectedProjectId(null)} 
+              onBack={handleBackToWorks} 
             />
           </div>
         ) : (

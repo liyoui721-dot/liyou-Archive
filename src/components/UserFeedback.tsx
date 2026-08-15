@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Quote, Sparkles } from 'lucide-react';
+import { Quote } from 'lucide-react';
 
 interface Testimonial {
   id: string;
@@ -186,16 +186,16 @@ export default function UserFeedback({ projectId }: UserFeedbackProps) {
           >
             {/* Duplicated strings for a seamless infinite loop scrolling left-to-right */}
             <span className="flex items-center">
-              USER RESEARCH <span className="mx-8 text-orange-500">✦</span>
-              USER RESEARCH <span className="mx-8 text-orange-500">✦</span>
-              USER RESEARCH <span className="mx-8 text-orange-500">✦</span>
-              USER RESEARCH <span className="mx-8 text-orange-500">✦</span>
+              USER RESEARCH <span className="mx-8 text-[#0038FF]">✦</span>
+              USER RESEARCH <span className="mx-8 text-[#0038FF]">✦</span>
+              USER RESEARCH <span className="mx-8 text-[#0038FF]">✦</span>
+              USER RESEARCH <span className="mx-8 text-[#0038FF]">✦</span>
             </span>
             <span className="flex items-center">
-              USER RESEARCH <span className="mx-8 text-orange-500">✦</span>
-              USER RESEARCH <span className="mx-8 text-orange-500">✦</span>
-              USER RESEARCH <span className="mx-8 text-orange-500">✦</span>
-              USER RESEARCH <span className="mx-8 text-orange-500">✦</span>
+              USER RESEARCH <span className="mx-8 text-[#0038FF]">✦</span>
+              USER RESEARCH <span className="mx-8 text-[#0038FF]">✦</span>
+              USER RESEARCH <span className="mx-8 text-[#0038FF]">✦</span>
+              USER RESEARCH <span className="mx-8 text-[#0038FF]">✦</span>
             </span>
           </motion.div>
         </div>
@@ -215,10 +215,11 @@ export default function UserFeedback({ projectId }: UserFeedbackProps) {
 
       </div>
 
-      {/* 2. Floating Overlapping Cards Layer (Scrolling freely with page) */}
+      {/* 2. Overlapping Cards Layer */}
       <div className="absolute inset-0 z-10 w-full h-full pointer-events-none">
         {testimonials.map((item, idx) => {
           const pos = positions[idx] || positions[0];
+
           return (
             <div 
               key={item.id}
@@ -230,13 +231,13 @@ export default function UserFeedback({ projectId }: UserFeedbackProps) {
               }}
             >
               <motion.div 
-                whileHover={{ y: -10, scale: 1.03 }}
+                whileHover={{ scale: 1.03 }}
                 transition={{ type: 'spring', damping: 20, stiffness: 150 }}
                 className="p-6 md:p-9 min-h-[200px] md:min-h-[260px] flex flex-col justify-between rounded-[32px] border-2 border-white/10 bg-zinc-950/95 backdrop-blur-xl shadow-[0_25px_60px_rgba(0,0,0,0.9)] space-y-6"
               >
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <Quote className="w-7 h-7 md:w-9 md:h-9 text-orange-500" />
+                    <Quote className="w-7 h-7 md:w-9 md:h-9 text-[#0038FF]" />
                     <span className="font-mono text-[10px] md:text-xs text-zinc-500">VERIFIED REVIEW // 0{idx + 1}</span>
                   </div>
                   <p className="font-sans text-sm md:text-lg font-black text-zinc-100 leading-relaxed tracking-tight">
@@ -247,7 +248,7 @@ export default function UserFeedback({ projectId }: UserFeedbackProps) {
                   <img 
                     src={item.avatar} 
                     alt={item.name} 
-                    className="w-11 h-11 md:w-16 md:h-16 rounded-full object-cover border-2 border-orange-500"
+                    className="w-11 h-11 md:w-16 md:h-16 rounded-full object-cover border-2 border-[#0038FF]"
                     referrerPolicy="no-referrer"
                   />
                   <div className="space-y-1">

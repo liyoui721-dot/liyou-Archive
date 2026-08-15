@@ -10,10 +10,10 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
   const projectsList: Project[] = [
     {
       id: 'proj-1',
-      title: '哔哩哔哩 Peanut AI / 花生 AI 视觉设计与交互动效模版库',
+      title: '哔哩哔哩花生AI音色业务UIUX设计/高级MG动画生产库',
       category: 'AI 视觉设计 / 动效生成开发 / Prompt 调优',
-      description: '深度参与花生 AI 项目组的视觉底层研发。负责利用 Claude 编写高质量 HTML5 交互代码及运用 AI 插件定制高张力、流畅的 AI MG 动效模版。通过设计级 Prompt 精细调优，独立产出 150+ 套高质量 MG 动效模版，极大提升了花生 AI 的视频成片美感、转场张力及构图流畅度。针对 AI 视频生成中的配对偏差、排版冲突、配色失衡等缺陷，总结多份可落地的算法提示词优化指南，反哺 AI 视觉。',
-      tech: ['Claude Code', 'HTML5 Canvas', 'GSAP Animation', 'Prompt Tuning', 'MG Templates'],
+      description: '负责花生AI的体验及视觉设计。负责利用 Claude 编写高质量 HTML 交互代码及运用 AI 插件定制高张力、流畅的 AI MG 动效模版。通过 Prompt 精细调优，独立产出 400+ 套高质量 MG 动效模版，极大提升了花生 AI 的视频成片美感、转场张力及构图流畅度。针对 AI 视频生成中的配对偏差、排版冲突、配色失衡等缺陷，沉淀skill提效70%，反哺 AI 视觉。',
+      tech: ['Claude Code', 'HTML Canvas', 'GSAP Animation', 'Prompt Tuning', 'MG Templates'],
       image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
     },
     {
@@ -30,22 +30,22 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
       category: '移动端体验改版 / IP 形象手绘设计 / 场景动效重塑',
       description: '主导健康记录与饮食追踪产品「小卡健康」全流程设计。针对信息流冗余散乱、会员转化核心触点不明显等交互痛点，整合横向核心宏量营养素仪表盘，强化交互引导。并为品牌量身定制开发了超级 IP 鸭「卡噗 KAPU」（健康不怕慢，噗噗有答案！），手绘及延展慢跑、滑板、冲浪、滑雪等服装动作体系。重构会员变现核心页面，通过视觉降噪与强对比指引，会员付费页面跳转转化率和数据录入率表现惊艳。',
       tech: ['Mascot Design', 'Character Styling', 'Interactive Proto', 'UX Redesign', 'Mobile App'],
-      image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/xiaokabeijing.png',
     }
   ];
 
   return (
     <section id="projects" className="py-24 bg-[#050508] relative border-b border-white/10">
       {/* Dynamic ambient background light */}
-      <div className="absolute top-1/2 left-1/3 w-[600px] h-[600px] bg-orange-500/[0.02] rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/3 w-[600px] h-[600px] bg-[#0038FF]/[0.02] rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-[1700px] mx-auto px-6 md:px-12">
         
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-16 border-b border-white/10 mb-16">
           <div className="lg:col-span-8">
-            <div className="flex items-center space-x-2 text-orange-500 font-mono text-xs tracking-widest uppercase mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+            <div className="flex items-center space-x-2 text-[#0038FF] font-mono text-xs tracking-widest uppercase mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0038FF]"></span>
               <span>02 // PORTFOLIO CASE STUDIES</span>
             </div>
             <h2 className="font-display font-black text-4xl md:text-7xl text-white tracking-tighter uppercase leading-none">
@@ -75,7 +75,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                 key={proj.id}
                 onClick={() => onSelectProject?.(proj.id)}
                 data-cursor="view"
-                className="group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start p-6 md:p-10 border border-white/10 rounded-3xl bg-zinc-950/40 hover:bg-zinc-900/[0.04] hover:border-orange-500/20 transition-all duration-500 overflow-hidden cursor-pointer sm:hover:cursor-none"
+                className="group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start p-6 md:p-10 border border-white/10 rounded-3xl bg-zinc-950/40 hover:bg-zinc-900/[0.04] hover:border-[#0038FF]/20 transition-all duration-500 overflow-hidden cursor-pointer sm:hover:cursor-none"
               >
                 {/* Card overlay light beam */}
                 <div className="absolute inset-0 bg-radial-dark-glow opacity-0 group-hover:opacity-40 transition-opacity duration-700 pointer-events-none" />
@@ -89,13 +89,13 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                       {(idx + 1).toString().padStart(2, '0')}
                     </span>
                     <span className="w-12 h-[1px] bg-zinc-800" />
-                    <span className="font-mono text-orange-500 text-xs tracking-widest uppercase font-semibold">
+                    <span className="font-mono text-[#0038FF] text-xs tracking-widest uppercase font-semibold">
                       {proj.category}
                     </span>
                   </div>
 
                   {/* Project Title */}
-                  <h3 className="font-display font-black text-2xl md:text-3xl text-white tracking-tight leading-tight group-hover:text-orange-500 transition-colors duration-300">
+                  <h3 className="font-display font-black text-2xl md:text-3xl text-white tracking-tight leading-tight group-hover:text-[#0038FF] transition-colors duration-300">
                     {proj.title}
                   </h3>
 
@@ -118,16 +118,16 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
 
                   {/* Action Row */}
                   <div className="pt-4 flex items-center space-x-6">
-                    <span className="inline-flex items-center space-x-2 text-zinc-400 group-hover:text-white font-sans text-xs font-bold uppercase tracking-widest cursor-pointer group-hover:underline decoration-orange-500 decoration-2 underline-offset-4">
+                    <span className="inline-flex items-center space-x-2 text-zinc-400 group-hover:text-white font-sans text-xs font-bold uppercase tracking-widest cursor-pointer group-hover:underline decoration-[#0038FF] decoration-2 underline-offset-4">
                       <span>深度分析 & 方案演示</span>
-                      <ArrowUpRight className="w-4 h-4 text-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <ArrowUpRight className="w-4 h-4 text-[#0038FF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </span>
                   </div>
 
                 </div>
 
                 {/* Right Column: Visual Mockup / Hero Image with custom Gray Background frame and expanding centered white bar */}
-                <div className="lg:col-span-7 relative aspect-[16/10] rounded-3xl bg-zinc-900/90 p-4 md:p-6 z-10 border border-white/5 group-hover:border-orange-500/10 transition-all duration-500 shadow-xl overflow-hidden">
+                <div className="lg:col-span-7 relative aspect-[16/10] rounded-3xl bg-zinc-900/90 p-4 md:p-6 z-10 border border-white/5 group-hover:border-[#0038FF]/10 transition-all duration-500 shadow-xl overflow-hidden">
                   
                   {/* Round corner inner container to clip zoomed image */}
                   <div className="relative w-full h-full rounded-2xl overflow-hidden bg-zinc-950">
@@ -143,7 +143,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                       <div className="w-full bg-white text-black font-sans font-black text-xs md:text-sm tracking-[0.2em] uppercase py-2.5 md:py-3 flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.4)] opacity-0 scale-y-0 origin-center group-hover:opacity-100 group-hover:scale-y-100 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
                         <span className="whitespace-nowrap flex items-center gap-2">
                           <span>{currentShortName}</span>
-                          <span className="text-orange-500 font-sans text-xs">✦</span>
+                          <span className="text-[#0038FF] font-sans text-xs">✦</span>
                         </span>
                       </div>
                     </div>
@@ -151,14 +151,14 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                     {/* HUD Status Overlay inside mockup image */}
                     <div className="absolute inset-x-6 bottom-6 p-4 rounded-xl border border-white/5 bg-black/75 backdrop-blur-md flex items-center justify-between transform translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 z-10">
                       <div className="space-y-0.5">
-                        <span className="block font-mono text-[8px] text-orange-500 uppercase tracking-widest">
+                        <span className="block font-mono text-[8px] text-[#0038FF] uppercase tracking-widest">
                           SYSTEM INTEGRITY VERIFIED
                         </span>
                         <span className="block font-sans text-[10px] text-zinc-300">
                           Case Study - Multi-Platform Design System
                         </span>
                       </div>
-                      <div className="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center text-black shadow-lg">
+                      <div className="w-8 h-8 rounded-full bg-[#0038FF] flex items-center justify-center text-white shadow-lg">
                         <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
                       </div>
                     </div>

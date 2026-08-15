@@ -22,19 +22,19 @@ export default function Contact() {
   return (
     <section id="contact" className="py-24 md:py-32 bg-[#030305] relative overflow-hidden flex flex-col justify-between min-h-screen">
       {/* Dynamic top ambient glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-orange-500/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#0038FF]/10 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-[1700px] mx-auto px-6 md:px-12 w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
         {/* Left column: Let's Connect */}
         <div className="lg:col-span-5 space-y-8">
           <div className="space-y-4">
-            <div className="flex items-center space-x-2 text-orange-400 font-mono text-[10px] tracking-widest uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+            <div className="flex items-center space-x-2 text-[#3B82F6] font-mono text-[10px] tracking-widest uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0038FF]"></span>
               <span>05 / COOPERATION</span>
             </div>
             <h2 className="font-display font-bold text-4xl md:text-6xl text-white tracking-tighter">
               启动下一代<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-200">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3B82F6] to-blue-200">
                 交互创意设计
               </span>
             </h2>
@@ -46,16 +46,16 @@ export default function Contact() {
 
           <div className="space-y-4 pt-6">
             <div className="flex items-center space-x-4 text-zinc-400 hover:text-white transition-colors duration-300">
-              <Mail className="w-4 h-4 text-orange-400" />
+              <Mail className="w-4 h-4 text-[#3B82F6]" />
               <span className="font-sans text-sm">1092180748@qq.com</span>
             </div>
             <div className="flex items-center space-x-4 text-zinc-400 hover:text-white transition-colors duration-300">
-              <Phone className="w-4 h-4 text-orange-400" />
-              <span className="font-sans text-sm">WeChat: _70pupu</span>
+              <Phone className="w-4 h-4 text-[#3B82F6]" />
+              <span className="font-sans text-sm">13613710373 (微信: _70pupu)</span>
             </div>
             <div className="flex items-center space-x-4 text-zinc-400 hover:text-white transition-colors duration-300">
-              <MapPin className="w-4 h-4 text-orange-400" />
-              <span className="font-sans text-sm">中国 · 上海市 · 上海徐汇</span>
+              <MapPin className="w-4 h-4 text-[#3B82F6]" />
+              <span className="font-sans text-sm">中国 · 上海 / 杨浦 / 郑州</span>
             </div>
           </div>
         </div>
@@ -74,7 +74,7 @@ export default function Contact() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="例：易文"
-                  className="w-full bg-zinc-900/30 border border-white/5 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors duration-300"
+                  className="w-full bg-zinc-900/30 border border-white/5 focus:border-[#0038FF] rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors duration-300"
                 />
               </div>
 
@@ -88,7 +88,7 @@ export default function Contact() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="例：brand@design.com"
-                  className="w-full bg-zinc-900/30 border border-white/5 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors duration-300"
+                  className="w-full bg-zinc-900/30 border border-white/5 focus:border-[#0038FF] rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors duration-300"
                 />
               </div>
             </div>
@@ -103,7 +103,7 @@ export default function Contact() {
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 placeholder="在此描述您的创意项目、期待的动效形式或具体的交付时间周期..."
-                className="w-full bg-zinc-900/30 border border-white/5 focus:border-orange-500 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors duration-300 resize-none"
+                className="w-full bg-zinc-900/30 border border-white/5 focus:border-[#0038FF] rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors duration-300 resize-none"
               />
             </div>
 
@@ -126,7 +126,7 @@ export default function Contact() {
         <div className="flex flex-col sm:flex-row sm:space-x-8 space-y-2 sm:space-y-0 text-center sm:text-left">
           <span>© 2026 YIWEN.DESIGN ALL RIGHTS RESERVED.</span>
           <span className="text-zinc-700">|</span>
-          <span className="hover:text-orange-400 transition-colors duration-300 flex items-center justify-center space-x-1 cursor-pointer">
+          <span className="hover:text-[#3B82F6] transition-colors duration-300 flex items-center justify-center space-x-1 cursor-pointer">
             <span>哔哩哔哩创作合作计划</span>
             <ArrowUpRight className="w-3 h-3" />
           </span>
@@ -134,7 +134,7 @@ export default function Contact() {
         
         <button
           onClick={scrollToTop}
-          className="mt-6 sm:mt-0 flex items-center space-x-2 text-zinc-500 hover:text-orange-400 transition-colors duration-300 group focus:outline-none"
+          className="mt-6 sm:mt-0 flex items-center space-x-2 text-zinc-500 hover:text-[#3B82F6] transition-colors duration-300 group focus:outline-none"
         >
           <span>返回页面顶部</span>
           <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
