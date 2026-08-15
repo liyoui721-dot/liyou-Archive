@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { Mail, Phone, MapPin, Send, ArrowUp, ArrowUpRight } from 'lucide-react';
 import RollingButton from './RollingButton';
 
@@ -139,6 +140,28 @@ export default function Contact() {
           <span>返回页面顶部</span>
           <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
         </button>
+      </div>
+
+      {/* Giant Brutalist ©2026 Typography Footprint */}
+      <div className="w-full overflow-hidden flex justify-center items-end leading-none select-none pointer-events-none opacity-100 pt-12 pb-0">
+        <motion.div 
+          initial={{ y: "80%", opacity: 0 }}
+          whileInView={{ y: "0%", opacity: 1 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{
+            duration: 1.6,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          className="font-display font-black tracking-tighter text-white uppercase text-center block will-change-transform"
+          style={{
+            fontSize: 'clamp(90px, 20vw, 360px)',
+            lineHeight: '0.8',
+            letterSpacing: '-0.05em',
+            marginBottom: '-0.03em'
+          }}
+        >
+          ©2026
+        </motion.div>
       </div>
     </section>
   );

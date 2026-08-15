@@ -135,17 +135,17 @@ export default function ProjectDetailFooter({ onBack }: ProjectDetailFooterProps
         </div>
       </div>
 
-      {/* 4. Giant Brutalist ©2026 Typography Footprint with Scroll In-View Entrance Animation */}
-      <div className="w-full overflow-hidden flex justify-center items-end leading-none select-none pointer-events-none opacity-100 pt-8 pb-2">
+      {/* 4. Giant Brutalist ©2026 Typography Footprint with Viscous Drag & Slow Inertia Entrance Animation */}
+      <div className="w-full overflow-hidden flex justify-center items-end leading-none select-none pointer-events-none opacity-100 pt-8 pb-0">
         <motion.div 
-          initial={{ y: "100%", opacity: 0 }}
+          initial={{ y: "80%", opacity: 0 }}
           whileInView={{ y: "0%", opacity: 1 }}
-          viewport={{ once: false, amount: 0, margin: "100px" }}
+          viewport={{ once: true, amount: 0.05 }}
           transition={{
-            duration: 1.0,
-            ease: [0.16, 1, 0.3, 1], // Smooth progressive deceleration
+            duration: 1.6,
+            ease: [0.16, 1, 0.3, 1], // Slow, high-mass viscous friction resistance easing curve
           }}
-          className="font-display font-black tracking-tighter text-white uppercase text-center block will-change-transform drop-shadow-[0_20px_50px_rgba(255,255,255,0.05)]"
+          className="font-display font-black tracking-tighter text-white uppercase text-center block will-change-transform"
           style={{
             fontSize: 'clamp(90px, 20vw, 360px)',
             lineHeight: '0.8',
