@@ -1,61 +1,70 @@
-import { useRef, useEffect, useState } from 'react';
-import { motion, useTransform, useSpring, useMotionValue } from 'motion/react';
-import { Sparkles, Layers } from 'lucide-react';
+import { useRef, useEffect, useState, useCallback } from 'react';
+import { motion, useTransform, useSpring, useScroll } from 'motion/react';
+import { Layers, Play } from 'lucide-react';
 
 interface VideoCard {
   id: string;
   title: string;
   category: string;
-  videoUrl: string; // We keep this name to avoid type errors and safely load Unsplash images
+  videoUrl: string;
+  mediaType?: 'video' | 'image';
   accent: string;
 }
 
 export default function Bilibili3DRotator() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
 
-  // High-end atmospheric photography for the curated 3D card deck (inspired by 'Cairo', 'Manila', 'olzo')
+  // High-end atmospheric motion video cards for the curated 3D card deck
   const videoCards: VideoCard[] = [
     {
       id: 'v-1',
       title: 'Cairo',
       category: 'EGYPT // NORTH AFRICA',
-      videoUrl: 'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?q=80&w=1000&auto=format&fit=crop',
+      videoUrl: 'https://fastly.jsdelivr.net/gh/liyoui721-dot/images/motion-yiwen-013.mp4',
+      mediaType: 'video',
       accent: 'from-[#0038FF] to-blue-700',
     },
     {
       id: 'v-2',
       title: 'Manila.',
       category: 'PHILIPPINES // ASIA',
-      videoUrl: 'https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?q=80&w=1000&auto=format&fit=crop',
+      videoUrl: 'https://fastly.jsdelivr.net/gh/liyoui721-dot/images/motion-017.mp4',
+      mediaType: 'video',
       accent: 'from-cyan-500 to-blue-600',
     },
     {
       id: 'v-3',
       title: '.olzo',
       category: 'MODERNIST ARCHITECTURE',
-      videoUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop',
+      videoUrl: 'https://fastly.jsdelivr.net/gh/liyoui721-dot/images/motion-061.mp4',
+      mediaType: 'video',
       accent: 'from-emerald-400 to-teal-600',
     },
     {
       id: 'v-4',
       title: 'Kyoto',
       category: 'TEMPLE LANDSCAPE // JAPAN',
-      videoUrl: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1000&auto=format&fit=crop',
+      videoUrl: 'https://fastly.jsdelivr.net/gh/liyoui721-dot/images/motion-062.mp4',
+      mediaType: 'video',
       accent: 'from-pink-500 to-rose-600',
     },
     {
       id: 'v-5',
       title: 'Berlin',
       category: 'URBAN VIBES // GERMANY',
-      videoUrl: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1000&auto=format&fit=crop',
+      videoUrl: 'https://fastly.jsdelivr.net/gh/liyoui721-dot/images/motion-069.mp4',
+      mediaType: 'video',
       accent: 'from-yellow-400 to-amber-500',
     },
     {
       id: 'v-6',
       title: 'Paris',
       category: 'CHIC DISTRICT // FRANCE',
-      videoUrl: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1000&auto=format&fit=crop',
+      videoUrl: 'https://fastly.jsdelivr.net/gh/liyoui721-dot/images/motion-015.mp4',
+      mediaType: 'video',
       accent: 'from-purple-500 to-indigo-600',
     },
   ];
@@ -70,138 +79,76 @@ export default function Bilibili3DRotator() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Standalone motion value for manually controlled progress (completely scroll-locked)
-  const manualProgress = useMotionValue(0);
+  // Hover-to-Play Video Controller:
+  // Default is static first frame cover. Only the hovered card plays video.
+  // When mouse leaves or hovers another card, the previous video pauses immediately.
+  const handleCardMouseEnter = useCallback((idx: number) => {
+    setActiveIndex(idx);
+    setPlayingIndex(idx);
+    videoRefs.current.forEach((video, i) => {
+      if (!video) return;
+      if (i === idx) {
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {});
+        }
+      } else {
+        video.pause();
+      }
+    });
+  }, []);
 
-  // Apply smooth heavy spring physics to manual progress for premium kinetic weight and 100% lag-free rotation
-  const smoothProgress = useSpring(manualProgress, {
-    damping: 55,     // High damping for ultra-smooth deceleration and fluid resistance
-    stiffness: 65,   // Lower stiffness for a slower, graceful response
-    mass: 1.4,       // High mass for professional, heavy kinetic weight
+  const handleCardMouseLeave = useCallback((idx: number) => {
+    setActiveIndex(null);
+    setPlayingIndex(null);
+    const video = videoRefs.current[idx];
+    if (video) {
+      video.pause();
+    }
+  }, []);
+
+  // Pause all videos when window blurs or page unloads
+  useEffect(() => {
+    const handleBlur = () => {
+      videoRefs.current.forEach((v) => v?.pause());
+      setPlayingIndex(null);
+    };
+    window.addEventListener('blur', handleBlur);
+    return () => window.removeEventListener('blur', handleBlur);
+  }, []);
+
+  // Scroll-linked progress: Tracks this container's progression through the viewport
+  // As long as the container is in its sticky duration, scrollYProgress smoothly runs from 0 to 1
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
   });
 
-  // Shift the entire 3D wrapper upwards dynamically to perfectly offset the staircase descent,
-  // and apply a vertical upward bias (e.g. -110px on desktop, -60px on mobile) to elevate the active card
-  // so it stays perfectly visual-centered (eye-level) and doesn't get pushed too far down.
-  const spacing = isMobile ? 35 : 85;
-  const halfYShift = (5 * spacing) / 2; // Spacing is 35 on mobile, 85 on desktop
-  const verticalBias = isMobile ? -60 : -110; 
+  // Apply responsive spring physics to scroll progress for fluid, prompt kinetic rotation
+  const smoothProgress = useSpring(scrollYProgress, {
+    damping: 28,
+    stiffness: 95,
+    mass: 0.8,
+    restDelta: 0.001,
+  });
+
+  // Shift the entire 3D wrapper dynamically to perfectly offset the staircase descent,
+  // with a positive vertical bias (+40px desktop, +15px mobile) to ensure the active card
+  // has generous headroom below the top header and sits gracefully centered in the viewport.
+  const spacing = isMobile ? 35 : 80;
+  const halfYShift = (5 * spacing) / 2;
+  const verticalBias = isMobile ? 15 : 40; 
   const sceneYOffset = useTransform(
     smoothProgress,
     [0, 1],
     [halfYShift + verticalBias, -halfYShift + verticalBias]
   );
 
-  // Elite, responsive Scroll Lock and Intercept Hook
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    let touchStartY = 0;
-
-    const handleWheel = (e: WheelEvent) => {
-      const rect = el.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-      const containerAbsoluteTop = window.scrollY + rect.top;
-
-      // We only lock when the sticky child container is pinned at the top of the viewport
-      const isStickyActive = rect.top <= 20 && rect.bottom >= viewportHeight - 20;
-      if (!isStickyActive) return;
-
-      const current = manualProgress.get();
-      const delta = e.deltaY;
-
-      const isRotating = current > 0 && current < 1;
-      const isStartingDown = current === 0 && delta > 0;
-      const isEndingUp = current === 1 && delta < 0;
-
-      const shouldLock = isRotating || isStartingDown || isEndingUp;
-
-      if (shouldLock) {
-        if (e.cancelable) {
-          e.preventDefault();
-        }
-
-        // Snap and lock the page scroll to the container's top pin point with zero drift
-        window.scrollTo({ top: containerAbsoluteTop, behavior: 'auto' });
-
-        // Normalize step size for trackpad and mechanical mouse wheel compatibility
-        const baseStep = isMobile ? 0.015 : 0.006;
-        const step = baseStep * (Math.abs(delta) * 0.05 + 0.5);
-        const clampedStep = Math.min(0.04, Math.max(0.002, step));
-
-        let nextProgress = current;
-        if (delta > 0) {
-          nextProgress = Math.min(1, current + clampedStep);
-        } else {
-          nextProgress = Math.max(0, current - clampedStep);
-        }
-
-        manualProgress.set(nextProgress);
-      }
-    };
-
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY;
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      const rect = el.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-      const containerAbsoluteTop = window.scrollY + rect.top;
-
-      const isStickyActive = rect.top <= 20 && rect.bottom >= viewportHeight - 20;
-      if (!isStickyActive) return;
-
-      const current = manualProgress.get();
-      const currentY = e.touches[0].clientY;
-      const delta = touchStartY - currentY; // positive is swiping up (scrolling down)
-      touchStartY = currentY;
-
-      const isRotating = current > 0 && current < 1;
-      const isStartingDown = current === 0 && delta > 0;
-      const isEndingUp = current === 1 && delta < 0;
-
-      const shouldLock = isRotating || isStartingDown || isEndingUp;
-
-      if (shouldLock) {
-        if (e.cancelable) {
-          e.preventDefault();
-        }
-
-        window.scrollTo({ top: containerAbsoluteTop, behavior: 'auto' });
-
-        const baseStep = isMobile ? 0.008 : 0.006;
-        const step = baseStep * (Math.abs(delta) * 0.08 + 0.5);
-        const clampedStep = Math.min(0.05, Math.max(0.002, step));
-
-        let nextProgress = current;
-        if (delta > 0) {
-          nextProgress = Math.min(1, current + clampedStep);
-        } else {
-          nextProgress = Math.max(0, current - clampedStep);
-        }
-
-        manualProgress.set(nextProgress);
-      }
-    };
-
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    window.addEventListener('touchstart', handleTouchStart, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: false });
-
-    return () => {
-      window.removeEventListener('wheel', handleWheel);
-      window.removeEventListener('touchstart', handleTouchStart);
-      window.removeEventListener('touchmove', handleTouchMove);
-    };
-  }, [isMobile]);
-
   return (
     <section 
       ref={containerRef}
-      style={{ height: '1200px' }}
-      className="relative w-full bg-[#020204] border-t border-b border-white/10 overflow-hidden"
+      style={{ height: isMobile ? '220vh' : '300vh' }}
+      className="relative w-full bg-[#020204] border-t border-b border-white/10"
     >
       {/* Absolute Dynamic Digital Backdrop Grid */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
@@ -216,10 +163,10 @@ export default function Bilibili3DRotator() {
           <div className="space-y-1">
             <div className="flex items-center space-x-2 text-pink-500 font-mono text-xs tracking-widest uppercase">
               <span className="w-2 h-2 rounded-full bg-pink-500 animate-ping" />
-              <span>03 // KINETIC 3D LAB</span>
+              <span>03 // YIWEN_MOTION_LAB</span>
             </div>
             <h3 className="font-sans font-black text-xl md:text-2xl text-white tracking-tighter uppercase leading-none">
-              3D SPIRAL STAIRCASE CAROUSEL
+              HTML高级MG动画模板
             </h3>
           </div>
 
@@ -292,7 +239,7 @@ export default function Bilibili3DRotator() {
               return (
                 <motion.div
                   key={card.id}
-                  className="absolute pointer-events-auto cursor-pointer"
+                  className="absolute pointer-events-auto cursor-pointer group"
                   style={{
                     width: isMobile ? '280px' : '480px',
                     height: isMobile ? '175px' : '300px',
@@ -303,8 +250,15 @@ export default function Bilibili3DRotator() {
                     rotateY: angle,
                     scale: scale,
                   }}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onMouseLeave={() => setActiveIndex(null)}
+                  onMouseEnter={() => handleCardMouseEnter(idx)}
+                  onMouseLeave={() => handleCardMouseLeave(idx)}
+                  onClick={() => {
+                    if (playingIndex === idx) {
+                      handleCardMouseLeave(idx);
+                    } else {
+                      handleCardMouseEnter(idx);
+                    }
+                  }}
                 >
                   <div
                     className="w-full h-full relative"
@@ -312,82 +266,73 @@ export default function Bilibili3DRotator() {
                       transformStyle: 'preserve-3d',
                     }}
                   >
-                    {/* Dynamic glow mesh behind card */}
-                    <div className={`absolute -inset-1.5 bg-gradient-to-r ${card.accent} rounded-2xl blur-xl opacity-20 group-hover:opacity-50 transition-opacity duration-300 pointer-events-none -z-10`} />
-
                     {/* CARD FRONT SIDE (Facing Outwards) */}
                     <div 
-                      className="absolute inset-0 w-full h-full rounded-[28px] border-2 border-white/10 overflow-hidden bg-zinc-950 shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
+                      className={`absolute inset-0 w-full h-full rounded-[24px] ${
+                        playingIndex === idx
+                          ? 'border-2 border-pink-500/80 shadow-[0_20px_50px_rgba(236,72,153,0.3)]'
+                          : 'border border-white/20 shadow-[0_15px_40px_rgba(0,0,0,0.8)]'
+                      } overflow-hidden bg-zinc-950 will-change-transform transition-all duration-300`}
                       style={{
                         backfaceVisibility: 'hidden',
                         transform: 'rotateY(0deg) translateZ(1px)',
                       }}
                     >
-                      {/* High quality Photography Card Background */}
-                      <img
-                        src={card.videoUrl}
-                        alt={card.title}
-                        className="w-full h-full object-cover filter brightness-[0.7] hover:brightness-[0.85] transition-all duration-500 scale-100 hover:scale-105"
-                        referrerPolicy="no-referrer"
-                      />
-
-                      {/* Premium Overlay Gradients */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30 pointer-events-none" />
-                      
-                      {/* Centered Typography Title (precisely matching Photo 1) */}
-                      <div className="absolute inset-0 flex flex-col items-center justify-center p-6 pointer-events-none">
-                        <h4 className="font-sans font-black text-3xl md:text-[52px] text-white tracking-widest text-center select-none capitalize drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
-                          {card.title}
-                        </h4>
-                      </div>
-                      
-                      {/* Tech coordinates/metadata label in card corner */}
-                      <div className="absolute bottom-6 left-6 right-6 flex justify-between items-center pointer-events-none">
-                        <div className="space-y-0.5">
-                          <span className="block font-mono text-[9px] text-white/50 tracking-widest uppercase">{card.category}</span>
-                        </div>
-                        <Sparkles className="w-4 h-4 text-white/40" />
-                      </div>
+                      {card.mediaType === 'video' ? (
+                        <>
+                          <video
+                            ref={(el) => {
+                              videoRefs.current[idx] = el;
+                            }}
+                            src={card.videoUrl}
+                            muted
+                            loop
+                            playsInline
+                            preload="auto"
+                            referrerPolicy="no-referrer"
+                            className="absolute inset-0 w-full h-full object-cover transform-gpu pointer-events-none"
+                          />
+                          {/* Subtle hover prompt badge (hidden when playing) */}
+                          <div 
+                            className={`absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center space-x-1.5 transition-opacity duration-300 pointer-events-none ${
+                              playingIndex === idx ? 'opacity-0 scale-95' : 'opacity-80 group-hover:opacity-100'
+                            }`}
+                          >
+                            <Play className="w-2.5 h-2.5 text-white/80 fill-white/80" />
+                            <span className="font-mono text-[9px] text-white/70 tracking-wider">HOVER TO PLAY</span>
+                          </div>
+                        </>
+                      ) : (
+                        <img
+                          src={card.videoUrl}
+                          alt={card.title}
+                          className="w-full h-full object-cover transform-gpu"
+                          referrerPolicy="no-referrer"
+                        />
+                      )}
                     </div>
 
-                    {/* CARD BACK SIDE (Perfect mirrored editorial spec details!) */}
+                    {/* CARD BACK SIDE */}
                     <div 
-                      className="absolute inset-0 w-full h-full rounded-[28px] border border-white/15 overflow-hidden bg-zinc-950 shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
+                      className="absolute inset-0 w-full h-full rounded-[24px] border border-white/10 overflow-hidden bg-zinc-950/90 backdrop-blur-md will-change-transform"
                       style={{
                         backfaceVisibility: 'hidden',
                         transform: 'rotateY(180deg) translateZ(1px)',
                       }}
                     >
-                      {/* High quality Photography Card Background (SAME PHOTO AS FRONT) */}
-                      <img
-                        src={card.videoUrl}
-                        alt={card.title}
-                        className="absolute inset-0 w-full h-full object-cover filter brightness-[0.45] transition-all duration-500 scale-100 hover:scale-105"
-                        referrerPolicy="no-referrer"
-                      />
-
-                      {/* Premium dark gradient overlay for text readability */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/30 pointer-events-none z-10" />
-
-                      {/* Specs content container absolute above image */}
-                      <div className="absolute inset-0 p-6 flex flex-col justify-between z-20 text-white">
-                        <div className="flex justify-between items-start">
-                          <span className="font-mono text-[9px] text-zinc-400 tracking-widest uppercase">LAB SPECIFICATION SHEET</span>
-                          <div className="w-2 h-2 rounded-full bg-pink-500 animate-pulse" />
+                      {/* Stylized minimal tech back cover without running a redundant second video decoding pipeline */}
+                      <div className="w-full h-full flex flex-col justify-between p-6 text-white/70">
+                        <div className="flex justify-between items-center text-[10px] font-mono tracking-widest text-pink-500">
+                          <span>MOTION_SPEC_0{idx + 1}</span>
+                          <span className="w-2 h-2 rounded-full bg-pink-500/80 animate-pulse" />
                         </div>
-
-                        <div className="space-y-3">
-                          <h5 className="font-sans font-black text-2xl text-white tracking-tight uppercase">
-                            {card.title}
-                          </h5>
-                          <p className="font-sans text-xs text-zinc-300 leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                            Visual mapping template utilizing spatial depth transformations, inertial spring matrices, and custom typography anchors.
-                          </p>
+                        <div className="space-y-1">
+                          <p className="font-mono text-xs text-white font-bold tracking-wider">{card.title}</p>
+                          <p className="font-mono text-[9px] text-zinc-400 uppercase">{card.category}</p>
                         </div>
-
-                        <div className="pt-4 border-t border-white/10 flex justify-between items-center text-[9px] font-mono text-zinc-400">
-                          <span>SYS_ID: 0{idx + 1}</span>
-                          <span>GRID_COORDS: 45.10.88</span>
+                        <div className="pt-3 border-t border-white/10 flex justify-between text-[9px] font-mono text-zinc-500">
+                          <span>FPS: 60</span>
+                          <span>HARDWARE ACCELERATED</span>
                         </div>
                       </div>
                     </div>

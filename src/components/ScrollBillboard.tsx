@@ -33,6 +33,8 @@ export default function ScrollBillboard({ projectId }: ScrollBillboardProps) {
     ? "Peanut AI."
     : projectId === 'proj-2'
     ? "Pick Pixel."
+    : projectId === 'proj-4'
+    ? "Campaign Deck."
     : "Page Design.";
   const word2Text = "Starter";
 

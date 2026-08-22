@@ -147,6 +147,43 @@ export default function UserFeedback({ projectId }: UserFeedbackProps) {
         role: '先锋产品体验师 // UX Evangelist',
         avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80'
       }
+    ],
+    'proj-4': [
+      {
+        id: 'f-4-1',
+        comment: '“集星环游记活动上线后，每日健康任务完成率暴增 45%！小卡鸭宇航员的星际探索世界观把日常打卡变得像玩游戏一样令人上瘾。”',
+        name: '张婷 (Tina Zhang)',
+        role: '小卡健康用户增长总监 // Head of Growth',
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80'
+      },
+      {
+        id: 'f-4-2',
+        comment: '“星辰卡牌抽取动效和集卡赢手表的奖励链路设计极为丝滑，不仅大幅拉升了日活，还带动会员转化率提升 32%！”',
+        name: '邓总 (Director of Operations)',
+        role: '小卡健康商业化运营负责人 // COO',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80'
+      },
+      {
+        id: 'f-4-3',
+        comment: '“将轻断食、饮食记录等相对高门槛的健康功能与能量瓶获取强绑定，核心功能渗透率达到了历史新高，运营策略与视觉完美共振。”',
+        name: '林舒晴 (Sherry Lin)',
+        role: '资深活动运营专家 // Senior Campaign Lead',
+        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80'
+      },
+      {
+        id: 'f-4-4',
+        comment: '“开卡与宇宙星云的视觉质感非常惊艳，小卡鸭 IP 衍生出的宇航员形象深受用户喜爱，社群自发晒卡分享量翻了数倍。”',
+        name: '陈子璇 (Zixuan Chen)',
+        role: '品牌视觉总监 // Art Director',
+        avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&h=150&q=80'
+      },
+      {
+        id: 'f-4-5',
+        comment: '“游戏化任务漏斗设计逻辑严密，从每日低频习惯到高频互动的转化非常自然，堪称健康类 App 运营活动的标杆之作。”',
+        name: '周浩然 (Howard Zhou)',
+        role: '游戏化机制研究顾问 // Gamification Consultant',
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&h=150&q=80'
+      }
     ]
   };
 

@@ -82,106 +82,88 @@ export default function StackedCardsShowcase({ projectId }: StackedCardsShowcase
     };
   }, []);
 
-  // 8 gorgeous, highly detailed design cards matching each specific project theme
+  // 9 gorgeous, highly detailed design cards matching each specific project theme
   const proj1Cards: CardItem[] = [
     {
       title: '01 / Peanut AI Kinetic Design System',
       desc: '花生 AI 动效设计系统总览，包含 400+ 套基于 Canvas 与 GSAP 的高品质 HTML 视频模版。',
       tag: 'KINETIC SYSTEM',
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-3.jpg',
     },
     {
       title: '02 / Claude Prompt Tuning Matrix',
       desc: '结构化 XML/JSON 提示词调优规范，约束大模型生成代码不产生像素级折行或溢出。',
       tag: 'PROMPT TUNING',
-      image: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-4.jpg',
     },
     {
       title: '03 / GSAP Physics Spring Damping',
       desc: '胡克定律与二次惯性阻尼算法应用，赋予转盘、黑胶与 HUD 控件拟真弹性重力。',
       tag: 'PHYSICS MOTION',
-      image: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-5.jpg',
     },
     {
       title: '04 / Polar Coordinates Rotation Engine',
       desc: '极坐标系统解决离轴旋转卡顿与偏振缺陷，保障高帧率粒子流畅运行。',
       tag: 'CANVAS ENGINE',
-      image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-6.jpg',
     },
     {
       title: '05 / Cyberpunk HUD Interface Overlay',
       desc: '赛博朋克风高保真科技感 HUD 视效，打造具备好莱坞级视效的 AI 视频转场。',
       tag: 'HUD INTERACTIVE',
-      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-7.jpg',
     },
     {
       title: '06 / Bilibili Danmaku Motion Framework',
       desc: '结合 B 站高能弹幕特性的弹簧阻尼字体卡点与微动效排版约束。',
       tag: 'DANMAKU FRAMEWORK',
-      image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-8.jpg',
     },
     {
-      title: '07 / Reverse Bug Archiving Whitepaper',
-      desc: '逆向归档 AI 视觉渲染缺陷数据库，反哺渲染引擎与算法模型优化。',
-      tag: 'BUG RECOVERY',
-      image: 'https://images.unsplash.com/photo-1620121692029-d088224ddc74?auto=format&fit=crop&w=1200&q=80',
+      title: '07 / Dynamic Motion Concept & Packaging',
+      desc: '高张力 AI MG 动态视觉包装与全场景核心模版视觉概念规范。',
+      tag: 'MOTION PACKAGING',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-motion-fengmian.jpg',
     },
     {
-      title: '08 / Multi-Scale Video Render Reference',
-      desc: '适配多尺度视频比例（16:9 / 9:16 / 1:1）的弹性 CSS Grid 响应式渲染框架。',
-      tag: 'VIDEO RENDER',
-      image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=80',
+      title: '08 / Multi-Scale Motion Template Production',
+      desc: '适配多场景、多比例的视频动效模版生产流与高质量动效渲染管线。',
+      tag: 'MOTION TEMPLATE',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-motion1.jpg',
+    },
+    {
+      title: '09 / Project Final Overview & Deliverables',
+      desc: '花生 AI 动效生产库与提示词规范全景收官总结，驱动生成质量与产能跨越式提升。',
+      tag: 'FINAL SUMMARY',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-end.jpg',
     },
   ];
 
   const proj2Cards: CardItem[] = [
     {
-      title: '01 / AI Mart Logo & Brand Mark',
-      desc: '黄金分割比例构建，结合多层微拟物透光渐变，确立硬核科技调性。',
+      title: '01 / AI Mart Brand Architecture & Concept',
+      desc: '黄金分割比例构建，结合多层微拟物透光渐变，确立硬核极客科技调性。',
       tag: 'BRAND CONCEPT',
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/aimart-ai-1.jpg',
     },
     {
-      title: '02 / Hyper-Lightweight Glass Cards',
-      desc: '3D 拟真物理卡牌，采用多重毛玻璃混合叠加，打造极致呼吸感深度。',
-      tag: 'UI PATTERN',
-      image: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=80',
+      title: '02 / Hyper-Lightweight Glass Cards System',
+      desc: '3D 拟真物理卡牌，采用多重毛玻璃混合叠加，打造极致呼吸感深度与交互视界。',
+      tag: 'UI SYSTEM',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/aimart-ai-2.jpg',
     },
     {
-      title: '03 / C4D Emotional 3D Spheres',
-      desc: '定制渲染的金属镀膜光泽质感球体，融入微秒级交互阻尼质感。',
-      tag: '3D ASSET',
-      image: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80',
-    },
-    {
-      title: '04 / CAD Blueprint Reader Interface',
+      title: '03 / Dynamic Interaction & Blueprint Reader',
       desc: '重新梳理 CAD 数据层级与阅读工具，进行功能视差解构与模块聚合。',
-      tag: 'UX REDESIGN',
-      image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80',
-    },
-    {
-      title: '05 / Atomic Design Token Matrix',
-      desc: '覆盖 45+ 基础控件与复杂状态机，构建完美契合开发的 Figma Tokens。',
-      tag: 'DESIGN SYSTEM',
-      image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80',
-    },
-    {
-      title: '06 / Weather Radar Adaptive Flow',
-      desc: '轻量级气象卡片微动效，利用微秒级物理重力惯性算法进行视觉降噪。',
       tag: 'INTERACTIVE INTERFACE',
-      image: 'https://images.unsplash.com/photo-1620121692029-d088224ddc74?auto=format&fit=crop&w=1200&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/aimart-ai-3.jpg',
     },
     {
-      title: '07 / Holographic Interface Particles',
-      desc: '多层次磨砂网格与极光颗粒悬浮，营造次世代全息舱交互细节。',
-      tag: 'HUD INTERACTIVE',
-      image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=80',
-    },
-    {
-      title: '08 / Extreme Geeks Grid Showcase',
-      desc: '专为极客圈层定制的高对比暗系面板，全链路冷启动商业调性呈现。',
-      tag: 'MOBILE APPS',
-      image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80',
+      title: '04 / Project Final Summary & Specs',
+      desc: 'AI Mart 品牌与界面系统全景收官总结，驱动全链路极客美学与商业价值落地。',
+      tag: 'FINAL SUMMARY',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/aimart-end.jpg',
     },
   ];
 
@@ -236,23 +218,66 @@ export default function StackedCardsShowcase({ projectId }: StackedCardsShowcase
     },
   ];
 
+  const proj4Cards: CardItem[] = [
+    {
+      title: '01 / “集星环游记”游戏化世界观与活动主视觉',
+      desc: '以“小卡鸭”宇航员探索宇宙为视觉核心，构建春季集星探索世界观。',
+      tag: 'CAMPAIGN KEY VISUAL',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/yunying-1.jpg',
+    },
+    {
+      title: '02 / 健康微任务与能量瓶获取系统',
+      desc: '将饮食打卡、运动达标、轻断食转化为能量瓶生成，游戏化提升活跃度。',
+      tag: 'TASK LOOP',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/yunying-2.jpg',
+    },
+    {
+      title: '03 / 星辰卡牌抽取与图鉴收集乐趣',
+      desc: '沉浸式开卡动效与多阶卡牌图鉴收集，打造惊喜感与持续探索动力。',
+      tag: 'CARD COLLECTION',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/yunying-3.jpg',
+    },
+    {
+      title: '04 / 豪礼兑换中心与实物激励体系',
+      desc: '集齐卡组可兑换运动手表等实体大礼，建立高感知激励回馈闭环。',
+      tag: 'REWARD SYSTEM',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/yunying-4.jpg',
+    },
+    {
+      title: '05 / 会员专属特权与商业变现增长',
+      desc: '会员专属抽卡能量加速与限定星辰卡牌，有效带动付费会员转化率与功能渗透。',
+      tag: 'CONVERSION FUNNEL',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/yunying-5.jpg',
+    },
+    {
+      title: '06 / 运营设计全景沉淀与项目总结',
+      desc: '小卡健康运营全链路设计规范与商业增长复盘，驱动品牌长效价值沉淀。',
+      tag: 'FINAL SUMMARY',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/yunying-end.jpg',
+    },
+  ];
+
   const cards: CardItem[] = projectId === 'proj-1'
     ? proj1Cards
     : projectId === 'proj-2'
     ? proj2Cards
+    : projectId === 'proj-4'
+    ? proj4Cards
     : proj3Cards;
 
   const headerTitle = projectId === 'proj-1'
     ? 'PEANUT AI KINETIC TEMPLATES & PROMPT SPEC'
     : projectId === 'proj-2'
     ? 'BRAND DESIGNS & SYSTEM SPEC'
+    : projectId === 'proj-4'
+    ? 'GAMIFIED OPERATIONS & CAMPAIGN SPEC'
     : 'IP DESIGN & CORE INTERFACES';
 
   return (
     <section 
       ref={containerRef}
       className="relative w-full bg-black border-b border-white/10"
-      style={{ height: '550vh' }} // Height for comfortable scroll staging
+      style={{ height: `${Math.max(550, cards.length * 70)}vh` }} // Height for comfortable scroll staging
     >
       {/* Sticky viewport frame to showcase the 3D deck */}
       <div className="sticky top-0 h-screen w-full flex flex-col justify-center items-center overflow-hidden py-16 px-6">
@@ -270,7 +295,7 @@ export default function StackedCardsShowcase({ projectId }: StackedCardsShowcase
  
         {/* Total indicator bubble HUD right */}
         <div className="absolute top-10 right-10 z-10 font-mono text-[10px] text-zinc-500 bg-zinc-950/80 border border-white/10 px-3 py-1 rounded-full hidden md:block select-none">
-          DECK DEPTH: 8 CARDS
+          DECK DEPTH: {cards.length} CARDS
         </div>
  
         {/* The 3D Stack container */}
@@ -285,7 +310,7 @@ export default function StackedCardsShowcase({ projectId }: StackedCardsShowcase
             const H = isMobile ? 240 : 765;
             const gap = isMobile ? 28 : 48;
 
-            const activeFloat = scrollProgress * 7;
+            const activeFloat = scrollProgress * (cards.length - 1);
             const diff = activeFloat - idx;
 
             let y = -diff * (H + gap);
@@ -334,7 +359,7 @@ export default function StackedCardsShowcase({ projectId }: StackedCardsShowcase
                 <img
                   src={card.image}
                   alt={card.title}
-                  className="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:scale-[1.02] transition-transform duration-700 pointer-events-none"
+                  className="absolute inset-0 w-full h-full object-cover object-top opacity-85 group-hover:scale-[1.02] transition-transform duration-700 pointer-events-none"
                 />
 
                 {/* Badge tags */}

@@ -15,9 +15,9 @@ interface ProjectDetailProps {
 }
 
 export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps) {
-  // Scroll to top when loaded
+  // Ensure page always starts cleanly at the top when opened
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   }, [projectId]);
 
   // Project details data mapping
@@ -43,7 +43,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
       client: '上海哔哩哔哩科技有限公司花生 AI 项目组',
       role: 'AI 视觉设计实习生 / 动效原型开发工程师',
       timeline: '2026.06 - 至今',
-      heroImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80',
+      heroImage: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-peanut-fengmian.jpg',
       description: '负责花生AI的体验及视觉设计。运用 LLM 工程思维（Claude Prompt Tuning）定制与重写超过 400 套高性能 HTML 动效模板，赋能花生 AI 生成视频具备好莱坞级视觉节奏与流畅转场细节。',
       challenge: 'AI 视频算法在生成复杂的文字、插画以及精细 MG 转场动效时，极易产生排版变形、溢出、速度曲线不合人体工程学、视觉抖动等缺陷（AI Hallucinations / Render Artifacts）。如何从视觉算法提示词底层以及前端代码逻辑进行反向设计规范约束，是极具开创性的挑战。',
       solution: '开创“设计指令约束机制”（Visual Instruction Constraint Frame），在 HTML 模板框架中编写高稳定性 CSS 逻辑与 Canvas/GSAP 弹簧曲线方程式。通过针对 Claude 设计并调试 12 套高阶 Prompt 规则，使 AI 生成交互动画的代码成功率与质量表现均产生质的跨越。',
@@ -77,13 +77,13 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
       ]
     },
     'proj-2': {
-      title: 'AI Mart App & 235 智能应用全链路视觉及系统规范搭建',
-      subtitle: 'AI MART & 235 INTELLIGENT PRODUCT DESIGN SYSTEM',
+      title: '2345AI MART APP&王牌智剪UI改版设计',
+      subtitle: '2345 AI MART & ACE SMART CUT UI REDESIGN',
       category: 'UI/UX 体验设计 / 品牌视觉升级 / 0-1 新品孵化',
       client: '上海二三五网络科技有限公司移动王牌产品部',
       role: 'UI 设计实习生 / 品牌主创设计师',
       timeline: '2026.03 - 2026.05',
-      heroImage: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1600&q=80',
+      heroImage: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/aimart-fengmian.png',
       description: '主导 0-1 全新 AI 创新应用「AI Mart App」的品牌视觉概念设计与系统化界面设计。同时参与旗下千万级日活产品「2345天气王」及「看图王 CAD」的周期性改版，将零散交互规范化，产出完整的设计工程标准组件。',
       challenge: '「AI Mart App」作为一款面向未来极客圈层的创新产品，需要在冷启动初期迅速与市面上同质化的极简风、插画风做出差异，确立独特且极具硬核高阶质感的“高科技卡牌感”品牌个性。',
       solution: '首创“超拟光电卡牌”（Hyper-Lightweight Cards）视觉风格。利用 Figma 深度自适应组件，并手绘精雕全套微拟物化卡牌质感，使用 C4D 渲染硬核 3D 情感图标，建立全套涵盖组件库、配色系统在内的全套 0-1 UI/UX 设计资产规范。',
@@ -112,7 +112,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
       ]
     },
     'proj-3': {
-      title: '“小卡健康” App 全生命周期重塑 & 品牌 IP「卡噗 KAPU」鸭系统',
+      title: '小卡健康APP改版重设计&IP设计',
       subtitle: 'XIAOKA HEALTH CORE REDESIGN & MASCOT KAPU DUCK SYSTEM',
       category: '移动端体验改版 / IP 形象手绘设计 / 场景动效重塑',
       client: '视觉设计项目重构与个人先锋商业提案',
@@ -141,6 +141,41 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
           list: [
             '重新调整付费详情的对比排版（Contrast Hierarchy），突出最具性价比套餐',
             '将卡噗鸭打造成贯穿全程的陪伴助手，大幅提升产品的长期黏性'
+          ]
+        }
+      ]
+    },
+    'proj-4': {
+      title: '小卡健康运营设计',
+      subtitle: 'XIAOKA HEALTH GAMIFIED OPERATIONS & STARLIGHT VOYAGE',
+      category: '游戏化运营活动 / 品牌 IP 深度联动 / 商业增长转化',
+      client: '小卡健康运营增长中心',
+      role: '主创视觉设计师 / 运营活动策划',
+      timeline: '2026.03 - 2026.04',
+      heroImage: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/yunying-1.jpg',
+      description: '小卡健康APP借势春季健康管理热潮，以IP“小卡鸭”为核心打造“集星环游记”游戏化运营活动，通过每日饮食、运动、轻断食等健康任务获取能量瓶抽取星辰卡牌，集齐可赢运动手表等豪礼，将枯燥的健康管理转化为一场有陪伴感、有惊喜奖励的星际探索之旅，从而提升会员转化、日活与核心功能渗透。',
+      challenge: '春季健康管理窗口期短、同类产品活动同质化严重。如何打破常规打卡模式，让用户在枯燥的日常饮食与运动记录中自发参与并持续留存，同时促进高价值付费会员的转化。',
+      solution: '以超级 IP「小卡鸭」为宇航员向导，设计“集星环游记”星际抽卡机制。把每日喝水、轻断食、饮食记录等健康微习惯任务与能量瓶产出深度挂钩，通过抽卡、集齐卡组兑换实体豪礼的闭环，大幅激活日活与会员订阅。',
+      tech: ['Gamification UX', 'Illustration Design', 'Campaign H5', 'Conversion Funnel', 'Reward Architecture'],
+      metrics: [
+        { label: '活动参与日活提升', value: '45%', desc: '游戏化任务机制全面激活日常健康打卡' },
+        { label: '会员充值转化率', value: '32%', desc: '通过星辰专属特权引导高意向付费订阅' },
+        { label: '核心功能渗透率', value: '58%', desc: '有效带动饮食记录与轻断食工具使用率' }
+      ],
+      sections: [
+        {
+          title: '01 / “集星环游记”星际游戏化世界观与小卡鸭宇航员 IP',
+          subtitle: 'STARLIGHT VOYAGE GAMIFICATION & MASCOT VISUALS',
+          content: '将健康打卡包装为探索星系收集星能的旅程。定制宇航员版小卡鸭 IP 造型与多套星际探索插画，通过任务获得能量瓶，抽取专属星辰卡牌。'
+        },
+        {
+          title: '02 / 运营活动增长漏斗与抽卡兑奖闭环',
+          subtitle: 'ENGAGEMENT LOOPS & REWARD CONVERSION FUNNEL',
+          content: '设计清晰的任务阶梯、抽卡动效与终极大奖激励路径，结合会员加倍获取能量瓶特权，实现日活提升与商业变现双赢。',
+          list: [
+            '每日健康微任务（饮食/运动/喝水）产出能量瓶',
+            '集齐卡组可兑换运动手表等实体奖品',
+            '会员专属特权与加速通道，极大拉升付费转化'
           ]
         }
       ]
@@ -193,7 +228,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
           <img
             src={project.heroImage}
             alt={project.title}
-            className="w-full h-full object-cover opacity-80 group-hover:scale-[1.02] transition-transform duration-500"
+            className="w-full h-full object-cover object-top opacity-80 group-hover:scale-[1.02] transition-transform duration-500"
           />
           
           {/* Holographic info tag inside hero image (shows only on hover) */}

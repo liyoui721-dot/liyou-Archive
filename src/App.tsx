@@ -74,7 +74,12 @@ export default function App() {
             <ProjectPreview />
 
             {/* Selected Projects */}
-            <Projects onSelectProject={(id) => setSelectedProjectId(id)} />
+            <Projects 
+              onSelectProject={(id) => {
+                window.scrollTo(0, 0);
+                setSelectedProjectId(id);
+              }} 
+            />
 
             {/* Personal Advantages */}
             <Advantages />

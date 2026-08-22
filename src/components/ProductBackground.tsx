@@ -62,45 +62,10 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
   const proj2Questions: QuestionItem[] = [
     {
       num: '01',
-      question: '用户反馈问题汇总 // User Feedback Summary',
-      answer: '汇总首期公测版 5000+ 用户体验数据，发现 42% 用户反馈传统 AI 界面过于简陋呆板，缺乏交互时的反馈暗示；35% 用户在多平台切换时因组件风格不一产生极高的认知阻力；15% 的极客圈层用户迫切希望拥有一个高对比度、暗黑科技感、且具备‘卡牌式’物理拟真质感的极客应用舱。以下为深度挖掘的用户痛点心智矩阵。',
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80',
-      tag: 'USER_FEEDBACK_MATRIX'
-    },
-    {
-      num: '02',
-      question: '业务目标 // Business Objectives',
-      answer: '建立全套具备硬核辨识度的‘超拟光电卡牌’（Hyper-Lightweight Cards）品牌符号，帮助 AI Mart 在发布初期迅速抢占极客社交与生产力赛道；重构旗下 2345 移动端与 CAD 看图王的核心原子级组件库，降低跨部门设计研发沟通损耗 30%，实现 100% 还原度的设计工程落地规范。',
-      image: 'https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=1600&q=80',
-      tag: 'BUSINESS_PIPELINE_FLOW'
-    },
-    {
-      num: '03',
-      question: '设计目标：根据用户痛点得出设计目标 // Design Objectives',
-      answer: '针对‘缺乏反馈暗示、产品同质化、高认知成本’等核心痛点，推导三大设计支柱：1. 【拟物回弹重力系统】让所有交互卡片拥有物理重力与阻尼弹性；2. 【暗黑高亮微光界面】用多层发光阴影与黄金分割几何排版形成降噪导流；3. 【原子级别 Figma Token 深度耦合】使设计图无缝直达开发代码。',
-      image: 'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=1600&q=80',
-      tag: 'DESIGN_SYSTEM_PILLARS'
-    },
-    {
-      num: '04',
-      question: '竞品分析 // Competitive Analysis',
-      answer: '深入对比了 Midjourney Web 端、V0.dev、以及 Notion AI。竞品多采用极简工业感或清冷白灰色调，缺乏情感连接与沉浸式卡牌把玩感。AI Mart 另辟蹊径，将未来科幻感与经典桌面卡牌机制（Physical Deck Decking）深度融合，构建了极富把玩趣味的卡牌信息层级与交互视域。',
-      image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1600&q=80',
-      tag: 'COMPETITIVE_MATRIX_VIEW'
-    },
-    {
-      num: '05',
-      question: '情绪版 // Moodboard Inspiration',
-      answer: '设计灵感源于塞伯朋克黑客终端、硬核太空舱仪表面板、高级定制跑车发光饰板以及实体集换式卡牌（TCG）。通过‘超深背景底色 + 拟光悬浮边缘 + 物理压凹反差’的视觉拼贴，确立了极致硬核、高频互动、未来奢华的独特极客美学基因，为团队提供核心设计方向灵感。',
-      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/qingxuban.png',
-      tag: 'ESTHETIC_MOODBOARD'
-    },
-    {
-      num: '06',
-      question: '颜色定义 // Color Token Definition',
-      answer: '主色：#F97316（极客战机高能橙，赋予核心视点强视效高能亮眼光晕）；辅色：#10B981（科技绿安全指标，用于成功或安全指标常态）；背景：#050508（宇宙深空高密灰黑色，消除多余物理杂光）；卡片底板：#0A0A0F（深度质感太空舱舱门黑色，呈现微光溢出的多层折射与高阶立体阴影）。',
-      image: 'https://images.unsplash.com/photo-1502691876148-a84978e59fa8?auto=format&fit=crop&w=1600&q=80',
-      tag: 'COLOR_TOKENS_SYSTEM'
+      question: '项目背景 // Project Background',
+      answer: '主导 0-1 全新 AI 创新应用「AI Mart App」的品牌视觉概念设计与系统化界面设计。针对极客圈层用户，建立全套具备硬核辨识度的‘超拟光电卡牌’（Hyper-Lightweight Cards）品牌符号与原子级组件库，打破同质化界面局限，实现极具硬核高阶质感的全链路 UI/UX 设计规范与极客科技感染力。',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/aimart-ai-1.jpg',
+      tag: 'PROJECT_BACKGROUND'
     }
   ];
 
@@ -156,43 +121,40 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
       num: '01',
       question: '用户反馈与研发痛点汇总 // User Feedback & Engineering Pain Points',
       answer: '针对 AI 视频生成及 H5 动效中，文字排版溢出撕裂、动画缺乏卡点阻尼感、渲染卡顿与 AI 幻觉（Render Artifacts）等痛点，收集并分析 1000+ 视频生成样例，建立高精度视觉缺陷控制矩阵。',
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-1.jpg',
       tag: 'AI_BUG_MATRIX_DATA'
     },
     {
       num: '02',
       question: '业务目标 // Business Objectives',
       answer: '构建哔哩哔哩「花生 AI」底层动效模版与提示词（Prompt）约束体系，产出 400+ 套高品质 MG 交互动效模版，使大模型直接生成 HTML/Canvas 动画代码的通过率提升至 98.5% 以上，大幅降低人工修复成本。',
-      image: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1600&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-peanut-fengmian.jpg',
       tag: 'PROMPT_SYSTEM_TARGETS'
     },
     {
       num: '03',
       question: '设计目标：根据痛点得出设计目标 // Design Objectives',
       answer: '围绕‘提升生成稳定性、注入高级物理质感、反哺算法引擎’三大核心，确定目标：1. 【结构化 Prompt 规则约束】将设计原则量化为硬规则代码限制；2. 【GSAP 物理阻尼阻抗算法】赋予 2D/3D 动效重力与弹簧回弹；3. 【缺陷归档白皮书】引导引擎迭代。',
-      image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1600&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-2.jpg',
       tag: 'KINETIC_DESIGN_PILLARS'
     },
     {
       num: '04',
       question: '竞品与行业标杆分析 // Competitive Analysis',
       answer: '对比 Runway, Pika, Sora 等 AI 视频工具。竞品在文字动效与局部高频微动效上普遍存在机械卡顿或排版撕裂。花生 AI 动效库融合 B 站弹幕文化与极客科技美学，打造高流畅、弹性自然且高度拟真的动画体验。',
-      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-1.jpg',
       tag: 'COMPETITIVE_AI_MOTION'
-    },
+    }
+  ];
+
+  // Content for Xiaoka Operations (proj-4) - mirrors proj-2 (AImart) format
+  const proj4Questions: QuestionItem[] = [
     {
-      num: '05',
-      question: '情绪版与动效基因 // Moodboard & Motion DNA',
-      answer: '灵感汲取自 B 站高能弹幕、赛博朋克 HUD 视效、黑胶唱片物理旋转以及胡克定律弹簧回弹。以高饱和调性、流式几何网格与高帧率粒子运动，传达出充满灵动节奏与好莱坞级质感的 AI 视频视觉基底。',
-      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/qingxuban.png',
-      tag: 'CYBER_MOTION_MOODBOARD'
-    },
-    {
-      num: '06',
-      question: '颜色与视觉 Token 定义 // Color Token Definition',
-      answer: '主色：#0038FF（克莱因蓝高能脉冲，注入强科技感染力）；辅色：#FB7299（B 站经典高饱和哔哩粉，点亮高能卡点）；背景：#050508（宇宙深空高密暗黑 Canvas）；文本与高光：#FFFFFF & #3B82F6（发光轨迹线框）。',
-      image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1600&q=80',
-      tag: 'BILIBILI_COLOR_SYSTEM'
+      num: '01',
+      question: '项目背景 // Project Background',
+      answer: '小卡健康APP借势春季健康管理热潮，以IP“小卡鸭”为核心打造“集星环游记”游戏化运营活动，通过每日饮食、运动、轻断食等健康任务获取能量瓶抽取星辰卡牌，集齐可赢运动手表等豪礼，将枯燥的健康管理转化为一场有陪伴感、有惊喜奖励的星际探索之旅，从而提升会员转化、日活与核心功能渗透。',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/yunying-1.jpg',
+      tag: 'PROJECT_BACKGROUND'
     }
   ];
 
@@ -200,13 +162,17 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
     ? proj1Questions
     : projectId === 'proj-2'
     ? proj2Questions
+    : projectId === 'proj-4'
+    ? proj4Questions
     : proj3Questions;
 
   // Left side poster image
   const leftPoster = projectId === 'proj-1'
-    ? 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80'
+    ? 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-peanut-fengmian.jpg'
     : projectId === 'proj-2'
-    ? 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1000&q=80'
+    ? 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/aimart-fengmian.png'
+    : projectId === 'proj-4'
+    ? 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/yunying-1.jpg'
     : 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/xiaokabeijing.png';
 
   return (
@@ -251,17 +217,11 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
             <img 
               src={leftPoster} 
               alt="Product Background Spec" 
-              className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out"
+              className="w-full h-full object-cover object-top opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out"
               style={{ width: '166px', height: '240px' }}
               referrerPolicy="no-referrer"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#050508] via-transparent to-transparent z-15" />
-            
-            {/* Holographic info badge inside left poster */}
-            <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl border border-white/5 bg-black/60 backdrop-blur-md z-20 pointer-events-none">
-              <span className="block font-mono text-[9px] text-[#0038FF] tracking-wider mb-0.5">RESEARCH INCEPTION</span>
-              <span className="font-sans text-[11px] text-zinc-400 font-medium">SYSTEM CONCEPT ARCHITECTURE SPEC-01</span>
-            </div>
           </div>
         </div>
       </div>

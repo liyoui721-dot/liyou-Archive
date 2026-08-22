@@ -21,21 +21,21 @@ export default function ProjectPreview() {
       category: '体验设计 & UI设计 & 高级动效 & AI源头调优',
       role: 'PROMPT ENGINEER & DESIGNER',
       tech: ['Claude AI', 'HTML5 Canvas', 'GSAP', 'SVG'],
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-peanut-fengmian.jpg',
     },
     {
       id: 'prev-2',
       num: '02',
-      title: '二三四五 AI Mart 视觉升级',
+      title: '2345AI MART APP&王牌智剪UI改版设计',
       category: '1-N视觉定义 & UI设计',
       role: 'LEAD PRODUCT DESIGNER',
       tech: ['Figma UI', 'C4D', 'Component Specs'],
-      image: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=600&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/aimart-fengmian.png',
     },
     {
       id: 'prev-3',
       num: '03',
-      title: '小卡健康 APP 改版重设计',
+      title: '小卡健康APP改版重设计&IP设计',
       category: '全链路设计 & IP设计',
       role: 'CHARACTER ILLUSTRATOR',
       tech: ['Mascot Styling', 'Micro-Interactions', 'UX Audit'],
@@ -48,7 +48,7 @@ export default function ProjectPreview() {
       category: '需求解读 & 视觉搭建',
       role: 'FRONTEND DESIGNER',
       tech: ['WebGL Shaders', 'Creative Coding', 'React 3D'],
-      image: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=600&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/yunying-1.jpg',
     }
   ];
 
@@ -243,7 +243,7 @@ export default function ProjectPreview() {
                       <img
                         src={proj.image}
                         alt={proj.title}
-                        className="w-full h-full object-cover grayscale opacity-90 brightness-[0.85]"
+                        className="w-full h-full object-cover object-top grayscale opacity-90 brightness-[0.85]"
                       />
                       {/* Decorative border/corners inside floating card */}
                       <div className="absolute inset-4 border border-white/10 rounded-lg pointer-events-none" />

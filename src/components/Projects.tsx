@@ -14,23 +14,31 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
       category: 'AI 视觉设计 / 动效生成开发 / Prompt 调优',
       description: '负责花生AI的体验及视觉设计。负责利用 Claude 编写高质量 HTML 交互代码及运用 AI 插件定制高张力、流畅的 AI MG 动效模版。通过 Prompt 精细调优，独立产出 400+ 套高质量 MG 动效模版，极大提升了花生 AI 的视频成片美感、转场张力及构图流畅度。针对 AI 视频生成中的配对偏差、排版冲突、配色失衡等缺陷，沉淀skill提效70%，反哺 AI 视觉。',
       tech: ['Claude Code', 'HTML Canvas', 'GSAP Animation', 'Prompt Tuning', 'MG Templates'],
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/huasheng-peanut-fengmian.jpg',
     },
     {
       id: 'proj-2',
-      title: 'AI Mart App & 235 智能应用全链路视觉及系统规范搭建',
+      title: '2345AI MART APP&王牌智剪UI改版设计',
       category: 'UI/UX 体验设计 / 品牌视觉升级 / 0-1 新品孵化',
       description: '负责上海二三五网络科技有限公司移动智能产品线的全链路视觉重构。主导 0-1 全新孵化应用「AI Mart App」的品牌视觉概念设计，手绘及渲染品牌 Logo、成套微拟物化/高辨识度情感图标库，开创「高科技卡牌感」核心界面风格，赋能产品低成本冷启动。同时周期性迭代「2345 天气王」、「看图王 CAD」核心界面与交互细节，抽象提炼数十项组件化控制样式，提速后续开发流。',
       tech: ['Figma UI', 'Brand System', 'Asset Export', 'C4D Modeling', 'Component Library'],
-      image: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=80',
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/aimart-fengmian.png',
     },
     {
       id: 'proj-3',
-      title: '“小卡健康” App 全生命周期重塑 & 品牌 IP「卡噗 KAPU」鸭系统',
+      title: '小卡健康APP改版重设计&IP设计',
       category: '移动端体验改版 / IP 形象手绘设计 / 场景动效重塑',
       description: '主导健康记录与饮食追踪产品「小卡健康」全流程设计。针对信息流冗余散乱、会员转化核心触点不明显等交互痛点，整合横向核心宏量营养素仪表盘，强化交互引导。并为品牌量身定制开发了超级 IP 鸭「卡噗 KAPU」（健康不怕慢，噗噗有答案！），手绘及延展慢跑、滑板、冲浪、滑雪等服装动作体系。重构会员变现核心页面，通过视觉降噪与强对比指引，会员付费页面跳转转化率和数据录入率表现惊艳。',
       tech: ['Mascot Design', 'Character Styling', 'Interactive Proto', 'UX Redesign', 'Mobile App'],
       image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/xiaokabeijing.png',
+    },
+    {
+      id: 'proj-4',
+      title: '小卡健康运营设计',
+      category: '游戏化运营活动 / 品牌 IP 深度联动 / 商业增长转化',
+      description: '小卡健康APP借势春季健康管理热潮，以IP“小卡鸭”为核心打造“集星环游记”游戏化运营活动，通过每日饮食、运动、轻断食等健康任务获取能量瓶抽取星辰卡牌，集齐可赢运动手表等豪礼，将枯燥的健康管理转化为一场有陪伴感、有惊喜奖励的星际探索之旅，从而提升会员转化、日活与核心功能渗透。',
+      tech: ['Gamification', 'Activity Operations', 'IP Interaction', 'Growth Funnel', 'Reward System'],
+      image: 'https://cdn.jsdelivr.net/gh/liyoui721-dot/images/yunying-1.jpg',
     }
   ];
 
@@ -67,6 +75,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
               'proj-1': 'peanut AI',
               'proj-2': 'AI MART',
               'proj-3': '小卡健康',
+              'proj-4': '小卡运营',
             };
             const currentShortName = shortNamesMap[proj.id] || 'VIEW DETAIL';
 
@@ -135,7 +144,7 @@ export default function Projects({ onSelectProject }: ProjectsProps) {
                     <img
                       src={proj.image}
                       alt={proj.title}
-                      className="w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-85 group-hover:scale-110 transition-all duration-700 ease-out"
+                      className="w-full h-full object-cover object-top grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-85 group-hover:scale-110 transition-all duration-700 ease-out"
                     />
 
                     {/* Centered expanding white bar spanning full width horizontally, opening vertically */}
