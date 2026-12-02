@@ -285,7 +285,7 @@ export default function StackedCardsShowcase({ projectId }: StackedCardsShowcase
         {/* Section title HUD header */}
         <div className="absolute top-10 left-10 z-10 hidden md:block select-none">
           <div className="flex items-center space-x-2 text-zinc-500 font-mono text-[9px] tracking-widest uppercase">
-            <Layers className="w-3.5 h-3.5 text-[#0038FF]" />
+            <Layers className="w-3.5 h-3.5 text-accent" />
             <span>INTERACTIVE ARTIFACT STACK // 3D CASCADE</span>
           </div>
           <h3 className="font-display font-black text-sm text-white tracking-widest uppercase mt-1">
@@ -373,7 +373,7 @@ export default function StackedCardsShowcase({ projectId }: StackedCardsShowcase
 
                 {/* Detail titles */}
                 <div className="p-6 md:p-8 z-20 text-left space-y-2 pointer-events-none">
-                  <span className="font-mono text-[#0038FF] text-[10px] uppercase tracking-widest block">
+                  <span className="font-mono text-accent text-[10px] uppercase tracking-widest block">
                     SPEC SHEET #{String(idx + 1).padStart(2, '0')}
                   </span>
                   <h4 className="font-display font-black text-xl md:text-2xl text-white tracking-tight leading-tight">
@@ -393,7 +393,7 @@ export default function StackedCardsShowcase({ projectId }: StackedCardsShowcase
           <span className="font-mono text-[9px] tracking-widest uppercase text-zinc-500">SCROLL TO CASCADE STACK</span>
           <div className="w-1 h-8 bg-zinc-800 rounded-full overflow-hidden">
             <div 
-              className="w-full h-1/3 bg-[#0038FF] rounded-full animate-bounce" 
+              className="w-full h-1/3 bg-accent rounded-full animate-bounce"
               style={{ animationDuration: '2s' }}
             />
           </div>

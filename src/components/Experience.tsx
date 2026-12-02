@@ -1,9 +1,22 @@
 import { useState, useEffect, useRef } from 'react';
 import { Mail, Phone, MapPin, Calendar, Terminal, GraduationCap, Award, Briefcase, ExternalLink, Sparkles } from 'lucide-react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion, useScroll } from 'motion/react';
+import ProjectImage from './ProjectImage';
+import IntroSeam from './IntroSeam';
+
+const portrait = new URL('../assets/images/person-photo.webp', import.meta.url).href;
 
 export default function Experience() {
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'start start'] });
+  const reducedMotion = useReducedMotion();
+  const reveal = (delay = 0) => ({
+    initial: reducedMotion ? false as const : { opacity: 0, y: 34, rotateX: -58 },
+    whileInView: reducedMotion ? undefined : { opacity: 1, y: 0, rotateX: 0 },
+    viewport: { amount: 0.12, margin: '0px 0px -90px 0px' as const },
+    style: { transformOrigin: '50% 100%', transformPerspective: 750 },
+    transition: { duration: 0.72, delay, ease: [0.22, 1, 0.36, 1] as const },
+  });
   const [scrollYOffset, setScrollYOffset] = useState(0);
   const targetYRef = useRef(0);
   const currentYRef = useRef(0);
@@ -112,28 +125,28 @@ export default function Experience() {
   };
 
   return (
-    <section ref={sectionRef} id="experience" className="py-24 bg-[#050508] relative border-b border-white/10">
+    <section ref={sectionRef} id="experience" className="intro-experience py-24 border-b border-white/10">
+      <IntroSeam progress={scrollYProgress} />
       {/* Dynamic ambient lights */}
-      <div className="absolute top-1/3 left-0 w-[600px] h-[600px] bg-[#0038FF]/[0.03] rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-0 w-[500px] h-[500px] bg-blue-500/[0.02] rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-0 w-[500px] h-[500px] bg-violet-500/[0.02] rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-[1700px] mx-auto px-6 md:px-12">
         
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-16 border-b border-white/10 mb-16">
           <div className="lg:col-span-8">
-            <div className="flex items-center space-x-2 text-[#0038FF] font-mono text-xs tracking-widest uppercase mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0038FF] animate-pulse"></span>
+            <motion.div {...reveal()} className="flex items-center space-x-2 text-accent font-mono text-xs tracking-widest uppercase mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
               <span>01 // RESUME & PROFILE</span>
-            </div>
-            <h2 className="font-display font-black text-4xl md:text-7xl text-white tracking-tighter uppercase leading-none">
+            </motion.div>
+            <motion.h2 {...reveal(0.09)} className="font-display font-black text-4xl md:text-7xl text-white tracking-tighter uppercase leading-none">
               WORK & HONOR
-            </h2>
+            </motion.h2>
           </div>
           <div className="lg:col-span-4 lg:pt-8">
-            <p className="font-sans text-[13.7px] text-zinc-400 uppercase tracking-widest leading-relaxed">
+            <motion.p {...reveal(0.18)} className="font-sans text-[13.7px] text-zinc-400 uppercase tracking-widest leading-relaxed">
               专注于前沿 HTML 动效模版、UI 体验重构、品牌情绪系统的跨界创作者。将极致的设计美学注入代码逻辑。
-            </p>
+            </motion.p>
           </div>
         </div>
 
@@ -152,11 +165,9 @@ export default function Experience() {
                   willChange: 'transform'
                 }}
               >
-                <img 
-                  src="https://cdn.jsdelivr.net/gh/liyoui721-dot/images/person-photo.png" 
-                  alt="ZHANG YIWEN" 
-                  className="w-full h-full object-cover opacity-100 transition-all duration-700"
-                  referrerPolicy="no-referrer"
+                <ProjectImage
+                  source={portrait}
+                  alt="ZHANG YIWEN"
                 />
               </div>
               
@@ -167,23 +178,23 @@ export default function Experience() {
               <div className="absolute top-4 left-4 font-mono text-[9px] text-zinc-400 bg-black/60 backdrop-blur px-2.5 py-1 rounded border border-white/5 uppercase tracking-wider">
                 PORTRAIT // SPEC_3_4
               </div>
-              <div className="absolute top-4 right-4 font-mono text-[9px] text-[#0038FF] bg-[#0038FF]/10 backdrop-blur px-2.5 py-1 rounded border border-[#0038FF]/20 uppercase tracking-wider animate-pulse">
+              <div className="absolute top-4 right-4 font-mono text-[9px] text-accent bg-accent/10 backdrop-blur px-2.5 py-1 rounded border border-accent/20 uppercase tracking-wider animate-pulse">
                 LIVE_FEED
               </div>
 
               {/* Bottom Overlaid Information */}
               <div className="absolute bottom-5 left-5 right-5 space-y-4">
                 {/* Header: Name and Role */}
-                <div>
+                <motion.div {...reveal(0.08)}>
                   <div className="flex items-center space-x-1.5 mb-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0038FF] animate-pulse" />
-                    <p className="text-[10px] font-mono text-[#0038FF] tracking-widest uppercase">DESIGNER / CODER</p>
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                    <p className="text-[10px] font-mono text-accent tracking-widest uppercase">DESIGNER / CODER</p>
                   </div>
                   <h3 className="text-2xl font-black text-white tracking-tight font-sans">张译文 Yiwen Zhang</h3>
-                </div>
+                </motion.div>
 
                 {/* Overlaid Contact Info (Matching the ID Badge style, beautifully integrated on image) */}
-                <div className="pt-3 border-t border-white/10 grid grid-cols-2 gap-3 text-[11px] font-mono text-zinc-300">
+                <motion.div {...reveal(0.16)} className="pt-3 border-t border-white/10 grid grid-cols-2 gap-3 text-[11px] font-mono text-zinc-300">
                   <div>
                     <span className="text-zinc-500 block text-[9px] uppercase tracking-wider mb-0.5">PHONE</span>
                     <span className="text-white/95">13613710373</span>
@@ -198,9 +209,9 @@ export default function Experience() {
                   </div>
                   <div>
                     <span className="text-zinc-500 block text-[9px] uppercase tracking-wider mb-0.5">LOCATION</span>
-                    <span className="text-[#3B82F6]">上海 / 杨浦 / 郑州</span>
+                    <span className="text-accent-light">上海 / 杨浦 / 郑州</span>
                   </div>
-                </div>
+                </motion.div>
 
                 <div className="pt-2 border-t border-white/5 flex justify-between font-mono text-[9px] text-zinc-500">
                   <span>FIGMA & CLAUDE</span>
@@ -210,9 +221,9 @@ export default function Experience() {
             </div>
 
             {/* Education Board */}
-            <div className="space-y-6">
+            <motion.div {...reveal()} className="space-y-6">
               <div className="flex items-center space-x-3 text-white border-b border-white/5 pb-3">
-                <GraduationCap className="w-5 h-5 text-[#0038FF]" />
+                <GraduationCap className="w-5 h-5 text-accent" />
                 <h4 className="font-display font-bold text-lg tracking-tight uppercase">教育背景</h4>
               </div>
               <div className="p-6 border border-white/5 rounded-2xl bg-zinc-900/[0.05] space-y-4">
@@ -229,25 +240,25 @@ export default function Experience() {
                   {education.highlights}
                 </p>
               </div>
-            </div>
+            </motion.div>
 
             {/* Quick Skills Tags */}
-            <div className="space-y-4">
+            <motion.div {...reveal(0.08)} className="space-y-4">
               <div className="flex items-center space-x-3 text-white border-b border-white/5 pb-3">
-                <Sparkles className="w-4 h-4 text-[#0038FF]" />
+                <Sparkles className="w-4 h-4 text-accent" />
                 <span className="font-display font-bold text-xs uppercase tracking-wider">CREATIVE TOOLKIT</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {['Figma', 'Sketch', 'PS', 'Illustrator', 'Claude Code', 'AE', 'Codex', 'Stitch', '即梦AI', 'lovart'].map((sk) => (
                   <span
                     key={sk}
-                    className="px-3 py-1.5 rounded-md bg-white/5 border border-white/5 font-mono text-[10px] text-zinc-400 hover:text-white hover:border-[#0038FF]/30 transition-all cursor-default"
+                    className="px-3 py-1.5 rounded-md bg-white/5 border border-white/5 font-mono text-[10px] text-zinc-400 hover:text-white hover:border-accent/30 transition-all cursor-default"
                   >
                     {sk}
                   </span>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
           </div>
 
@@ -256,53 +267,53 @@ export default function Experience() {
             
             {/* Work Experiences */}
             <div className="space-y-8">
-              <div className="flex items-center space-x-3 text-white border-b border-white/5 pb-3">
-                <Briefcase className="w-5 h-5 text-[#0038FF]" />
+              <motion.div {...reveal()} className="flex items-center space-x-3 text-white border-b border-white/5 pb-3">
+                <Briefcase className="w-5 h-5 text-accent" />
                 <h4 className="font-display font-bold text-lg tracking-tight uppercase">工作经历</h4>
-              </div>
+              </motion.div>
 
               <div className="space-y-10">
                 {experiences.map((exp, idx) => (
-                  <div key={idx} className="relative pl-6 md:pl-8 border-l border-white/10 group">
+                  <div key={exp.company} className="relative pl-6 md:pl-8 border-l border-white/10 group">
                     {/* Bullet pointer */}
-                    <div className="absolute -left-[5px] top-1.5 w-[9px] h-[9px] rounded-full bg-zinc-800 border border-zinc-700 group-hover:bg-[#0038FF] group-hover:border-[#0038FF] transition-colors duration-300" />
+                    <motion.div {...reveal()} className="absolute -left-[5px] top-1.5 w-[9px] h-[9px] rounded-full bg-zinc-800 border border-zinc-700 group-hover:bg-accent group-hover:border-accent transition-colors duration-300" />
                     
                     <div className="space-y-4">
                       {/* Company Name & Period */}
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
-                          <h5 className="font-sans font-bold text-[18px] md:text-[19px] text-white group-hover:text-[#0038FF] group-hover:translate-x-1.5 hover:scale-[1.03] origin-left transition-all duration-300 inline-block cursor-pointer">
+                          <motion.h5 {...reveal(0.08 + idx * 0.04)} className="font-sans font-bold text-[18px] md:text-[19px] text-white group-hover:text-accent group-hover:translate-x-1.5 hover:scale-[1.03] origin-left transition-all duration-300 inline-block cursor-pointer">
                             {exp.company}
-                          </h5>
-                          <p className="font-mono text-xs text-[#3B82F6] mt-1">
+                          </motion.h5>
+                          <motion.p {...reveal(0.19 + idx * 0.04)} className="font-mono text-xs text-accent-light mt-1">
                             {exp.role} <span className="text-zinc-600">|</span> <span className="text-zinc-500 font-sans">{exp.dept}</span>
-                          </p>
+                          </motion.p>
                         </div>
-                        <span className="font-mono text-[10px] text-zinc-500 tracking-wider">
+                        <motion.span {...reveal(0.19 + idx * 0.04)} className="font-mono text-[10px] text-zinc-500 tracking-wider">
                           {exp.period}
-                        </span>
+                        </motion.span>
                       </div>
 
                       {/* Bullet paragraphs */}
                       <ul className="space-y-2.5 text-[13.7px] text-zinc-300 leading-relaxed font-sans">
                         {exp.bullets.map((b, bIdx) => (
-                          <li key={bIdx} className="list-disc pl-1 ml-3 marker:text-[#0038FF]/70">
+                          <motion.li {...reveal(0.26 + bIdx * 0.075)} key={bIdx} className="list-disc pl-1 ml-3 marker:text-accent/70">
                             {b}
-                          </li>
+                          </motion.li>
                         ))}
                       </ul>
 
                       {/* Tags */}
-                      <div className="flex flex-wrap gap-1.5 pt-2">
+                      <motion.div {...reveal(0.26 + exp.bullets.length * 0.075)} className="flex flex-wrap gap-1.5 pt-2">
                         {exp.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2 py-0.5 rounded-full bg-[#0038FF]/5 border border-[#0038FF]/10 font-mono text-[9px] text-[#3B82F6] uppercase"
+                            className="px-2 py-0.5 rounded-full bg-accent/5 border border-accent/10 font-mono text-[9px] text-accent-light uppercase"
                           >
                             {tag}
                           </span>
                         ))}
-                      </div>
+                      </motion.div>
                     </div>
                   </div>
                 ))}
@@ -311,20 +322,21 @@ export default function Experience() {
 
             {/* National Awards Board */}
             <div className="space-y-6">
-              <div className="flex items-center space-x-3 text-white border-b border-white/5 pb-3">
-                <Award className="w-5 h-5 text-[#0038FF]" />
+              <motion.div {...reveal()} className="flex items-center space-x-3 text-white border-b border-white/5 pb-3">
+                <Award className="w-5 h-5 text-accent" />
                 <h4 className="font-display font-bold text-lg tracking-tight uppercase">荣誉奖项</h4>
-              </div>
+              </motion.div>
 
               {/* Table-like list of awards */}
               <div className="border border-white/10 rounded-2xl overflow-hidden bg-zinc-950/20 divide-y divide-white/5">
                 {awards.map((aw, idx) => (
-                  <div
+                  <motion.div
+                    {...reveal(0.05 + idx * 0.045)}
                     key={idx}
                     className="p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors group/aw"
                   >
                     <div className="flex items-center space-x-4">
-                      <span className="font-mono text-zinc-700 text-xs group-hover/aw:text-[#0038FF] transition-colors">
+                      <span className="font-mono text-zinc-700 text-xs group-hover/aw:text-accent transition-colors">
                         {(idx + 1).toString().padStart(2, '0')}
                       </span>
                       <span className="font-sans font-medium text-xs text-zinc-300 group-hover/aw:text-white transition-colors">
@@ -333,14 +345,14 @@ export default function Experience() {
                     </div>
                     
                     <div className="flex items-center space-x-3 text-right">
-                      <span className="font-sans text-xs font-bold text-[#0038FF]">
+                      <span className="font-sans text-xs font-bold text-accent">
                         {aw.rank}
                       </span>
                       <span className="hidden sm:inline-block font-mono text-[9px] text-zinc-600 bg-white/5 px-2 py-0.5 rounded uppercase">
                         {aw.level}
                       </span>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
@@ -361,7 +373,7 @@ export default function Experience() {
               <div key={i} className="flex items-center gap-8 text-5xl md:text-8xl lg:text-[115px] font-display font-black tracking-tighter uppercase">
                 <span className="text-white">PROJECT EXPERIENCE</span>
                 <span className="text-outline-white">PROJECT EXPERIENCE</span>
-                <span className="text-[#0038FF] font-sans text-3xl md:text-5xl">✦</span>
+                <span className="text-accent font-sans text-3xl md:text-5xl">✦</span>
               </div>
             ))}
           </div>
@@ -374,7 +386,7 @@ export default function Experience() {
               <div key={i} className="flex items-center gap-8 text-5xl md:text-8xl lg:text-[115px] font-display font-black tracking-tighter uppercase">
                 <span className="text-outline-white">PROJECT EXPERIENCE</span>
                 <span className="text-white/30">PROJECT EXPERIENCE</span>
-                <span className="text-[#0038FF]/50 font-sans text-3xl md:text-5xl">★</span>
+                <span className="text-accent/50 font-sans text-3xl md:text-5xl">★</span>
               </div>
             ))}
           </div>

@@ -34,7 +34,7 @@ export default function AmbientBackground() {
         vy: -0.2,
         radius: Math.min(width, height) * 0.45,
         originalRadius: Math.min(width, height) * 0.45,
-        color: "rgba(59, 130, 246, 0.04)" // Blue glow
+        color: "rgba(161, 38, 255, 0.04)" // Violet glow
       },
       {
         x: width * 0.75,

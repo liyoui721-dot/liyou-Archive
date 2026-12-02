@@ -1,168 +1,212 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
-import { Mail, Phone, MapPin, Send, ArrowUp, ArrowUpRight } from 'lucide-react';
-import RollingButton from './RollingButton';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionStyle, type MotionValue } from 'motion/react';
+import { ArrowDownRight, ArrowUp, ArrowUpRight } from 'lucide-react';
+import RollingWord from './RollingWord';
+import IntroSeam from './IntroSeam';
+import PeakGradientCard from './vault/peak-gradient/card';
+import KineticTypographyCard from './vault/kinetic-typography/card';
+import CursorsOverlay from './vault/cursors/overlay';
 
-export default function Contact() {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
+const email = '1092180748@qq.com';
+const fadeStart = 0.65;
+const fadeEnd = 0.88;
+const questions = [
+  { name: 'name', label: '怎么称呼你？', hint: '你的姓名或品牌', type: 'text', autoComplete: 'name' },
+  { name: 'email', label: '我可以用哪个邮箱回复你？', hint: 'you@example.com', type: 'email', autoComplete: 'email' },
+  { name: 'message', label: '你想做一个什么样的项目？', hint: '告诉我你的想法和大致时间。', type: 'text', autoComplete: 'off' },
+] as const;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: '', email: '', message: '' });
-    }, 3000);
-  };
+function usePanelSlide(progress: MotionValue<number>, start: number): MotionStyle & { '--contact-entry': MotionValue<number> } {
+  const entry = useTransform(progress, [start, start + 0.28], [1, 0], {
+    ease: p => p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2,
+  });
+  return { '--contact-entry': entry };
+}
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+function ClosingSignature({ progress }: { progress: MotionValue<number> }) {
+  const start = 0.035;
+  const [active, setActive] = useState(() => progress.get() >= start);
+  useMotionValueEvent(progress, 'change', value => setActive(value >= start));
+  const opacity = useTransform(progress, value => {
+    const fade = Math.min(1, Math.max(0, (value - start) / (0.18 - start)));
+    return fade * fade * (3 - 2 * fade);
+  });
+  const visibility = useTransform(progress, value => value >= start ? 'visible' : 'hidden');
+  const left = useTransform(progress, [0.30, 0.56, 0.80, 0.97], ['50%', '76%', '76%', '78%']);
+  const scale = useTransform(progress, [0.30, 0.56, 0.80, 0.97], [1.5, 1.33, 1.33, 0.85]);
+  const top = useTransform(progress, value => {
+    const dock = Math.min(1, Math.max(0, (value - 0.30) / 0.26));
+    const end = Math.min(1, Math.max(0, (value - 0.80) / 0.17));
+    return `calc(50% + var(--signature-mail-offset) * ${dock * (1 - end)} + ${end * 23}%)`;
+  });
 
   return (
-    <section id="contact" className="py-24 md:py-32 bg-[#030305] relative overflow-hidden flex flex-col justify-between min-h-screen">
-      {/* Dynamic top ambient glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#0038FF]/10 rounded-full blur-[100px] pointer-events-none" />
+    <motion.div className="contact-signature" style={{ opacity, visibility, left, top, scale, x: '-50%', y: '-50%' }}>
+      <KineticTypographyCard className="contact-signature-letter" active={active} />
+      {active && <CursorsOverlay />}
+    </motion.div>
+  );
+}
 
-      <div className="max-w-[1700px] mx-auto px-6 md:px-12 w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-        {/* Left column: Let's Connect */}
-        <div className="lg:col-span-5 space-y-8">
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2 text-[#3B82F6] font-mono text-[10px] tracking-widest uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0038FF]"></span>
-              <span>05 / COOPERATION</span>
+export default function Contact() {
+  const track = useRef<HTMLDivElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const [step, setStep] = useState(-1);
+  const [draft, setDraft] = useState({ name: '', email: '', message: '' });
+  const question = questions[step];
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress: entryProgress } = useScroll({ target: track, offset: ['start end', 'start start'] });
+  const { scrollYProgress } = useScroll({ target: track, offset: ['start start', 'end end'] });
+  const composeProgress = useTransform(scrollYProgress, [0, 0.615], [0, 1]);
+  const progress = useSpring(composeProgress, { stiffness: 110, damping: 27, mass: 0.7 });
+
+  const headlineTarget = useTransform<number, number>([entryProgress, composeProgress], ([entry, compose]) =>
+    0.24 * entry + 0.76 * Math.min(compose / 0.73, 1),
+  );
+  // Ease both phases together so the headline keeps gliding as the cover settles.
+  const headlineProgress = useSpring(headlineTarget, {
+    stiffness: 116,
+    damping: 23,
+    mass: 0.85,
+    restDelta: 0.0001,
+    restSpeed: 0.001,
+  });
+  const headlineX = useTransform(headlineProgress, p =>
+    `calc(${100 * (1 - p)}vw - ${100 * p}% - var(--contact-gutter))`,
+  );
+  const headlineVisibility = useTransform(scrollYProgress, value => value >= 0.58 ? 'hidden' : 'visible');
+  const recipient = usePanelSlide(progress, 0.53);
+  const message = usePanelSlide(progress, 0.57);
+  const send = usePanelSlide(progress, 0.61);
+  const composeOpacity = useTransform(scrollYProgress, value => {
+    const phase = Math.min(1, Math.max(0, (value - fadeStart) / (fadeEnd - fadeStart)));
+    return 1 - phase * phase * (3 - 2 * phase);
+  });
+  const composeVisibility = useTransform(scrollYProgress, value => value >= fadeEnd ? 'hidden' : 'visible');
+  const closingProgress = useTransform(scrollYProgress, [0.85, 0.98], [0, 1]);
+  const footerOpacity = useTransform(scrollYProgress, value => Math.max(0, Math.min(1, (value - 0.94) / 0.05)));
+  const footerVisibility = useTransform(scrollYProgress, value => value > 0.94 ? 'visible' : 'hidden');
+
+  useEffect(() => {
+    if (step < 0) return;
+    const selector = question ? '[data-contact-field]' : '[data-contact-open]';
+    form.current?.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
+  }, [step, question]);
+
+  function proceed(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (question) {
+      if (draft[question.name].trim()) setStep(step + 1);
+      return;
+    }
+    if (step === -1) setStep(0);
+  }
+
+  function updateField(value: string) {
+    if (question) setDraft(current => ({ ...current, [question.name]: value }));
+  }
+
+  const subject = encodeURIComponent(`项目合作｜${draft.name.trim()}`);
+  const body = encodeURIComponent(`${draft.message.trim()}\r\n\r\n${draft.name.trim()}\r\n${draft.email.trim()}`);
+
+  return (
+    <section id="contact" className="contact" aria-labelledby="contact-title">
+      <div ref={track} className="contact-track">
+        <IntroSeam progress={entryProgress} />
+        <div className="contact-stage">
+          <motion.div className="contact-title-lane" style={reducedMotion ? undefined : { visibility: headlineVisibility }}>
+            <motion.h2 id="contact-title" style={reducedMotion ? undefined : { x: headlineX }}>
+              LET’S MAKE IT MOVE.
+            </motion.h2>
+          </motion.div>
+
+          <motion.form ref={form} className="contact-compose" onSubmit={proceed} style={reducedMotion ? undefined : { opacity: composeOpacity, visibility: composeVisibility }}>
+            <motion.a className="contact-panel contact-recipient" href={`mailto:${email}`} style={recipient}>
+              <span>TO&nbsp; / &nbsp;译文</span>
+              <span>{email}<ArrowUpRight size={14} aria-hidden="true" /></span>
+            </motion.a>
+
+            <motion.div className="contact-panel contact-message" style={message}>
+              {step === -1 && (
+                <div className="contact-intro">
+                  <p className="contact-greeting">你好，我是译文。<br />聊聊你想做的项目吧。可以先告诉我你的想法和大致时间。</p>
+                  <div className="contact-prompt">
+                    <span>有想法想聊？</span>
+                    <button type="submit" className="contact-start">开始写信 <ArrowDownRight size={14} aria-hidden="true" /></button>
+                  </div>
+                  <p className="contact-other">13613710373 · 微信 _70pupu · 上海 / 郑州</p>
+                </div>
+              )}
+
+              {question && (
+                <div key={question.name}>
+                  <p className="contact-note">{step + 1} / {questions.length}</p>
+                  <label className="contact-question" htmlFor="contact-field">{question.label}</label>
+                  {question.name === 'message' ? (
+                    <textarea id="contact-field" data-contact-field rows={4} placeholder={question.hint} required value={draft.message} onChange={e => updateField(e.target.value)} />
+                  ) : (
+                    <input id="contact-field" data-contact-field type={question.type} autoComplete={question.autoComplete} placeholder={question.hint} required value={draft[question.name]} onChange={e => updateField(e.target.value)} />
+                  )}
+                  <div className="contact-step-actions">
+                    <button type="button" onClick={() => setStep(step - 1)}>上一步</button>
+                    <button type="submit">{step === questions.length - 1 ? '预览草稿' : '继续'} <ArrowDownRight size={14} aria-hidden="true" /></button>
+                  </div>
+                </div>
+              )}
+
+              {step === questions.length && (
+                <div>
+                  <p className="contact-note">{draft.name} · {draft.email}</p>
+                  <h3>邮件草稿已就绪。</h3>
+                  <p className="contact-draft">{draft.message}</p>
+                  <button type="button" className="contact-start" onClick={() => setStep(step - 1)}>修改留言</button>
+                </div>
+              )}
+            </motion.div>
+
+            <motion.div className="contact-panel contact-send" style={send}>
+              <p>在邮件客户端中确认发送。</p>
+              {step === questions.length ? (
+                <a data-contact-open href={`mailto:${email}?subject=${subject}&body=${body}`}>打开草稿</a>
+              ) : (
+                <button type="button" disabled>打开草稿</button>
+              )}
+            </motion.div>
+          </motion.form>
+
+          <PeakGradientCard closingProgress={closingProgress} />
+
+          <div className="contact-closing" role="img" aria-label="Design for tomorrow. ©2026">
+            <div aria-hidden="true">
+              <RollingWord word="DESIGN" progress={closingProgress} letterStagger={0.032} />
             </div>
-            <h2 className="font-display font-bold text-4xl md:text-6xl text-white tracking-tighter">
-              启动下一代<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3B82F6] to-blue-200">
-                交互创意设计
-              </span>
-            </h2>
+            <div aria-hidden="true">
+              <RollingWord word="FOR TOMORROW." progress={closingProgress} baseDelay={0.23} letterStagger={0.025} />
+            </div>
+            <div aria-hidden="true">
+              <RollingWord word="©2026" progress={closingProgress} baseDelay={0.56} letterStagger={0.04} />
+            </div>
           </div>
 
-          <p className="font-sans text-xs md:text-sm text-zinc-500 leading-relaxed max-w-sm">
-            欢迎各种 H5 创意开发、品牌动效设计、前沿 AI 视觉协作、前端视觉模块重构或团队长期顾问合作。我将在收到信息后的 12 小时内给您最专业的答复。
-          </p>
+          <ClosingSignature progress={scrollYProgress} />
 
-          <div className="space-y-4 pt-6">
-            <div className="flex items-center space-x-4 text-zinc-400 hover:text-white transition-colors duration-300">
-              <Mail className="w-4 h-4 text-[#3B82F6]" />
-              <span className="font-sans text-sm">1092180748@qq.com</span>
-            </div>
-            <div className="flex items-center space-x-4 text-zinc-400 hover:text-white transition-colors duration-300">
-              <Phone className="w-4 h-4 text-[#3B82F6]" />
-              <span className="font-sans text-sm">13613710373 (微信: _70pupu)</span>
-            </div>
-            <div className="flex items-center space-x-4 text-zinc-400 hover:text-white transition-colors duration-300">
-              <MapPin className="w-4 h-4 text-[#3B82F6]" />
-              <span className="font-sans text-sm">中国 · 上海 / 杨浦 / 郑州</span>
-            </div>
-          </div>
-        </div>
+          <motion.footer className="contact-end" style={reducedMotion ? undefined : { opacity: footerOpacity, visibility: footerVisibility }}>
+            <div className="max-w-[1700px] mx-auto px-6 md:px-12 w-full py-4 sm:py-5 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-zinc-600 text-xs font-mono">
+              <span>© 2026 YIWEN.DESIGN ALL RIGHTS RESERVED.</span>
 
-        {/* Right column: Interactive form */}
-        <div className="lg:col-span-7 bg-[#08080c]/50 border border-white/5 p-8 md:p-12 rounded-3xl backdrop-blur-md relative">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="block font-mono text-[10px] text-zinc-500 uppercase tracking-widest">
-                  您的姓名 / BRAND NAME
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="例：易文"
-                  className="w-full bg-zinc-900/30 border border-white/5 focus:border-[#0038FF] rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors duration-300"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <label className="block font-mono text-[10px] text-zinc-500 uppercase tracking-widest">
-                  联系邮箱 / EMAIL ADDRESS
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="例：brand@design.com"
-                  className="w-full bg-zinc-900/30 border border-white/5 focus:border-[#0038FF] rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors duration-300"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <label className="block font-mono text-[10px] text-zinc-500 uppercase tracking-widest">
-                合作计划详情 / WORK DESCRIPTION
-              </label>
-              <textarea
-                required
-                rows={5}
-                value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder="在此描述您的创意项目、期待的动效形式或具体的交付时间周期..."
-                className="w-full bg-zinc-900/30 border border-white/5 focus:border-[#0038FF] rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors duration-300 resize-none"
-              />
-            </div>
-
-            <div className="flex justify-start">
-              <RollingButton
-                type="submit"
-                variant="primary"
-                className="!rounded-full"
-                icon={<Send className="w-3.5 h-3.5" />}
+              <button
+                onClick={() => window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' })}
+                className="mt-6 sm:mt-0 flex items-center space-x-2 text-zinc-500 hover:text-accent-light transition-colors duration-300 group focus:outline-none"
               >
-                {submitted ? "SENT SUCCESSFUL" : "SEND MESSAGE"}
-              </RollingButton>
+                <span>返回页面顶部</span>
+                <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
+              </button>
             </div>
-          </form>
+          </motion.footer>
         </div>
       </div>
 
-      {/* Footer copyright & scroll to top */}
-      <div className="max-w-[1700px] mx-auto px-6 md:px-12 w-full mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-zinc-600 text-xs font-mono">
-        <div className="flex flex-col sm:flex-row sm:space-x-8 space-y-2 sm:space-y-0 text-center sm:text-left">
-          <span>© 2026 YIWEN.DESIGN ALL RIGHTS RESERVED.</span>
-          <span className="text-zinc-700">|</span>
-          <span className="hover:text-[#3B82F6] transition-colors duration-300 flex items-center justify-center space-x-1 cursor-pointer">
-            <span>哔哩哔哩创作合作计划</span>
-            <ArrowUpRight className="w-3 h-3" />
-          </span>
-        </div>
-        
-        <button
-          onClick={scrollToTop}
-          className="mt-6 sm:mt-0 flex items-center space-x-2 text-zinc-500 hover:text-[#3B82F6] transition-colors duration-300 group focus:outline-none"
-        >
-          <span>返回页面顶部</span>
-          <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
-        </button>
-      </div>
 
-      {/* Giant Brutalist ©2026 Typography Footprint */}
-      <div className="w-full overflow-hidden flex justify-center items-end leading-none select-none pointer-events-none opacity-100 pt-12 pb-0">
-        <motion.div 
-          initial={{ y: "80%", opacity: 0 }}
-          whileInView={{ y: "0%", opacity: 1 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{
-            duration: 1.6,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          className="font-display font-black tracking-tighter text-white uppercase text-center block will-change-transform"
-          style={{
-            fontSize: 'clamp(90px, 20vw, 360px)',
-            lineHeight: '0.8',
-            letterSpacing: '-0.05em',
-            marginBottom: '-0.03em'
-          }}
-        >
-          ©2026
-        </motion.div>
-      </div>
     </section>
   );
 }

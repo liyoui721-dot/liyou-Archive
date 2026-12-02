@@ -185,10 +185,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
   const project = projectsData[projectId] || projectsData['proj-1'];
 
   return (
-    <div className="bg-[#050508] min-h-screen text-zinc-100 relative">
-      
-      {/* Decorative top gradient header */}
-      <div className="absolute top-0 left-0 w-full h-[60vh] bg-gradient-to-b from-[#0038FF]/[0.04] to-transparent pointer-events-none" />
+    <div className="bg-black min-h-screen text-zinc-100 relative">
 
       {/* Outer container */}
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-16 md:py-24 relative z-10">
@@ -197,9 +194,9 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
         <div className="flex justify-between items-center mb-16 border-b border-white/10 pb-8">
           <button
             onClick={onBack}
-            className="group flex items-center space-x-3 text-xs font-mono tracking-widest text-zinc-400 hover:text-[#0038FF] uppercase transition-colors"
+            className="group flex items-center space-x-3 text-xs font-mono tracking-widest text-zinc-400 hover:text-accent uppercase transition-colors"
           >
-            <ArrowLeft className="w-4 h-4 text-[#0038FF] group-hover:-translate-x-1 transition-transform" />
+            <ArrowLeft className="w-4 h-4 text-accent group-hover:-translate-x-1 transition-transform" />
             <span>BACK TO WORKS / 返回作品</span>
           </button>
           
@@ -210,7 +207,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
 
         {/* Huge display typography title */}
         <div className="space-y-4 mb-16">
-          <div className="flex items-center space-x-2 text-[#0038FF] font-mono text-xs tracking-widest uppercase">
+          <div className="flex items-center space-x-2 text-accent font-mono text-xs tracking-widest uppercase">
             <Sparkles className="w-4 h-4 animate-pulse" />
             <span>{project.category}</span>
           </div>
@@ -240,7 +237,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
               </div>
               <div>
                 <span className="block font-mono text-[9px] text-zinc-500 uppercase tracking-wider mb-1">ROLE</span>
-                <span className="font-sans text-xs text-[#3B82F6] font-bold">{project.role}</span>
+                <span className="font-sans text-xs text-accent-light font-bold">{project.role}</span>
               </div>
               <div>
                 <span className="block font-mono text-[9px] text-zinc-500 uppercase tracking-wider mb-1">TIMELINE</span>
@@ -270,7 +267,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
             {/* Context/Overview */}
             <div className="space-y-4">
               <div className="flex items-center space-x-2 text-white border-b border-white/5 pb-2">
-                <Target className="w-4 h-4 text-[#0038FF]" />
+                <Target className="w-4 h-4 text-accent" />
                 <h3 className="font-display font-bold text-sm tracking-widest uppercase">00 // BACKGROUND OVERVIEW</h3>
               </div>
               <p className="font-sans text-sm md:text-base text-zinc-400 leading-relaxed">
@@ -293,7 +290,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
             {/* Core Solution */}
             <div className="space-y-4">
               <div className="flex items-center space-x-2 text-white border-b border-white/5 pb-2">
-                <Cpu className="w-4 h-4 text-[#0038FF]" />
+                <Cpu className="w-4 h-4 text-accent" />
                 <h3 className="font-display font-bold text-sm tracking-widest uppercase">CORE SOLVING ENGINE / 核心解决方案</h3>
               </div>
               <p className="font-sans text-sm md:text-base text-zinc-400 leading-relaxed">
@@ -304,12 +301,12 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
             {/* Dynamic Step breakdowns */}
             <div className="space-y-12">
               {project.sections.map((sec, idx) => (
-                <div key={idx} className="space-y-4 border-l-2 border-[#0038FF]/20 pl-6 relative group">
-                  <div className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-zinc-950 border border-[#0038FF]" />
+                <div key={idx} className="space-y-4 border-l-2 border-accent/20 pl-6 relative group">
+                  <div className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-zinc-950 border border-accent" />
                   
                   <div className="space-y-1">
-                    <span className="block font-mono text-[9px] text-[#0038FF] uppercase tracking-wider">{sec.subtitle}</span>
-                    <h4 className="font-display font-black text-lg text-white group-hover:text-[#3B82F6] transition-colors">
+                    <span className="block font-mono text-[9px] text-accent uppercase tracking-wider">{sec.subtitle}</span>
+                    <h4 className="font-display font-black text-lg text-white group-hover:text-accent-light transition-colors">
                       {sec.title}
                     </h4>
                   </div>
@@ -322,7 +319,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
                     <ul className="space-y-2 pt-2 text-xs text-zinc-500">
                       {sec.list.map((li, lidx) => (
                         <li key={lidx} className="flex items-center space-x-2">
-                          <ChevronRight className="w-3.5 h-3.5 text-[#0038FF]/70" />
+                          <ChevronRight className="w-3.5 h-3.5 text-accent/70" />
                           <span>{li}</span>
                         </li>
                       ))}
@@ -348,7 +345,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
                 {project.metrics.map((met, idx) => (
                   <div key={idx} className="space-y-1">
                     <span className="block font-mono text-[10px] text-zinc-500 uppercase tracking-widest">{met.label}</span>
-                    <span className="block font-display font-black text-3xl md:text-4xl text-[#0038FF] tracking-tight text-glow-blue">
+                    <span className="block font-display font-black text-3xl md:text-4xl text-accent tracking-tight text-glow-accent">
                       {met.value}
                     </span>
                     <span className="block font-sans text-[11px] text-zinc-400 leading-normal">{met.desc}</span>
@@ -371,7 +368,7 @@ export default function ProjectDetail({ projectId, onBack }: ProjectDetailProps)
                 </div>
                 <div>
                   <span className="text-zinc-600 block uppercase">COLOR CONSTANTS</span>
-                  <span className="text-zinc-300">#050508 (Canvas), #0038FF (Klein Blue Accent), #FFFFFF (Solid text)</span>
+                  <span className="text-zinc-300">#050508 (Canvas), #A126FF (Violet Accent), #FFFFFF (Solid text)</span>
                 </div>
                 <div>
                   <span className="text-zinc-600 block uppercase">CORE INTERACTION TIME</span>

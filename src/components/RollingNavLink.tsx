@@ -29,8 +29,8 @@ export default function RollingNavLink({
       <span
         className={`w-2 h-2 rounded-full border transition-colors inline-block shrink-0 ${
           isDark
-            ? 'border-white/50 group-hover:border-[#0038FF] group-hover:bg-[#0038FF]'
-            : 'border-black/50 group-hover:border-[#002FA7] group-hover:bg-[#002FA7]'
+            ? 'border-white/50 group-hover:border-accent group-hover:bg-accent'
+            : 'border-black/50 group-hover:border-accent-strong group-hover:bg-accent-strong'
         }`}
       />
 
@@ -53,7 +53,7 @@ export default function RollingNavLink({
             {/* Incoming Character from below */}
             <span
               className={`absolute inset-0 block transition-transform duration-300 ease-out translate-y-full group-hover:translate-y-0 ${
-                isDark ? 'text-[#3B82F6]' : 'text-[#002FA7]'
+                isDark ? 'text-accent-light' : 'text-accent-strong'
               }`}
               style={{ transitionDelay: `${index * 20}ms` }}
             >

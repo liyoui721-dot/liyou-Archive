@@ -25,7 +25,7 @@ export default function Bilibili3DRotator() {
       category: 'EGYPT // NORTH AFRICA',
       videoUrl: 'https://fastly.jsdelivr.net/gh/liyoui721-dot/images/motion-yiwen-013.mp4',
       mediaType: 'video',
-      accent: 'from-[#0038FF] to-blue-700',
+      accent: 'from-accent to-violet-700',
     },
     {
       id: 'v-2',
@@ -33,7 +33,7 @@ export default function Bilibili3DRotator() {
       category: 'PHILIPPINES // ASIA',
       videoUrl: 'https://fastly.jsdelivr.net/gh/liyoui721-dot/images/motion-017.mp4',
       mediaType: 'video',
-      accent: 'from-cyan-500 to-blue-600',
+      accent: 'from-violet-500 to-violet-600',
     },
     {
       id: 'v-3',
@@ -65,7 +65,7 @@ export default function Bilibili3DRotator() {
       category: 'CHIC DISTRICT // FRANCE',
       videoUrl: 'https://fastly.jsdelivr.net/gh/liyoui721-dot/images/motion-015.mp4',
       mediaType: 'video',
-      accent: 'from-purple-500 to-indigo-600',
+      accent: 'from-purple-500 to-violet-600',
     },
   ];
 

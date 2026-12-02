@@ -51,7 +51,7 @@ export default function ScrollBillboard({ projectId }: ScrollBillboardProps) {
     >
       {/* Dynamic backdrop ambient glowing points */}
       <div 
-        className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-[#0038FF]/[0.05] rounded-full blur-[100px] pointer-events-none transition-transform duration-300 ease-out"
+        className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-accent/[0.05] rounded-full blur-[100px] pointer-events-none transition-transform duration-300 ease-out"
         style={{ transform: `translate(${scrollProgress * 40}px, ${scrollProgress * -20}px)` }}
       />
       <div 

@@ -22,7 +22,7 @@ export default function Footer() {
     <footer id="contact" className="relative min-h-screen w-full flex flex-col justify-between pt-24 pb-12 z-10 bg-black overflow-hidden">
       
       {/* Decorative large light bleed at the bottom */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-96 rounded-full bg-blue-500/5 blur-[120px] pointer-events-none z-0" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-96 rounded-full bg-violet-500/5 blur-[120px] pointer-events-none z-0" />
 
       {/* Grid Wireframe */}
       <div className="absolute inset-0 pointer-events-none z-0 opacity-5">
@@ -37,7 +37,7 @@ export default function Footer() {
         {/* LEFT COLUMN: Large call-to-action typography (7 cols) */}
         <div className="lg:col-span-7 flex flex-col gap-8">
           <div className="flex flex-col gap-3">
-            <span className="font-mono text-xs tracking-widest text-blue-400 uppercase font-semibold">
+            <span className="font-mono text-xs tracking-widest text-violet-400 uppercase font-semibold">
               LET'S CO-CREATE THE FUTURE
             </span>
             <h2 className="font-sans text-5xl md:text-7xl lg:text-[85px] font-bold leading-[0.95] tracking-tighter text-white">
@@ -112,7 +112,7 @@ export default function Footer() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setShowQrModal(true)}
-                  className="px-3.5 py-2 rounded-lg bg-blue-500/10 hover:bg-blue-500 text-blue-400 hover:text-white transition-all duration-300 border border-blue-500/10 flex items-center gap-1.5 text-[11px] font-mono uppercase font-bold"
+                  className="px-3.5 py-2 rounded-lg bg-violet-500/10 hover:bg-violet-500 text-violet-400 hover:text-white transition-all duration-300 border border-violet-500/10 flex items-center gap-1.5 text-[11px] font-mono uppercase font-bold"
                   role="button"
                   id="show-qr-btn"
                 >
@@ -242,7 +242,7 @@ export default function Footer() {
               <div className="relative p-4 bg-white rounded-2xl aspect-square w-48 flex flex-col items-center justify-center border border-white/10 overflow-hidden shadow-2xl group">
                 {/* Simulated high-tech scan line */}
                 <motion.div 
-                  className="absolute left-0 right-0 h-0.5 bg-blue-500/40"
+                  className="absolute left-0 right-0 h-0.5 bg-violet-500/40"
                   animate={{ top: ["0%", "100%", "0%"] }}
                   transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                 />
@@ -261,7 +261,7 @@ export default function Footer() {
                     onClick={() => {
                       copyToClipboard("_70pupu", "wechat-modal");
                     }}
-                    className="text-xs font-mono text-blue-400 hover:text-white transition-colors"
+                    className="text-xs font-mono text-violet-400 hover:text-white transition-colors"
                     role="button"
                     id="copy-modal-wechat-btn"
                   >

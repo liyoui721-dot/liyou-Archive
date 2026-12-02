@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, useMotionValue, useSpring } from 'motion/react';
+import { motion, useMotionValue, useScroll, useSpring } from 'motion/react';
 import { ArrowUpRight, Sparkles, Compass } from 'lucide-react';
+import IntroSeam from './IntroSeam';
+import { useStickyHeight } from '../useStickyHeight';
 
 interface PreviewProject {
   id: string;
@@ -54,6 +56,8 @@ export default function ProjectPreview() {
 
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: entryProgress } = useScroll({ target: sectionRef, offset: ['start end', 'start start'] });
   const [isTouch, setIsTouch] = useState(false);
 
   // Motion values for tracking cursor within the container
@@ -74,6 +78,8 @@ export default function ProjectPreview() {
     const hasTouch = window.matchMedia('(pointer: coarse)').matches;
     setIsTouch(hasTouch);
   }, []);
+
+  useStickyHeight(sectionRef);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!containerRef.current) return;
@@ -99,12 +105,10 @@ export default function ProjectPreview() {
   };
 
   return (
-    <section id="project-preview" className="py-24 bg-[#050508] relative border-b border-white/10 overflow-hidden">
-      {/* Dynamic atmospheric background glow */}
-      <div className="absolute top-1/2 right-1/4 w-[600px] h-[600px] bg-[#0038FF]/[0.02] rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute -bottom-10 left-10 w-[400px] h-[400px] bg-indigo-500/[0.01] rounded-full blur-[120px] pointer-events-none" />
+    <section ref={sectionRef} id="project-preview" className="project-preview-light py-24 text-black">
+      <IntroSeam progress={entryProgress} color="white" />
 
-      <div className="max-w-[1700px] mx-auto px-6 md:px-12">
+      <div className="relative max-w-[1700px] mx-auto px-6 md:px-12">
         
         {/* Core Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -112,29 +116,29 @@ export default function ProjectPreview() {
           {/* Left Column: Sticky Section Title / Legend */}
           <div className="lg:col-span-4 lg:sticky lg:top-32 space-y-8">
             <div className="space-y-4">
-              <div className="flex items-center space-x-2 text-[#0038FF] font-mono text-xs tracking-widest uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0038FF] animate-pulse"></span>
+              <div className="flex items-center space-x-2 text-accent-strong font-mono text-xs tracking-widest uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
                 <span>02 // PORTFOLIO PREVIEW LAB</span>
               </div>
-              <h2 className="font-display font-black text-4xl md:text-5xl text-white tracking-tighter uppercase leading-none">
+              <h2 className="font-display font-black text-4xl md:text-5xl text-black tracking-tighter uppercase leading-none">
                 CREATIVE<br />
                 EXPERIMENTS
               </h2>
             </div>
 
-            <p className="font-sans text-xs md:text-sm text-zinc-500 leading-relaxed max-w-sm">
+            <p className="font-sans text-xs md:text-sm text-zinc-700 leading-relaxed max-w-sm">
               项目经历目录（无跳转，提供动效与视觉概念预览）。将极致的视觉设计深度融入前端运行逻辑
             </p>
 
             {/* Instruction Badge */}
             {!isTouch && (
-              <div className="inline-flex items-center space-x-3 px-4 py-2.5 rounded-full border border-white/5 bg-white/[0.01] text-zinc-400 font-mono text-[10px] tracking-wider uppercase select-none">
+              <div className="inline-flex items-center space-x-3 px-4 py-2.5 rounded-full border border-black/10 bg-black/[0.025] text-zinc-800 font-mono text-[10px] tracking-wider uppercase select-none">
                 <motion.div
                   animate={{ rotate: 360 }}
                   transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
                   className="flex items-center justify-center"
                 >
-                  <Compass className="w-3.5 h-3.5 text-[#0038FF]" />
+                  <Compass className="w-3.5 h-3.5 text-accent-strong" />
                 </motion.div>
                 <span>在右侧列表滑动触发浮空图像卡</span>
               </div>
@@ -149,7 +153,7 @@ export default function ProjectPreview() {
             onMouseLeave={handleMouseLeave}
           >
             {/* 4 Projects Rows */}
-            <div className="border-t border-white/10 divide-y divide-white/10" data-cursor="none">
+            <div className="border-t border-black/15 divide-y divide-black/15" data-cursor="none">
               {projects.map((proj, idx) => (
                 <div
                   key={proj.id}
@@ -158,14 +162,14 @@ export default function ProjectPreview() {
                 >
                   {/* Left block of the row: Num + Title */}
                   <div className="flex items-start md:items-center gap-6 md:gap-10">
-                    <span className="font-mono text-sm md:text-base text-zinc-600 group-hover:text-[#0038FF] transition-colors duration-300">
+                    <span className="font-mono text-sm md:text-base text-zinc-600 group-hover:text-accent-strong transition-colors duration-300">
                       {proj.num}
                     </span>
                     <div className="space-y-1.5">
-                      <h3 className="font-sans font-black text-lg md:text-2xl text-zinc-400 group-hover:text-white transition-colors duration-300 leading-none">
+                      <h3 className="font-sans font-black text-lg md:text-2xl text-zinc-800 group-hover:text-black transition-colors duration-300 leading-none">
                         {proj.title}
                       </h3>
-                      <p className="font-sans text-xs text-zinc-500 group-hover:text-zinc-400 transition-colors duration-300">
+                      <p className="font-sans text-xs text-zinc-700 group-hover:text-zinc-950 transition-colors duration-300">
                         {proj.category}
                       </p>
                     </div>
@@ -174,27 +178,27 @@ export default function ProjectPreview() {
                   {/* Right block of the row: Role + Icon */}
                   <div className="flex items-center justify-between md:justify-end gap-10 md:text-right">
                     <div className="space-y-1 md:text-right">
-                      <span className="block font-mono text-[9px] tracking-widest text-zinc-600 group-hover:text-[#0038FF]/80 transition-colors duration-300">
+                      <span className="block font-mono text-[9px] tracking-widest text-zinc-600 group-hover:text-accent-strong/80 transition-colors duration-300">
                         {proj.role}
                       </span>
                       <div className="flex gap-1.5 md:justify-end mt-1">
                         {proj.tech.slice(0, 2).map((t, tIdx) => (
                           <span 
                             key={tIdx} 
-                            className="font-mono text-[9px] text-zinc-500 group-hover:text-zinc-300 bg-white/[0.02] border border-white/5 px-2 py-0.5 rounded transition-colors"
+                            className="font-mono text-[9px] text-zinc-700 group-hover:text-zinc-950 bg-zinc-100 border border-black/10 px-2 py-0.5 rounded transition-colors"
                           >
                             {t}
                           </span>
                         ))}
                       </div>
                     </div>
-                    <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-zinc-600 group-hover:text-white group-hover:border-[#0038FF]/50 group-hover:rotate-45 transition-all duration-300">
+                    <div className="w-8 h-8 rounded-full border border-black/15 flex items-center justify-center text-zinc-600 group-hover:text-black group-hover:border-accent/50 group-hover:rotate-45 transition-all duration-300">
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </div>
                   </div>
 
                   {/* Absolute subtle background hover reveal */}
-                  <div className="absolute inset-0 bg-white/[0.01] opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 pointer-events-none" />
+                  <div className="absolute inset-0 bg-black/[0.025] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 </div>
               ))}
             </div>
@@ -249,7 +253,7 @@ export default function ProjectPreview() {
                       <div className="absolute inset-4 border border-white/10 rounded-lg pointer-events-none" />
                       <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between">
                         <span className="font-mono text-[9px] tracking-widest text-white/50">{proj.num} // PREVIEW</span>
-                        <Sparkles className="w-3 h-3 text-[#0038FF] animate-pulse" />
+                        <Sparkles className="w-3 h-3 text-accent-strong animate-pulse" />
                       </div>
                     </motion.div>
                   ))}

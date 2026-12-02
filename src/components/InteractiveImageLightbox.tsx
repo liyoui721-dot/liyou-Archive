@@ -167,7 +167,7 @@ export default function InteractiveImageLightbox({
         <div className="w-[1px] h-4 bg-white/20 hidden sm:block" />
 
         <div className="flex items-center space-x-1 text-[10px] font-mono text-zinc-400 px-1 hidden sm:flex">
-          <Move className="w-3 h-3 text-[#0038FF]" />
+          <Move className="w-3 h-3 text-accent" />
           <span>滚轮缩放 · 拖拽平移 · 双击缩放</span>
         </div>
       </div>
@@ -188,7 +188,7 @@ export default function InteractiveImageLightbox({
       {/* Loading Spinner */}
       {isLoading && !hasError && (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-zinc-400 space-y-3 z-10 pointer-events-none">
-          <Loader2 className="w-8 h-8 animate-spin text-[#0038FF]" />
+          <Loader2 className="w-8 h-8 animate-spin text-accent" />
           <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">
             LOADING HIGH RESOLUTION // 加载高保真原图...
           </span>
@@ -206,7 +206,7 @@ export default function InteractiveImageLightbox({
               setHasError(false);
               setIsLoading(true);
             }}
-            className="px-4 py-2 bg-[#0038FF] text-white text-xs font-mono rounded-full hover:bg-blue-600 transition-colors mt-2"
+            className="px-4 py-2 bg-accent-strong text-white text-xs font-mono rounded-full hover:bg-violet-600 transition-colors mt-2"
           >
             RETRY / 重试
           </button>

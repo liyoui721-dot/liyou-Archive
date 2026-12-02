@@ -181,7 +181,7 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
       className="relative w-full bg-[#050508] border-b border-white/10 py-24 px-6 md:px-12 lg:px-20 overflow-hidden"
     >
       {/* Dynamic Ambient Glow Behind Section */}
-      <div className="absolute top-1/4 -left-1/4 w-[600px] h-[600px] bg-[#0038FF]/[0.03] rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/4 -left-1/4 w-[600px] h-[600px] bg-accent/[0.03] rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-1/4 w-[600px] h-[600px] bg-emerald-500/[0.02] rounded-full blur-[160px] pointer-events-none" />
 
       {/* Header Banner - Horizontal layout where title and poster are side-by-side */}
@@ -189,8 +189,8 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
         
         {/* Left Side: Title Area */}
         <div className="lg:col-span-8 space-y-4">
-          <div className="flex items-center space-x-2.5 text-[#0038FF] font-mono text-[10px] tracking-widest uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0038FF] animate-pulse" />
+          <div className="flex items-center space-x-2.5 text-accent font-mono text-[10px] tracking-widest uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
             <span>PROJECT CORE CONTEXT / 核心企划</span>
           </div>
           
@@ -243,13 +243,13 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
             const isAnyHovered = hoveredIndex !== null;
             
             // Index Text Color
-            let indexColor = "text-[#0038FF]/85 transition-colors duration-300";
+            let indexColor = "text-accent/85 transition-colors duration-300";
             if (!isExpanded && isHovered) {
               indexColor = "text-black font-black transition-colors duration-200";
             } else if (isAnyHovered && !isExpanded) {
               indexColor = "text-zinc-600 opacity-60 transition-colors duration-300";
             } else if (isExpanded) {
-              indexColor = "text-[#0038FF] font-bold transition-colors duration-300";
+              indexColor = "text-accent font-bold transition-colors duration-300";
             }
 
             // Question Title Color
@@ -269,7 +269,7 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
             } else if (isAnyHovered && !isExpanded) {
               toggleBtnClasses = "border-white/5 bg-zinc-950/20 text-zinc-600 opacity-30 scale-95 transition-all duration-300";
             } else if (isExpanded) {
-              toggleBtnClasses = "bg-[#0038FF] border-[#0038FF] text-white shadow-[0_0_15px_rgba(0,56,255,0.4)] transition-all duration-300";
+              toggleBtnClasses = "bg-accent-strong border-accent text-white shadow-[0_0_15px_color-mix(in_srgb,var(--color-accent)_40%,transparent)] transition-all duration-300";
             }
 
             return (
@@ -364,7 +364,7 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
                         {/* Left Column: Mockup Image Container */}
                         <div className="lg:col-span-5 space-y-3">
                           <span className="inline-flex items-center space-x-1.5 font-mono text-[9px] text-zinc-500 uppercase tracking-widest">
-                            <HelpCircle className="w-3 h-3 text-[#0038FF]" />
+                            <HelpCircle className="w-3 h-3 text-accent" />
                             <span>CLICK TO ZOOM // 视觉参考图（原始比例）</span>
                           </span>
 
@@ -389,7 +389,7 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
 
                             {/* Tiny hover icon hint */}
                             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-15 bg-black/30 backdrop-blur-[1px]">
-                              <div className="p-3 rounded-full bg-[#0038FF] text-white shadow-lg">
+                              <div className="p-3 rounded-full bg-accent-strong text-white shadow-lg">
                                 <Eye className="w-5 h-5" />
                               </div>
                             </div>
@@ -399,7 +399,7 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
                         {/* Right Column: Description text content & structured spec data */}
                         <div className="lg:col-span-7 space-y-6">
                           <div className="space-y-4">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded font-mono text-[9px] text-[#3B82F6] bg-[#0038FF]/10 border border-[#0038FF]/20 uppercase tracking-widest">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded font-mono text-[9px] text-accent-light bg-accent/10 border border-accent/20 uppercase tracking-widest">
                               SPECIFICATION // {item.tag}
                             </span>
                             <p className="font-sans text-sm md:text-base text-zinc-300 leading-relaxed font-light">
@@ -415,7 +415,7 @@ export default function ProductBackground({ projectId }: ProductBackgroundProps)
                             </div>
                             <div>
                               <span className="text-zinc-500 block text-[8px] uppercase tracking-wider mb-0.5">STATUS</span>
-                              <span className="text-[#0038FF] font-medium">ACTIVE_RECON</span>
+                              <span className="text-accent font-medium">ACTIVE_RECON</span>
                             </div>
                             <div>
                               <span className="text-zinc-500 block text-[8px] uppercase tracking-wider mb-0.5">METHODOLOGY</span>

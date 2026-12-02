@@ -13,10 +13,16 @@ export default function Navbar({ onBrandClick, onNavigate }: NavbarProps) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 150);
+      const intro = document.getElementById('experience');
+      setScrolled(intro ? intro.getBoundingClientRect().top <= 70 : window.scrollY > 150);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   const navItems = [
@@ -30,7 +36,7 @@ export default function Navbar({ onBrandClick, onNavigate }: NavbarProps) {
     <nav
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 transform ${
         scrolled
-          ? 'translate-y-0 bg-[#07070a]/92 backdrop-blur-xl border-b border-white/10 py-3.5 opacity-100 shadow-2xl'
+          ? 'translate-y-0 bg-black border-b border-white/10 py-3.5 opacity-100 shadow-2xl'
           : '-translate-y-full opacity-0 pointer-events-none'
       }`}
     >
@@ -46,7 +52,7 @@ export default function Navbar({ onBrandClick, onNavigate }: NavbarProps) {
           }}
           className="flex flex-col md:flex-row md:items-baseline md:space-x-4 origin-left scale-[1.1] sm:scale-[1.2] transform my-0.5 group cursor-pointer"
         >
-          <span className="font-black text-2xl md:text-3xl tracking-tight uppercase text-white font-display font-extrabold group-hover:text-[#0038FF] transition-colors">
+          <span className="font-black text-2xl md:text-3xl tracking-tight uppercase text-white font-display font-extrabold group-hover:text-accent transition-colors">
             YIWEN
           </span>
           <span className="text-[10px] md:text-xs font-mono tracking-widest text-zinc-400 uppercase font-medium">
@@ -75,7 +81,7 @@ export default function Navbar({ onBrandClick, onNavigate }: NavbarProps) {
         {/* Mobile Menu Toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 text-white hover:text-[#0038FF] focus:outline-none"
+          className="lg:hidden p-2 text-white hover:text-accent focus:outline-none"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -83,7 +89,7 @@ export default function Navbar({ onBrandClick, onNavigate }: NavbarProps) {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-[#07070a]/98 backdrop-blur-xl border-b border-white/10 py-6 px-6 flex flex-col space-y-4 shadow-2xl animate-fadeIn">
+        <div className="lg:hidden absolute top-full left-0 w-full bg-black border-b border-white/10 py-6 px-6 flex flex-col space-y-4 shadow-2xl animate-fadeIn">
           {navItems.map((item) => (
             <RollingNavLink
               key={item.href}
