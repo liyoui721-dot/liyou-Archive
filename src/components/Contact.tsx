@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionStyle, type MotionValue } from 'motion/react';
 import { ArrowDownRight, ArrowUp, ArrowUpRight } from 'lucide-react';
-import RollingWord from './RollingWord';
+import { SettlingRollingWord } from './RollingWord';
 import IntroSeam from './IntroSeam';
 import PeakGradientCard from './vault/peak-gradient/card';
 import KineticTypographyCard from './vault/kinetic-typography/card';
@@ -178,13 +178,13 @@ export default function Contact() {
 
           <div className="contact-closing" role="img" aria-label="Design for tomorrow. ©2026">
             <div aria-hidden="true">
-              <RollingWord word="DESIGN" progress={closingProgress} letterStagger={0.032} />
+              <SettlingRollingWord word="DESIGN" progress={closingProgress} letterStagger={0.032} />
             </div>
             <div aria-hidden="true">
-              <RollingWord word="FOR TOMORROW." progress={closingProgress} baseDelay={0.23} letterStagger={0.025} />
+              <SettlingRollingWord word="FOR TOMORROW." progress={closingProgress} baseDelay={0.23} letterStagger={0.025} />
             </div>
             <div aria-hidden="true">
-              <RollingWord word="©2026" progress={closingProgress} baseDelay={0.56} letterStagger={0.04} />
+              <SettlingRollingWord word="©2026" progress={closingProgress} baseDelay={0.56} letterStagger={0.04} />
             </div>
           </div>
 
