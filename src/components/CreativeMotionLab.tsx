@@ -95,21 +95,14 @@ export default function CreativeMotionLab({ entryTrack }: { entryTrack: RefObjec
       <div className="max-w-[1700px] mx-auto px-6 md:px-12">
         
         {/* Section Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-16 border-b border-zinc-200 mb-16">
-          <div className="lg:col-span-8">
-            <div className="flex items-center space-x-2 text-accent-strong font-mono text-xs tracking-widest uppercase mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent"></span>
-              <span>03 // CREATIVE KINETIC PLAYGROUND</span>
-            </div>
-            <h2 className="font-display font-black text-4xl md:text-7xl text-zinc-950 tracking-tighter uppercase leading-none">
-              MOTION LAB
-            </h2>
+        <div className="pb-16 border-b border-zinc-200 mb-16">
+          <div className="flex items-center space-x-2 text-accent-strong font-mono text-xs tracking-widest uppercase mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent"></span>
+            <span>03 // CREATIVE KINETIC PLAYGROUND</span>
           </div>
-          <div className="lg:col-span-4 lg:pt-8">
-            <p className="font-sans text-xs text-zinc-700 uppercase tracking-widest leading-relaxed">
-              这里是译文在哔哩哔哩担任实习生期间的核心产出。鼠标悬停在下方条形胶囊上，长条将自动展开呈 16:9 视口播放实时 HTML 动效内容，并拆解 Prompt 工程配方。
-            </p>
-          </div>
+          <h2 className="font-display font-black text-4xl md:text-7xl text-zinc-950 tracking-tighter uppercase leading-none">
+            MOTION LAB
+          </h2>
         </div>
 
         {/* Vertical/Horizontal Accordion Deck (Image 3 & 4) */}
