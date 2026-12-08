@@ -113,8 +113,8 @@ export default function ProjectPreview() {
         {/* Core Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
-          {/* Left Column: Sticky Section Title / Legend */}
-          <div className="lg:col-span-4 lg:sticky lg:top-32 space-y-8">
+          {/* Left column: title, legend, and PDF link */}
+          <div className="lg:col-span-4 space-y-8 lg:flex lg:flex-col lg:self-stretch lg:pb-10">
             <div className="space-y-4">
               <div className="flex items-center space-x-2 text-accent-strong font-mono text-xs tracking-widest uppercase">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
@@ -130,7 +130,7 @@ export default function ProjectPreview() {
               项目经历目录（无跳转，提供动效与视觉概念预览）。将极致的视觉设计深度融入前端运行逻辑
             </p>
 
-            <div className="flex flex-col items-start gap-4">
+            <div className="flex flex-col items-start gap-4 lg:grow">
               {!isTouch && (
                 <div className="inline-flex items-center space-x-3 px-4 py-2.5 rounded-full border border-black/10 bg-black/[0.025] text-zinc-800 font-mono text-[10px] tracking-wider uppercase select-none">
                   <motion.div
@@ -147,7 +147,7 @@ export default function ProjectPreview() {
                 href="/portfolio.pdf"
                 target="_blank"
                 rel="noopener"
-                className="inline-flex min-h-11 items-center gap-3 rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong"
+                className="inline-flex min-h-11 items-center gap-3 rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong lg:mt-auto"
               >
                 查看作品集 PDF
                 <ArrowUpRight size={16} aria-hidden="true" />
