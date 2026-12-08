@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, useMotionValue, useScroll, useSpring } from 'motion/react';
-import { ArrowUpRight, Sparkles, Compass } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Sparkles, Compass } from 'lucide-react';
 import IntroSeam from './IntroSeam';
 import { useStickyHeight } from '../useStickyHeight';
 
@@ -130,19 +130,27 @@ export default function ProjectPreview() {
               项目经历目录（无跳转，提供动效与视觉概念预览）。将极致的视觉设计深度融入前端运行逻辑
             </p>
 
-            {/* Instruction Badge */}
-            {!isTouch && (
-              <div className="inline-flex items-center space-x-3 px-4 py-2.5 rounded-full border border-black/10 bg-black/[0.025] text-zinc-800 font-mono text-[10px] tracking-wider uppercase select-none">
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
-                  className="flex items-center justify-center"
-                >
-                  <Compass className="w-3.5 h-3.5 text-accent-strong" />
-                </motion.div>
-                <span>在右侧列表滑动触发浮空图像卡</span>
-              </div>
-            )}
+            <div className="flex flex-col items-start gap-4">
+              {!isTouch && (
+                <div className="inline-flex items-center space-x-3 px-4 py-2.5 rounded-full border border-black/10 bg-black/[0.025] text-zinc-800 font-mono text-[10px] tracking-wider uppercase select-none">
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
+                    className="flex items-center justify-center"
+                  >
+                    <Compass className="w-3.5 h-3.5 text-accent-strong" />
+                  </motion.div>
+                  <span>在右侧列表滑动触发浮空图像卡</span>
+                </div>
+              )}
+              <a
+                href="#projects"
+                className="inline-flex min-h-11 items-center gap-3 rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong"
+              >
+                查看作品集
+                <ArrowDown size={16} aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           {/* Right Column: Interactive List Container */}
