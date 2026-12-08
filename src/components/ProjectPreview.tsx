@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, useMotionValue, useScroll, useSpring } from 'motion/react';
-import { ArrowDown, ArrowUpRight, Sparkles, Compass } from 'lucide-react';
+import { ArrowUpRight, Sparkles, Compass } from 'lucide-react';
 import IntroSeam from './IntroSeam';
 import { useStickyHeight } from '../useStickyHeight';
 
@@ -144,11 +144,13 @@ export default function ProjectPreview() {
                 </div>
               )}
               <a
-                href="#projects"
+                href="/portfolio.pdf"
+                target="_blank"
+                rel="noopener"
                 className="inline-flex min-h-11 items-center gap-3 rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong"
               >
-                查看作品集
-                <ArrowDown size={16} aria-hidden="true" />
+                查看作品集 PDF
+                <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>
           </div>
